@@ -45,7 +45,8 @@ from marketplace import (
     filter_self_dealing_payload,
 )
 
-WEB_DIST = Path(__file__).resolve().parents[2] / "web" / "dist"
+_HERE = Path(__file__).resolve()
+WEB_DIST = (_HERE.parents[2] / "web" / "dist") if len(_HERE.parents) > 2 else Path("/app/web/dist")
 if not WEB_DIST.exists():
     WEB_DIST = Path("/app/web/dist")
 

@@ -5,8 +5,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from dotenv import load_dotenv
 
-# Load root .env or infra/.env if present (supports both local dev and Docker env injection)
-_ROOT = Path(__file__).resolve().parents[3]
+# Load root .env or infra/.env if present (supports both local dev and shallow /app Docker containers)
+_HERE = Path(__file__).resolve()
+_ROOT = _HERE.parents[3] if len(_HERE.parents) > 3 else _HERE.parent
 for _env_candidate in (_ROOT / ".env", _ROOT / "infra" / ".env", Path(".env")):
     if _env_candidate.exists():
         load_dotenv(_env_candidate, override=False)

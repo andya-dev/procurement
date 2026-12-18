@@ -254,10 +254,10 @@ def create_app(
     @app.get("/tester", include_in_schema=False)
     async def serve_check_tester_ui() -> Response:
         """Standalone lightweight API tester UI for POST /v1/check (no Postman needed)."""
-        candidates = [
-            Path(__file__).resolve().parents[3] / "router" / "check_ui.html",
-            Path("/app/check_ui.html"),
-        ]
+        here = Path(__file__).resolve()
+        candidates = [Path("/app/check_ui.html")]
+        if len(here.parents) > 3:
+            candidates.insert(0, here.parents[3] / "router" / "check_ui.html")
         for candidate in candidates:
             if candidate.exists():
                 return FileResponse(str(candidate), media_type="text/html")
