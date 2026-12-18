@@ -1,7 +1,7 @@
-# BUYAMIA Official 30-Case Sample File — Controlled 3×4 Factorial Benchmark Report
+# Official 30-Case Sample File — Controlled 3×4 Factorial Benchmark Report
 
-- **Generated At:** `2026-12-17T05:13:43Z` *(100% live Zero-429 execution on the actual Official BUYAMIA Sample Excel File)*
-- **Official Dataset:** `BUYAMIA_Assessment_Sample_Cases.xlsx` → [buyamia_official_30_cases.csv](buyamia_official_30_cases.csv) (`30` real Bali hotel/restaurant items: `15` odd-numbered official answer keys + `15` even-numbered evaluation items) + `10` realistic bilingual supplier paraphrases of Buyamia's official SKUs to empirically test Qdrant Multi-Vector L2.
+- **Generated At:** `2026-12-17T05:13:43Z` *(100% live Zero-429 execution on the 30-Case Sample Excel File)*
+- **Dataset:** `BUYAMIA_Assessment_Sample_Cases.xlsx` → [buyamia_official_30_cases.csv](buyamia_official_30_cases.csv) (`30` real hotel/restaurant items: `15` odd-numbered answer keys + `15` even-numbered blind items) + `10` bilingual supplier paraphrases to empirically test Qdrant Multi-Vector L2.
 - **3 Equalized Toolchains & Idiomatic Web Frameworks:**
   - **Option A (`:8001`):** Python `3.13.14` + `FastAPI` (`uvicorn`, `pydantic-core`, `asyncpg`)
   - **Option B (`:8002`):** Rust `1.100.1` + `Actix-web 4.23.1` (`--release`, `opt-level=3`, `lto="thin"`, `sqlx`)
@@ -17,16 +17,16 @@
 
 | Benchmark Axis | Winner | Live Measured Proof (`0` Fallbacks Everywhere!) |
 | :--- | :--- | :--- |
-| **Best Architecture (`P0 → P3` on Official 30 Cases)** | **`P1_HYBRID_L1`** *(+ **`P2_HYBRID_L1_L2`** when bilingual paraphrases recur)* | **`15/15` (`100.0%`)** odd keys (`P0` drops to `14/15` by falsely accepting Case 9 `Beer Bintang 330ml vs 620ml`!) · **`0`** silent guesses · **`-13.3%`** cold LLM calls (`30 → 26`) · **`$0.00`** on warm repeats · **`P2` hits `10/10` (`100%`) on bilingual paraphrases of Buyamia's real SKUs at `$0.000025` (`-99.5%` marginal cost!)** |
-| **Highest Official 300-Req ACID Throughput & RAM Density** | **Go `1.27` (`Fiber v3`)** | **`177.51 req/s`** (`1.690s`) · **`2.12 ms` server `p50`** · **`31.69 MB` OS RSS (`5.60 rps/MB`)** · **#1** Warm 30-case burst (`185.19 rps`, `4.77 ms p50`) |
-| **Tightest Tail Latency (`p99/max`) & Zero-GC Jitter** | **Rust `1.100` (`Actix-web 4`)** | **`3.98 ms` server `p99`** · **`4.52 ms` max** · **`0.80 ms` IQR (`±0.56 ms` stddev)** across 300 real PG16 ACID writes (`41.68 MB` RSS) + compile-time Zero-Silent-Guess enforcement |
-| **Best Day-1 Buyamia Production Fit** | **Python `3.13` (`FastAPI` + `P1_HYBRID_L1`)** | Identical **`15/15` (`100.0%`)** odd-key accuracy & **`30/30` (`100%`)** shadow parity (`$0.01396` / `Rp 223` for 30 cases → `$0.0465` / `Rp 745` per 100 cold items on Gemini, or **`$0.0126` / `Rp 201` on `GPT-6 Luna`**), native fit with Buyamia's FastAPI + LangGraph stack |
+| **Best Architecture (`P0 → P3` on 30 Sample Cases)** | **`P1_HYBRID_L1`** *(+ **`P2_HYBRID_L1_L2`** when bilingual paraphrases recur)* | **`15/15` (`100.0%`)** odd keys (`P0` drops to `14/15` by falsely accepting Case 9 `Beer Bintang 330ml vs 620ml`) · **`0`** silent guesses · **`-13.3%`** cold LLM calls (`30 → 26`) · **`$0.00`** on warm repeats · **`P2` hits `10/10` (`100%`) on bilingual paraphrases at `$0.000025` (`-99.5%` marginal cost)** |
+| **Highest 300-Req ACID Throughput & RAM Density** | **Go `1.27` (`Fiber v3`)** | **`177.51 req/s`** (`1.690s`) · **`2.12 ms` server `p50`** · **`31.69 MB` OS RSS (`5.60 rps/MB`)** · **#1** Warm 30-case burst (`185.19 rps`, `4.77 ms p50`) |
+| **Tightest Tail Latency (`p99/max`) & Zero-GC Jitter** | **Rust `1.100` (`Actix-web 4`)** | **`3.98 ms` server `p99`** · **`4.52 ms` max** · **`0.80 ms` IQR (`±0.56 ms` stddev)** across 300 PostgreSQL ACID writes (`41.68 MB` RSS) + compile-time Zero-Silent-Guess enforcement |
+| **Fastest Iteration / Default Runtime** | **Python `3.13` (`FastAPI` + `P1_HYBRID_L1`)** | Identical **`15/15` (`100.0%`)** odd-key accuracy & **`30/30` (`100%`)** shadow parity (`$0.01396` / `Rp 223` for 30 cases → `$0.0465` / `Rp 745` per 100 cold items on Gemini, or **`$0.0126` / `Rp 201` on `GPT-6 Luna`**), simplest Python AI/ML ecosystem fit |
 
 ---
 
 ## 2. Axis 1A — Architecture Ablation on Official 30 Cases (Locked Runtime = Rust `Actix-web 4 --release`, `P0 → P3`)
 
-*Every profile started from a completely wiped cache (`0` prior Redis L1 / Qdrant L2 state) and ran all 30 Official Buyamia Cases with **`0` rate-limit fallbacks**.*
+*Every profile started from a completely wiped cache (`0` prior Redis L1 / Qdrant L2 state) and ran all 30 sample cases with **`0` rate-limit fallbacks**.*
 
 | Arch Profile | Cost Big-O (Cold → Warm) | Odd Keys (Match / Price / Both) | Q-Viol. / Silent Guess | LLM Calls (`30` Cases) | 0-Tok Bypass | Escalations | Prompt / Comp Tokens | 30-Case Cost (Gemini) | Extrap. 100 Items (Gemini / Luna) | Server `p50 / p95` (ms) | Fallbacks |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -38,14 +38,14 @@
 > **Why `P0_NAIVE_CLOUD` Failed (`14/15`) While `P1/P2/P3` Hit `15/15` (`100%`):**
 > On **Official Case 9** (`Beer Bintang Pilsener bottle 330 ml` vs `Bintang Pilsener botol 620 ml`), disabling deterministic fast-path rules in `P0_NAIVE_CLOUD` caused the raw LLM to treat the 620 ml sharing bottle as the same product (`got=(yes, Rp 22,843)` instead of `expected=(no, null)`). Our deterministic **Single-Serve Beverage Portion Guard** in `P1–P3` rejected it in `< 2 ms` at `$0` — proving why deterministic domain invariants beat naive prompting on both **correctness** and **cost**!
 >
-> **Why Cold `0-Tok Bypass` Is `13.3%` Here vs `75.8%` on Our Synthetic Suite:**
-> Buyamia's 30-case sample intentionally pairs **English buyer descriptions** (`Vanilla essence Red Bell 55 ml`, `Shrimp cracker Finna 380 gr`, `Wooden fork`, `Shallots`) against **Indonesian supplier descriptions** (`Vanili cair`, `Kerupuk udang`, `Garpu kayu`, `Bawang merah`) across 30 **100% unique SKUs** (`0` repeats inside the 30 rows). Four cases (`9, 10, 23, 27`) resolve deterministically at `$0`, while the 26 genuinely bilingual novel SKUs correctly route to the batched LLM on first encounter — and then drop to **`0` LLM calls (`$0.00`)** on every subsequent repeat!
+> **Why Cold `0-Tok Bypass` Is `13.3%` on This Sample:**
+> The 30-case sample pairs **English buyer descriptions** (`Vanilla essence Red Bell 55 ml`, `Shrimp cracker Finna 380 gr`, `Wooden fork`, `Shallots`) against **Indonesian supplier descriptions** (`Vanili cair`, `Kerupuk udang`, `Garpu kayu`, `Bawang merah`) across 30 **100% unique SKUs** (`0` repeats inside the 30 rows). Four cases (`9, 10, 23, 27`) resolve deterministically at `$0`, while the 26 genuinely bilingual novel SKUs route to the batched LLM on first encounter — and drop to **`0` LLM calls (`$0.00`)** on every subsequent repeat.
 
 ---
 
-## 3. Axis 1B — Qdrant Multi-Vector L2 Proof on 10 Realistic Bilingual Paraphrases of Buyamia's Official SKUs
+## 3. Axis 1B — Qdrant Multi-Vector L2 Proof on 10 Bilingual Paraphrases
 
-Right after `P2_HYBRID_L1_L2` populated Qdrant (`text_dense` 768d + `lexical_sparse` IDF + `is_tenant: true` + `INT8`), we sent **10 realistic supplier rewordings** of Buyamia's actual Official Cases (which **miss Redis L1 exact-hash cache** because wording/token order differs):
+Right after `P2_HYBRID_L1_L2` populated Qdrant (`text_dense` 768d + `lexical_sparse` IDF + `is_tenant: true` + `INT8`), we sent **10 supplier rewordings** of the sample cases (which **miss Redis L1 exact-hash cache** because wording/token order differs):
 
 | Official Case | Original Supplier Text (Indexed in Qdrant) | New Supplier Paraphrase (Misses Redis L1) | Verdict | Qdrant L2 Hit | LLM Calls | Source |
 | :-: | :--- | :--- | :---: | :---: | :---: | :--- |

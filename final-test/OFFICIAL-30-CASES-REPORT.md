@@ -1,4 +1,4 @@
-# BUYAMIA Official 30-Case Sample File — Final Evaluation Report
+# Official 30-Case Sample File — Evaluation Report
 
 - **Evaluated At:** `2026-12-17T04:55:14.705498+00:00`
 - **Engine & Profile:** Python `3.13` FastAPI · `P1_HYBRID_L1` (`gemini-3.5-flash-lite`, official Dec 2026 paid-tier rates `$0.30/$2.50` per 1M tokens)

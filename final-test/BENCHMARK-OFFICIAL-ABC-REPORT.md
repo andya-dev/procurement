@@ -1,6 +1,6 @@
-# BUYAMIA Official 30-Case Sample File — Head-to-Head A vs B vs C Benchmark Report
+# Official 30-Case Sample File — Head-to-Head A vs B vs C Benchmark Report
 
-- **Evaluated Dataset:** Official BUYAMIA Assessment Sample File (`BUYAMIA_Assessment_Sample_Cases.xlsx` → [buyamia_official_30_cases.csv](buyamia_official_30_cases.csv) · `30` real Bali hospitality purchasing cases: `15` odd-numbered official answer keys + `15` even-numbered evaluation cases)
+- **Evaluated Dataset:** Official 30-Case Sample File (`BUYAMIA_Assessment_Sample_Cases.xlsx` → [buyamia_official_30_cases.csv](buyamia_official_30_cases.csv) · `30` real hospitality purchasing cases: `15` odd-numbered answer keys + `15` even-numbered blind evaluation cases)
 - **Evaluated At:** `2026-12-17T05:13:43Z` *(100% live Zero-429 execution · `0` rate-limit fallbacks across every single engine and suite)*
 - **Raw Telemetry & Harness:** [official_benchmark_3x4.json](official_benchmark_3x4.json) · [run_official_3x4_benchmark.py](run_official_3x4_benchmark.py)
 - **Companion Reports:** [BENCHMARK-OFFICIAL-FACTORIAL-3X4-REPORT.md](BENCHMARK-OFFICIAL-FACTORIAL-3X4-REPORT.md) · [BENCHMARK-OFFICIAL-3X4-SUMMARY-AND-RANKING.md](BENCHMARK-OFFICIAL-3X4-SUMMARY-AND-RANKING.md) · [OFFICIAL-30-CASES-REPORT.md](OFFICIAL-30-CASES-REPORT.md)
@@ -34,9 +34,9 @@
 
 ---
 
-## 2. Suite 3 — Reliability & Chaos Engineering on Official Buyamia Cases (`12/12 PASS`)
+## 2. Suite 3 — Reliability & Chaos Engineering on 30-Case Sample (`12/12 PASS`)
 
-| Chaos Test (Executed on Official Buyamia Cases) | Option A (Python FastAPI) | Option B (Rust Actix-web 4) | Option C (Go Fiber v3) |
+| Chaos Test (Executed on Sample Cases) | Option A (Python FastAPI) | Option B (Rust Actix-web 4) | Option C (Go Fiber v3) |
 | :--- | :---: | :---: | :---: |
 | **1. Idempotency-Key Replay (Official Case 1)** | **PASS** (`replayed=true`, `llm=0`) | **PASS** (`replayed=true`, `llm=0`) | **PASS** (`replayed=true`, `llm=0`) |
 | **2. 10× Concurrent Singleflight Burst (Official Case 5)** | **PASS** (`10×200`, `leaders=0`) | **PASS** (`10×200`, `leaders=0`) | **PASS** (`10×200`, `leaders=0`) |
@@ -45,8 +45,8 @@
 
 ---
 
-## 3. Key Takeaways From the Official 30-Case A/B/C Head-to-Head
+## 3. Key Takeaways From the 30-Case A/B/C Head-to-Head
 
-1. **100% Cross-Engine Correctness & Parity on Real Hospitality Data:** Across **all 30 Official Buyamia Cases** (`15` odd answer-keyed + `15` even evaluation cases), Python FastAPI, Rust Actix-web 4, and Go Fiber v3 produced **identical verdicts, identical `Decimal`-rounded IDR prices, and `0` silent guesses** (`30/30` `all_agree = True` on live `/compare/check`).
-2. **Cold Performance Is Cloud-Network-Bound (`~600–624ms` `p50`), Warm/ACID Performance Is Runtime-Bound:** On first-seen cold items, all three runtimes cost **`$0.0138–$0.0140` (`Rp 220–223`)** for all 30 real cases. Once warm in Redis L1, **Go Fiber v3 (`185.19 rps`, `4.77ms p50`, `31.69 MB`)** and **Rust Actix-web 4 (`184.05 rps`, `3.98ms p99`, `±0.56ms` jitter, `41.68 MB`)** outperform Python (`71.60 rps`, `82.95ms p50`, `95.74 MB`) by `2.6×` on burst throughput and `5×–17×` on server latency.
-3. **Pragmatic Recommendation for Buyamia:** Deploy **Option A (Python FastAPI + `P1_HYBRID_L1`)** on Day 1 for 1:1 velocity with Buyamia's FastAPI + LangGraph stack at identical accuracy (`15/15`) and cloud cost (`Rp 223` / 30 cases), with **Go Fiber v3** (lowest RAM & highest warm throughput) and **Rust Actix-web 4** (tightest `p99=3.98ms`, zero GC jitter, compile-time `ConversionOutcome` safety) already verified at `100%` parity behind Router `:8010`.
+1. **100% Cross-Engine Correctness & Parity on Real Hospitality Data:** Across **all 30 sample cases** (`15` odd answer-keyed + `15` even blind cases), Python FastAPI, Rust Actix-web 4, and Go Fiber v3 produced **identical verdicts, identical `Decimal`-rounded IDR prices, and `0` silent guesses** (`30/30` `all_agree = True` on live `/compare/check`).
+2. **Cold Performance Is Cloud-Network-Bound (`~600–624ms` `p50`), Warm/ACID Performance Is Runtime-Bound:** On first-seen cold items, all three runtimes cost **`$0.0138–$0.0140` (`Rp 220–223`)** for all 30 cases. Once warm in Redis L1, **Go Fiber v3 (`185.19 rps`, `4.77ms p50`, `31.69 MB`)** and **Rust Actix-web 4 (`184.05 rps`, `3.98ms p99`, `±0.56ms` jitter, `41.68 MB`)** outperform Python (`71.60 rps`, `82.95ms p50`, `95.74 MB`) by `2.6×` on burst throughput and `5×–17×` on server latency.
+3. **Runtime Trade-Off Summary:** **Option A (Python FastAPI + `P1_HYBRID_L1`)** gives the fastest development velocity and direct ML/AI library compatibility at identical accuracy (`15/15`) and cloud cost (`Rp 223` / 30 cases), while **Go Fiber v3** (lowest RAM & highest warm throughput) and **Rust Actix-web 4** (tightest `p99=3.98ms`, zero GC jitter, compile-time `ConversionOutcome` safety) offer higher warm-path efficiency behind the same API contract.

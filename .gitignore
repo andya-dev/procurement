@@ -45,9 +45,12 @@ web/dist/
 *.log
 npm-debug.log*
 
-# Internal RnD, personal prep notes, spec drafts & interview scripts (keep local only!)
+# Internal RnD, personal prep notes, old synthetic benchmarks & GPU/presentation drafts (keep local only!)
 docs/notes/
 docs/architecture/
+docs/benchmarks/
+final-arch/FINAL-ARCH-TUNING-AND-GPU-ECONOMICS.md
+final-arch/PRESENTATION-EXECUTIVE-SUMMARY.md
 WALKTHROUGH-20MIN-SCRIPT.md
 RnD/
 *DI-PDF-GW-DISURUH-NGAPAIN*.md

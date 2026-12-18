@@ -1,19 +1,13 @@
-# BUYAMIA — Like-for-Like Price Check API & Workbench
+# Like-for-Like Price Check API & Procurement Workbench
 
-**Production-ready B2B hospitality procurement price-comparison engine** engineered for the BUYAMIA Senior AI Engineer Assessment.
-
-Normalizes messy Indonesian and English supplier quotes against hotel baseline items using **deterministic Indonesian unit/pack parsing**, **exact `Decimal` financial math**, a **hard Zero-Silent-Guess policy veto**, a **tiered semantic AI funnel (`P0 → P3`)**, **PostgreSQL 16 ACID auditability**, and a **live Buyer / Seller / HITL Web Workbench**.
+**B2B hospitality procurement price-comparison engine** for normalizing Indonesian and English supplier quotes against client baseline items using **deterministic Indonesian unit/pack parsing**, **exact `Decimal` financial math**, a **Zero-Silent-Guess policy veto**, a **tiered semantic AI funnel (`P0 → P3`)**, **PostgreSQL 16 ACID auditability**, and a **live Buyer / Seller / HITL Web Workbench**.
 
 | Document | Purpose |
 | :--- | :--- |
-| **[BUYAMIA-WriteUp.pdf](BUYAMIA-WriteUp.pdf)** · [WRITEUP.md](WRITEUP.md) | Executive engineering write-up (strictly 2 pages) for founder/leadership review |
-| **[BUYAMIA-Official-30-Results.pdf](BUYAMIA-Official-30-Results.pdf)** · [OFFICIAL-30-CASES-REPORT.md](final-test/OFFICIAL-30-CASES-REPORT.md) | Official Buyamia 30-case table PDF & CSV/JSON (**`15/15` Answer Keys Exact** + `15/15` Blind audited) |
-| **[BENCHMARK-OFFICIAL-3X4-SUMMARY-AND-RANKING.md](final-test/BENCHMARK-OFFICIAL-3X4-SUMMARY-AND-RANKING.md)** | **Official 30-Case 3×4 Benchmark Summary & `#1 → #12` Rankings** (+ [Factorial](final-test/BENCHMARK-OFFICIAL-FACTORIAL-3X4-REPORT.md) & [A/B/C](final-test/BENCHMARK-OFFICIAL-ABC-REPORT.md)) |
-| **[FINAL-ARCH-TUNING-AND-GPU-ECONOMICS.md](final-arch/FINAL-ARCH-TUNING-AND-GPU-ECONOMICS.md)** | **Base vs. Locally Trained/Tuned Stack (RTX 4050 GBDT + Contrastive `bge-m3` + Ollama 7B) & Cloud GPU Breakeven (`req/s`)** |
-| **[PRESENTATION-EXECUTIVE-SUMMARY.md](final-arch/PRESENTATION-EXECUTIVE-SUMMARY.md)** | **Slide-Ready Storytelling Executive Summary** (`Cloud API Only` → `BasicFlow (P1 L1)` → `AdvancedFlow (L2)` → `FineTune Hybrid` → `Self Hosted GPU`, 9 comparison tables) |
-| **[BUYAMIA-Technical-Presentation.pdf](BUYAMIA-Technical-Presentation.pdf)** | 12-slide A4 Landscape CEO & CTO deck (business problem, 4-gate design, FineTune Hybrid algorithm, official 30-case proof & scale economics) |
-| **[BENCHMARK-3X4-SUMMARY-AND-RANKING.md](docs/benchmarks/BENCHMARK-3X4-SUMMARY-AND-RANKING.md)** | 100-item catalog stress flowcharts, Big-O cost analysis, and sorted `#1 → #12` rankings |
-| **[BENCHMARK-FACTORIAL-3X4-REPORT.md](docs/benchmarks/BENCHMARK-FACTORIAL-3X4-REPORT.md)** | Full zero-429 telemetry across 3 frameworks × 4 cloud-native profiles (100-item catalog) |
+| **[BUYAMIA-WriteUp.pdf](BUYAMIA-WriteUp.pdf)** · [WRITEUP.md](WRITEUP.md) | 2-page engineering write-up (system design, LLM comparison, 30-case results, 100-item cost & roadmap) |
+| **[BUYAMIA-Official-30-Results.pdf](BUYAMIA-Official-30-Results.pdf)** · [OFFICIAL-30-CASES-REPORT.md](final-test/OFFICIAL-30-CASES-REPORT.md) | 30-case sample evaluation table PDF & CSV/JSON (**`15/15` Answer Keys Exact** + `15/15` Blind audited) |
+| **[BENCHMARK-OFFICIAL-3X4-SUMMARY-AND-RANKING.md](final-test/BENCHMARK-OFFICIAL-3X4-SUMMARY-AND-RANKING.md)** | 30-case 3×4 benchmark summary & rankings (+ [Factorial](final-test/BENCHMARK-OFFICIAL-FACTORIAL-3X4-REPORT.md) & [A/B/C](final-test/BENCHMARK-OFFICIAL-ABC-REPORT.md)) |
+| **[BUYAMIA-Technical-Presentation.pdf](BUYAMIA-Technical-Presentation.pdf)** | 12-slide A4 Landscape technical presentation deck |
 
 ---
 
@@ -243,21 +237,20 @@ python cli/evaluate_file.py path/to/buyamia_30_cases.xlsx --engine a --profile P
 
 ---
 
-## Controlled 3×4 Benchmark Summary (`0` Rate-Limit Fallbacks · Fresh Run `2026-12-16`)
+## Official 30-Case 3×4 Benchmark Summary (`0` Fallbacks · Live Run `2026-12-17`)
 
-Measured from a clean 0-state baseline using official Dec 2026 Google Gemini API pricing (`gemini-3.5-flash-lite` `$0.30/$2.50` per 1M · `gemini-3.5-flash` `$1.50/$9.00` · `gemini-embedding-001` `$0.15/1M`), Qdrant Named Multi-Vectors (`is_tenant: true` + INT8), equalized in-process singleflight, HTTP/2 pooling, PostgreSQL 16 ACID writes, and external OS `psutil` RSS:
+Measured from a clean 0-state baseline on the **Official 30-Case Sample File** (`15` answer keys + `15` blind cases + `10` bilingual paraphrases) using official Dec 2026 paid API pricing (`gemini-3.5-flash-lite` `$0.30/$2.50` per 1M · `gemini-embedding-001` `$0.15/1M`), Qdrant Named Multi-Vectors (`is_tenant: true` + INT8), PostgreSQL 16 ACID writes, and external OS `psutil` RSS:
 
-| Framework (`Same P1_HYBRID_L1`) | 30 Hard Cases | 100-Item Cold Cost (`0` 429s) | Pure 300-Req ACID Throughput | Server `p50 / p99 / max` | True OS RAM (`rps/MB`) |
+| Framework (`Same P1_HYBRID_L1`) | Answer Keys (`15`) | 30-Case / 100-Item Cold Cost (`0` 429s) | Pure 300-Req ACID Throughput | Server `p50 / p99 / max` | True OS RAM (`rps/MB`) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Rust `1.100` · `Actix-web 4`** | **`33/33` (`100.0%`)** | `$0.02427` (`Rp 388`) | **`264.3 req/s`** (`1.14s`) | `2.39 / 7.76 / 13.31 ms` | `39.32 MB` (`6.72`) |
-| **Go `1.27` · `Fiber v3`** | **`33/33` (`100.0%`)** | **`$0.02426` (`Rp 388`)** | `231.8 req/s` (`1.29s`) | **`2.24 / 7.19 / 7.60 ms`** | **`31.96 MB` (`7.25`)** |
-| **Python `3.13` · `FastAPI`** | **`33/33` (`100.0%`)** | `$0.02440` (`Rp 390`) | `156.7 req/s` (`1.91s`) | `32.73 / 143.2 / 156.3 ms` | `95.52 MB` (`1.64`) |
+| **Go `1.27` · `Fiber v3`** | **`15/15` (`100.0%`)** | **`$0.0138` / `$0.0459`** (`Rp 734`) | **`177.5 req/s`** (`1.69s`) | **`2.12`** `/ 4.58 / 8.99 ms` | **`31.7 MB` (`5.60`)** |
+| **Rust `1.100` · `Actix-web 4`** | **`15/15` (`100.0%`)** | `$0.0138` / `$0.0459` (`Rp 734`) | `144.2 req/s` (`2.08s`) | `2.48 /` **`3.98 / 4.52 ms`** | `41.7 MB` (`3.46`) |
+| **Python `3.13` · `FastAPI`** | **`15/15` (`100.0%`)** | `$0.0140` / `$0.0465` (`Rp 745`) | `163.8 req/s` (`1.83s`) | `4.63 / 21.31 / 28.54 ms` | `95.7 MB` (`1.71`) |
 
-- **`P0 → P1` Architecture ROI:** Accuracy **`93.9% → 100.0%`**, LLM calls **`-73.3%`** (`30 → 8`), Cloud cost **`-74.3%`**, median latency **`2,610 ms → 2.08 ms`**.
-- **`P1 → P2` (+ Qdrant Multi-Vector L2):** **`10`** bilingual paraphrase hits on 100 items → extra **`-19.2%`** LLM call reduction (`52 → 42`) and **`-17.5%`** net spend reduction (`$0.02001 / 100 items` ≈ `Rp 320`).
-- **Provider-Agnostic Upside:** Switching the judge to **OpenAI `GPT-6 Luna` (`$0.10/$0.50`) + `text-embedding-3-small` (`$0.02/1M`)** reduces cost another **`-74.6%`** (`$0.00618 / 100 items` on `P1`, `$0.00506` on `P2`).
-- **Official Buyamia 30-Case Sample File ([OFFICIAL-30-CASES-REPORT.md](final-test/OFFICIAL-30-CASES-REPORT.md)):** **`15/15` (`100.0%`)** exact match & exact converted price on all odd answer keys + **`15/15`** audited clean even cases, **`0`** silent guesses, **`0`** fallbacks (`$0.0140` / `Rp 224` for 30 cold cases → `$0.0467` / `Rp 747` per 100 unseen items on Gemini `3.5-flash-lite`, or `$0.0126` / `Rp 201` on `GPT-6 Luna`).
-- **Chaos & Parity:** **`4/4 PASS`** on all 3 frameworks · Shadow Compare **`all_agree = True`** (`Go 16.9ms` · `Rust 18.4ms` · `Python 25.5ms`).
+- **Rules vs. Raw LLM (`P0 → P1`):** Accuracy **`14/15 → 15/15 (100%)`** (naive `P0` falsely accepted Case #9 *Beer 620 ml for 330 ml*), **`0`** silent guesses, **`$0.00`** on warm repeats.
+- **Qdrant L2 Paraphrase Cache (`P2` & Local `bge-m3` + 4 MB Adapter):** **`10/10 (100%)`** bilingual paraphrase hits (`0` LLM calls), cutting look-alike trap false positives from `46.7% → 0.0%` at `125 ms` local `$0` cost.
+- **Reliability & Parity:** **`12/12` chaos tests PASS** across all 3 runtimes · Live Shadow Compare **`30/30 (100%) all_agree = True`** (`Go 7.7ms` · `Rust 9.0ms` · `Python 11.9ms`).
+- **Full Reports:** [OFFICIAL-30-CASES-REPORT.md](final-test/OFFICIAL-30-CASES-REPORT.md) · [BENCHMARK-OFFICIAL-3X4-SUMMARY-AND-RANKING.md](final-test/BENCHMARK-OFFICIAL-3X4-SUMMARY-AND-RANKING.md) · [BENCHMARK-OFFICIAL-FACTORIAL-3X4-REPORT.md](final-test/BENCHMARK-OFFICIAL-FACTORIAL-3X4-REPORT.md) · [BENCHMARK-OFFICIAL-ABC-REPORT.md](final-test/BENCHMARK-OFFICIAL-ABC-REPORT.md)
 
 ---
 
@@ -265,30 +258,27 @@ Measured from a clean 0-state baseline using official Dec 2026 Google Gemini API
 
 ```text
 .
-├── Makefile                         # Platform-agnostic workflow commands (make run, build, test, eval)
-├── docker-compose.yml               # One-command multi-arch stack (macOS ARM64/x64, Linux, WSL, Windows)
-├── .env.example                     # Safe environment template (zero secrets)
-├── .gitignore                       # Ignores .env, build outputs, binaries, node_modules, caches
-├── README.md                        # Project overview & cross-platform guide
-├── WRITEUP.md                       # Executive <= 2-page assessment write-up
-├── WALKTHROUGH-20MIN-SCRIPT.md      # 20-minute live interview walkthrough script
+├── Makefile                             # Platform-agnostic workflow commands (make run, build, test, eval)
+├── docker-compose.yml                   # One-command multi-arch stack (macOS ARM64/x64, Linux, WSL, Windows)
+├── .env.example                         # Safe environment template (zero secrets)
+├── .gitignore                           # Ignores .env, build outputs, binaries, node_modules, caches
+├── README.md                            # Project overview & cross-platform setup guide
+├── WRITEUP.md                           # 2-page engineering write-up
+├── BUYAMIA-WriteUp.pdf                  # Rendered 2-page engineering write-up (A4 Portrait)
+├── BUYAMIA-Official-30-Results.pdf      # Rendered 30-case evaluation table (A4 Landscape)
+├── BUYAMIA-Technical-Presentation.pdf   # 12-slide technical presentation deck
 │
 ├── services/
-│   ├── python-fastapi/              # Option A (:8001) — Python 3.13 + FastAPI + asyncpg + Dockerfile
-│   ├── rust-actix/                  # Option B (:8002) — Rust 1.100 + Actix-web 4 (--release) + Dockerfile
-│   ├── go-fiber/                    # Option C (:8003) — Go 1.27 + Fiber v3 + pgxpool + Dockerfile
-│   └── router/                      # Traffic Router, 3-Engine Shadow Comparator & UI Host (:8010) + Dockerfile
+│   ├── python-fastapi/                  # Option A (:8001) — Python 3.13 + FastAPI + asyncpg + Dockerfile
+│   ├── rust-actix/                      # Option B (:8002) — Rust 1.100 + Actix-web 4 (--release) + Dockerfile
+│   ├── go-fiber/                        # Option C (:8003) — Go 1.27 + Fiber v3 + pgxpool + Dockerfile
+│   └── router/                          # Traffic Router, /check Evaluator UI, Shadow Compare & Marketplace (:8010)
 │
-├── web/                             # React 19 + TypeScript + Tailwind Buyer/Seller/HITL Workbench
-├── cli/                             # Universal CLI File Evaluator (.json, .csv, .xlsx)
-├── final-test/                      # Official Buyamia 30-Case evaluation, 3×4 benchmarks & reports
-├── final-arch/                      # Locally trained GBDT + RTX 4050 Contrastive bge-m3 + Ollama 7B & Cloud GPU breakeven
-├── benchmarks/                      # Reproducible 3×4 Zero-429 benchmark harness & ultimate_results.json
-├── datasets/                        # 30 labeled hard hospitality cases & 100-item catalog benchmark
-├── infra/                           # PostgreSQL 16 schema (init.sql) & diagnostic probes
-├── scripts/                         # Native start/stop scripts (.sh for macOS/Linux/WSL, .ps1 for Windows)
-└── docs/
-    ├── architecture/                # R&D design specs (01–05): unit grammar, edge cases, stack audit
-    ├── benchmarks/                  # 3×4 Summary & Big-O Ranking, Factorial Report, ABC Report
-    └── notes/                       # Assessment brief & progress tracker
+├── web/                                 # React 19 + TypeScript + Tailwind Buyer/Seller/HITL Workbench
+├── cli/                                 # Universal CLI File Evaluator (.json, .csv, .xlsx)
+├── final-test/                          # Official 30-case evaluation CSV/JSON, 3×4 benchmarks & reports
+├── final-arch/                          # Local GBDT + 4 MB Contrastive bge-m3 adapter training & E2E scripts
+├── infra/                               # PostgreSQL 16 schema (init.sql) & diagnostic probes
+├── scripts/                             # Start/stop scripts & readiness launcher (wait_and_open.py)
+└── docs/presentation/                   # HTML sources & Playwright PDF builders
 ```

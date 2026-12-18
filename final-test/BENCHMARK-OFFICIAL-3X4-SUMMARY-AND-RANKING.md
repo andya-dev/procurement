@@ -1,19 +1,19 @@
-# BUYAMIA Official 30-Case 3×4 Summary — Flowcharts, Big-O Cost & Sorted Rankings
+# Official 30-Case 3×4 Benchmark Summary — Flowcharts, Big-O Cost & Rankings
 
-> **What is this document?**
-> An executive-ready summary and sorted `#1 → #12` ranking derived directly from our **100% Live, Zero-429 (`fb=0` everywhere) 3×4 Controlled Benchmark** on the **actual Official BUYAMIA 30-Case Assessment Sample File** (`BUYAMIA_Assessment_Sample_Cases.xlsx`, evaluated `2026-12-17T05:13:43Z`).
-> - **3 Equalized Languages & Idiomatic Frameworks:** Rust `1.100` `Actix-web 4` (`:8002`), Go `1.27` `Fiber v3` (`:8003`), Python `3.13` `FastAPI` (`:8001`).
-> - **4 Cloud-Native Full-Gemini Profiles (`X-Arch-Profile`):** `P0_NAIVE_CLOUD`, `P1_HYBRID_L1`, `P2_HYBRID_L1_L2` *(Qdrant Named Multi-Vectors + `is_tenant: true` + `INT8`)*, `P3_CLOUD_CASCADE`.
+> **Scope:**
+> Summary and `#1 → #12` ranking derived directly from our **100% Live, Zero-429 (`fb=0`) 3×4 Controlled Benchmark** on the **30-Case Sample File** (`BUYAMIA_Assessment_Sample_Cases.xlsx`, evaluated `2026-12-17T05:13:43Z`).
+> - **3 Equalized Languages & Frameworks:** Rust `1.100` `Actix-web 4` (`:8002`), Go `1.27` `Fiber v3` (`:8003`), Python `3.13` `FastAPI` (`:8001`).
+> - **4 Cloud-Native Profiles (`X-Arch-Profile`):** `P0_NAIVE_CLOUD`, `P1_HYBRID_L1`, `P2_HYBRID_L1_L2` *(Qdrant Named Multi-Vectors + `is_tenant: true` + `INT8`)*, `P3_CLOUD_CASCADE`.
 > - **Full Reports & Raw Telemetry:** [BENCHMARK-OFFICIAL-FACTORIAL-3X4-REPORT.md](BENCHMARK-OFFICIAL-FACTORIAL-3X4-REPORT.md) · [BENCHMARK-OFFICIAL-ABC-REPORT.md](BENCHMARK-OFFICIAL-ABC-REPORT.md) · [OFFICIAL-30-CASES-REPORT.md](OFFICIAL-30-CASES-REPORT.md) · [official_benchmark_3x4.json](official_benchmark_3x4.json)
 
 ---
 
-## 1. Cost & Latency in Big-O Notation (Measured on Official Buyamia Data)
+## 1. Cost & Latency in Big-O Notation (Measured on 30 Sample Cases)
 
 Let:
 - **`N`** = total supplier offers checked over time; **`U`** = unique `(client_item, supplier_offer)` pairs
-- **`α`** = 0-token deterministic fast-path bypass rate (`α = 13.3%` on 30 completely distinct bilingual EN→ID hotel items; rises to `63–76%` as exact matches/contradictions accumulate across a catalog)
-- **`K`** = unique semantic paraphrase clusters (`K << U` once suppliers reword existing SKUs — verified **`10/10 = 100%`** Qdrant L2 hit rate on 10 bilingual paraphrases of Buyamia's real SKUs!)
+- **`α`** = 0-token deterministic fast-path bypass rate (`α = 13.3%` on 30 completely distinct bilingual EN→ID hotel items; rises as exact matches/contradictions accumulate across a catalog)
+- **`K`** = unique semantic paraphrase clusters (`K << U` once suppliers reword existing SKUs — verified **`10/10 = 100%`** Qdrant L2 hit rate on 10 bilingual paraphrases of the sample SKUs)
 - **`c_1`** = Tier-1 LLM (`gemini-3.5-flash-lite` `$0.30/$2.50` per 1M, or OpenAI `GPT-6 Luna` `$0.10/$0.50`), **`c_e`** = Cloud Embedding (`gemini-embedding-001` `$0.15/1M` or `text-embedding-3-small` `$0.02/1M`), **`c_2`** = Tier-2 LLM (`gemini-3.5-flash` `$1.50/$9.00`)
 
 | Architecture | Cold Cloud Cost Big-O | Warm Repeat Cost Big-O | Official 30-Case Accuracy | Official 30-Case Cold Cost | Paraphrase / Repeat Marginal Cost |
@@ -29,7 +29,7 @@ Let:
 
 ```mermaid
 flowchart LR
-    REQ["Official Buyamia Item\n(EN Buyer Item vs ID Supplier Offer)"] --> RTR["Traffic Router (:8010)\n30/30 Live Shadow Parity = 100%"]
+    REQ["Sample Item\n(EN Buyer Item vs ID Supplier Offer)"] --> RTR["Traffic Router (:8010)\n30/30 Live Shadow Parity = 100%"]
     RTR --> A["Python 3.13 FastAPI (:8001)\n15/15 · 95.7 MB · 163.8 ACID req/s"]
     RTR --> B["Rust 1.100 Actix-web 4 (:8002)\n15/15 · 41.7 MB · 3.98ms p99 (Zero-GC)"]
     RTR --> C["Go 1.27 Fiber v3 (:8003)\n15/15 · 31.7 MB · 177.5 ACID req/s"]
@@ -64,7 +64,7 @@ flowchart TD
 | **#2** | **Rust `1.100` Actix-web 4 × `P1_HYBRID_L1`** | **`15/15` (`100%`)** | `30/30` | `$0.01377` / `$0.0459` | `$0.00` warm | `144.2` · `2.48 /` **`3.98 ms`** | `41.7 MB` (`3.46`) | **#1 Tail Stability & Safety** — tightest `p99=3.98ms`, `max=4.52ms`, `±0.56ms` zero-GC jitter, compile-time enum safety |
 | **#3** | **Go `1.27` Fiber v3 × `P2_HYBRID_L1_L2`** | **`15/15` (`100%`)** | `30/30` | `$0.01386` / `$0.0462` | **`$0.0000025`** (`10/10` L2) | `177.5` · `2.12 / 4.58 ms` | `31.7 MB` (`5.60`) | **#1 Cheapest At Scale (`O(K)`)** — Qdrant Multi-Vector catches `100%` of reworded bilingual quotes (`-99.5%` marginal spend) |
 | **#4** | **Rust `1.100` Actix-web 4 × `P2_HYBRID_L1_L2`** | **`15/15` (`100%`)** | `30/30` | `$0.01386` / `$0.0462` | **`$0.0000025`** (`10/10` L2) | `144.2` · `2.48 / 3.98 ms` | `41.7 MB` (`3.46`) | **#1 Enterprise Scale + Safety** — `O(K)` paraphrase cache + compile-time Zero-Silent-Guess guarantees |
-| **#5** | **Python `3.13` FastAPI × `P1_HYBRID_L1`** ★ | **`15/15` (`100%`)** | `30/30` | `$0.01396` / `$0.0465` | `$0.00` warm | `163.8` · `4.63 / 21.31 ms` | `95.7 MB` (`1.71`) | **#1 Day-1 Buyamia Production Fit** — identical `15/15` accuracy & cloud cost (`Rp 223` / 30 cases), 1:1 with Buyamia's FastAPI + LangGraph stack |
+| **#5** | **Python `3.13` FastAPI × `P1_HYBRID_L1`** ★ | **`15/15` (`100%`)** | `30/30` | `$0.01396` / `$0.0465` | `$0.00` warm | `163.8` · `4.63 / 21.31 ms` | `95.7 MB` (`1.71`) | **Fastest Iteration / Default Runtime** — identical `15/15` accuracy & cloud cost (`Rp 223` / 30 cases), simplest ML/AI ecosystem integration |
 | **#6** | **Go `1.27` Fiber v3 × `P3_CLOUD_CASCADE`** | **`15/15` (`100%`)** | `30/30` | `$0.01376` / `$0.0459` | `$0.0000025` + Tier-2 net | `177.5` · `2.12 / 4.58 ms` | `31.7 MB` (`5.60`) | Adds automatic `gemini-3.5-flash` safety net for unfamiliar new procurement categories |
 | **#7** | **Rust `1.100` Actix-web 4 × `P3_CLOUD_CASCADE`** | **`15/15` (`100%`)** | `30/30` | `$0.01376` / `$0.0459` | `$0.0000025` + Tier-2 net | `144.2` · `2.48 / 3.98 ms` | `41.7 MB` (`3.46`) | Highest-assurance configuration (compile-safe + Qdrant L2 + Tier-2 cascade) |
 | **#8** | **Python `3.13` FastAPI × `P2_HYBRID_L1_L2`** | **`15/15` (`100%`)** | `30/30` | `~$0.0140` / `~$0.0467` | **`$0.0000025`** (`O(K)`) | `163.8` · `4.63 / 21.31 ms` | `95.7 MB` (`1.71`) | Zero-rewrite `P2` toggle on Python once multi-property paraphrase rate exceeds `10–15%` |
