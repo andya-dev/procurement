@@ -42,7 +42,7 @@ function stripBase(rawPath: string): string {
 export default function App() {
   const [path, setPath] = useState<string>(() => stripBase(window.location.pathname || "/"));
   const [lang, setLang] = useState<LangCode>("EN");
-  const [engine, setEngine] = useState<EngineKey>("c");
+  const [engine, setEngine] = useState<EngineKey>("a");
   const [profile, setProfile] = useState<ArchProfile>("P1_HYBRID_L1");
   const [activeUserId, setActiveUserId] = useState<string>("USR-SINTA");
   const [market, setMarket] = useState<MarketplaceState | null>(null);

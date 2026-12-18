@@ -57,9 +57,9 @@ BACKENDS: dict[str, str] = {
 
 
 class CanaryWeights(BaseModel):
-    a: int = 34
-    b: int = 33
-    c: int = 33
+    a: int = int(os.getenv("CANARY_WEIGHT_A", "34"))
+    b: int = int(os.getenv("CANARY_WEIGHT_B", "33"))
+    c: int = int(os.getenv("CANARY_WEIGHT_C", "33"))
 
 
 class CreateRFQRequest(BaseModel):

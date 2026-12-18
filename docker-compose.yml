@@ -161,12 +161,13 @@ services:
         condition: service_healthy
       python-fastapi:
         condition: service_started
-      go-fiber:
-        condition: service_started
     environment:
       OPTION_A_URL: http://python-fastapi:8001
       OPTION_B_URL: http://rust-actix:8002
       OPTION_C_URL: http://go-fiber:8003
+      CANARY_WEIGHT_A: ${CANARY_WEIGHT_A:-34}
+      CANARY_WEIGHT_B: ${CANARY_WEIGHT_B:-33}
+      CANARY_WEIGHT_C: ${CANARY_WEIGHT_C:-33}
       REDIS_HOST: redis
       REDIS_PORT: "6379"
       QDRANT_URL: http://qdrant:6333
