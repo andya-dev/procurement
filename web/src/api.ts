@@ -49,11 +49,28 @@ export function formatUSD(val: number | null | undefined): string {
   return `$${val.toFixed(6)}`;
 }
 
+const BASE_PREFIX = (import.meta.env.BASE_URL || "/").replace(/\/+$/, "");
+
+function prefixUploadsInTree<T>(node: T): T {
+  if (!BASE_PREFIX || !node || typeof node !== "object") return node;
+  if (Array.isArray(node)) return node.map((x) => prefixUploadsInTree(x)) as unknown as T;
+  const obj = node as Record<string, unknown>;
+  for (const k of Object.keys(obj)) {
+    const v = obj[k];
+    if (k === "image_url" && typeof v === "string" && v.startsWith("/uploads/")) {
+      obj[k] = `${BASE_PREFIX}${v}`;
+    } else if (v && typeof v === "object") {
+      prefixUploadsInTree(v);
+    }
+  }
+  return node;
+}
+
 export async function fetchMarketplaceState(companyId?: string): Promise<MarketplaceState> {
   const qs = companyId ? `?company_id=${encodeURIComponent(companyId)}` : "";
   const res = await fetch(`/api/marketplace/state${qs}`);
   if (!res.ok) throw new Error(`Failed to load marketplace (${res.status})`);
-  return res.json();
+  return prefixUploadsInTree(await res.json());
 }
 
 export async function createRFQ(payload: {

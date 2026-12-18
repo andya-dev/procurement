@@ -49,12 +49,12 @@ RETRIEVAL_THRESHOLD = float(os.getenv("BUYAMIA_CATALOG_RETRIEVAL_THRESHOLD", "0.
 ADAPTER_VETO_THRESHOLD = float(os.getenv("BUYAMIA_ADAPTER_VETO_THRESHOLD", "0.32"))
 TOP_K = 25
 
-ADAPTER_PATH = (
-    Path(__file__).resolve().parents[2]
-    / "final-arch"
-    / "models"
-    / "bge_m3_contrastive_adapter_rtx4050.pt"
-)
+_ADAPTER_CANDIDATES = [
+    Path(__file__).resolve().parents[2] / "final-arch" / "models" / "bge_m3_contrastive_adapter_rtx4050.pt",
+    Path(__file__).resolve().parent / "final-arch" / "models" / "bge_m3_contrastive_adapter_rtx4050.pt",
+    Path("/app/final-arch/models/bge_m3_contrastive_adapter_rtx4050.pt"),
+]
+ADAPTER_PATH = next((p for p in _ADAPTER_CANDIDATES if p.exists()), _ADAPTER_CANDIDATES[0])
 
 _STOPWORDS = {
     "dan", "yang", "untuk", "per", "isi", "pcs", "pack", "botol", "karton", "dus",

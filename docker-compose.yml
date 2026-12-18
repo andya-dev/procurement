@@ -126,10 +126,34 @@ services:
     ports:
       - "${OPTION_B_PORT:-8002}:8002"
 
+  ollama:
+    profiles: ["bge"]
+    image: ollama/ollama:latest
+    container_name: buyamia-lfl-ollama
+    restart: unless-stopped
+    volumes:
+      - buyamia_lfl_ollama:/root/.ollama
+    ports:
+      - "${OLLAMA_HOST_PORT:-11434}:11434"
+
+  ollama-pull-bge:
+    profiles: ["bge"]
+    image: ollama/ollama:latest
+    container_name: buyamia-lfl-ollama-pull
+    depends_on:
+      - ollama
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-c", "sleep 3 && ollama pull bge-m3"]
+    restart: "no"
+
   router:
     build:
       context: .
       dockerfile: services/router/Dockerfile
+      args:
+        VITE_BASE_PATH: ${VITE_BASE_PATH:-/}
+        INSTALL_TORCH_CPU: ${INSTALL_TORCH_CPU:-false}
     container_name: buyamia-lfl-router
     restart: unless-stopped
     depends_on:
@@ -146,6 +170,7 @@ services:
       REDIS_HOST: redis
       REDIS_PORT: "6379"
       QDRANT_URL: http://qdrant:6333
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
     ports:
       - "${ROUTER_PORT:-8010}:8010"
     healthcheck:
@@ -156,3 +181,4 @@ services:
 
 volumes:
   buyamia_lfl_pgdata:
+  buyamia_lfl_ollama:

@@ -29,8 +29,18 @@ import type {
   NotificationItem,
 } from "./types";
 
+const BASE_PREFIX = (import.meta.env.BASE_URL || "/").replace(/\/+$/, "");
+
+function stripBase(rawPath: string): string {
+  if (BASE_PREFIX && rawPath.startsWith(BASE_PREFIX)) {
+    const rest = rawPath.slice(BASE_PREFIX.length);
+    return rest.startsWith("/") ? rest : `/${rest}`;
+  }
+  return rawPath || "/";
+}
+
 export default function App() {
-  const [path, setPath] = useState<string>(() => window.location.pathname || "/");
+  const [path, setPath] = useState<string>(() => stripBase(window.location.pathname || "/"));
   const [lang, setLang] = useState<LangCode>("EN");
   const [engine, setEngine] = useState<EngineKey>("c");
   const [profile, setProfile] = useState<ArchProfile>("P1_HYBRID_L1");
@@ -45,16 +55,18 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
 
   const navigate = useCallback((to: string) => {
-    if (window.location.pathname !== to) {
-      window.history.pushState({}, "", to);
+    const clean = to.startsWith("/") ? to : `/${to}`;
+    const full = BASE_PREFIX ? `${BASE_PREFIX}${clean}` : clean;
+    if (window.location.pathname !== full) {
+      window.history.pushState({}, "", full);
     }
-    setPath(to);
+    setPath(clean);
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
   }, []);
 
   useEffect(() => {
     function onPop() {
-      setPath(window.location.pathname || "/");
+      setPath(stripBase(window.location.pathname || "/"));
     }
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
