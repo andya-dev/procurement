@@ -85,3 +85,7 @@ Measured directly from our 30-case runs (~87 LLM calls per 100 brand-new items; 
 2. **Continuous `bge-m3` Fine-Tuning on Multi-Year Data (Cut LLM Calls):** As months and years of staff-verified matches and rejections accumulate via our API/portal in PostgreSQL, periodically retrain our tiny **4 MB `bge-m3` matching layer** (and category-aware typo detector) so local `$0` search handles an ever-larger share of quotes—pushing paid LLM calls down from ~30% toward `< 10%`, shipping only when updates pass **100%** on a hidden safety test.
 3. **Canonical Master Product Catalog (`0.2 ms` at `$0`):** Link recurring supplier offers to a single Buyamia Master Product ID (replacing pairwise matching with a canonical SKU graph) so repeat cross-hotel comparisons become an instant **`0.2 ms` database lookup**—eliminating LLM calls completely on known catalog items.
 4. **Product Photo Matching for Ambiguous Items:** Enable visual matching (vector slot already built in Qdrant) for non-F&B supplies, tableware, and hotel amenities where text descriptions alone cannot confirm whether two items match.
+
+---
+
+**Live Hosted Demo (No Local Setup):** Test `POST /v1/check` directly in your browser at **https://andya.id/assesment-test/check** (or open the full Buyer/Seller workspace at **https://andya.id/assesment-test**). To run locally, run `make run`.

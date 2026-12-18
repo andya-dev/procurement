@@ -2,6 +2,10 @@
 
 **B2B hospitality procurement price-comparison engine** for normalizing Indonesian and English supplier quotes against client baseline items using **deterministic Indonesian unit/pack parsing**, **exact `Decimal` financial math**, a **Zero-Silent-Guess policy veto**, **Redis L1 + local `bge-m3` (4 MB fine-tuned contrastive layer) → Qdrant L2 semantic matching**, **PostgreSQL 16 ACID auditability**, and a **live `/check` Evaluator UI + Buyer/Seller Web Workbench**.
 
+> **Try Live Online (No Local Setup Required):**
+> - **Interactive `/v1/check` Evaluator UI (30-Case Batch Table + Quick Check):** **https://andya.id/assesment-test/check**
+> - **Full Procurement Platform (Buyer / Seller / HITL):** **https://andya.id/assesment-test**
+
 | Document | Purpose |
 | :--- | :--- |
 | **[BUYAMIA-WriteUp.pdf](BUYAMIA-WriteUp.pdf)** · [WRITEUP.md](WRITEUP.md) | 2-page engineering write-up (system design, LLM comparison, 30-case results, 100-item cost & roadmap) |
