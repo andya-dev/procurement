@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BUYAMIA — Like-for-Like Price Comparison (Executive &amp; CTO Deck)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ["'Newsreader'", "Georgia", "serif"],
+            sans: ["'DM Sans'", "system-ui", "sans-serif"],
+            mono: ["'IBM Plex Mono'", "ui-monospace", "monospace"],
+          },
+          colors: {
+            paper: "#F7F5F0",
+            linen: "#EFECE4",
+            ink: "#161917",
+            muted: "#57534E",
+            rule: "#D8D3C8",
+            forest: { 900: "#0D211E", 800: "#0D4A42", 700: "#145F55", 100: "#E4EFEA" },
+            rust: { 700: "#B8422B", 100: "#F7E6E1" },
+            ochre: { 700: "#9A6316", 100: "#F6EDD9" },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    @page { size: 297mm 210mm; margin: 0; }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #232220;
+      font-family: "DM Sans", system-ui, sans-serif;
+      color: #161917;
+      font-feature-settings: "kern" 1, "liga" 1;
+    }
+    .slide {
+      width: 297mm;
+      height: 210mm;
+      position: relative;
+      overflow: hidden;
+      background: #F7F5F0;
+      page-break-after: always;
+      break-after: page;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 15mm 18mm 13mm 18mm;
+      margin: 0 auto 8mm auto;
+    }
+    .slide-bleed { padding: 0 !important; }
+    .slide-white { background: #FFFFFF; }
+    .slide-ink { background: #0D211E; color: #F7F5F0; }
+    .slide:last-child { page-break-after: auto; break-after: auto; margin-bottom: 0; }
+    @media print {
+      body { background: #F7F5F0; }
+      .slide { margin: 0 !important; box-shadow: none !important; }
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .ed-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .ed-table { width: 100%; border-collapse: collapse; }
+    .ed-table thead th {
+      border-top: 1.5px solid #161917;
+      border-bottom: 1px solid #161917;
+      padding: 8px 9px;
+      text-align: left;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #57534E;
+    }
+    .ed-table tbody td {
+      border-bottom: 1px solid #E2DDD2;
+      padding: 9px 9px;
+      vertical-align: middle;
+    }
+    .ed-table tbody tr:last-child td { border-bottom: 1.5px solid #161917; }
+    .pull-quote {
+      border-left: 2.5px solid #0D4A42;
+      padding-left: 14px;
+      font-family: "Newsreader", Georgia, serif;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       SLIDE 01 — COVER
+       ========================================================================= -->
+  <section class="slide slide-bleed">
+    <div class="grid h-full grid-cols-12">
+      <div class="col-span-7 flex flex-col justify-between bg-paper px-[18mm] py-[15mm]">
+        <div class="flex items-center justify-between text-xs text-muted">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-block h-2.5 w-2.5 bg-forest-800"></span>
+            <span class="font-semibold tracking-[0.18em] text-ink uppercase">Buyamia</span>
+          </div>
+          <span>Hospitality Procurement</span>
+        </div>
+
+        <div class="my-auto max-w-xl">
+          <div class="ed-label text-forest-800">Like-for-Like Price Comparison</div>
+          <h1 class="mt-3 font-serif text-[46px] font-medium leading-[1.06] tracking-[-0.02em] text-ink">
+            Compare Every Supplier Quote Fairly—<span class="italic text-forest-800">Without Ever Guessing.</span>
+          </h1>
+          <p class="mt-5 text-[15.5px] leading-[1.6] text-muted">
+            How Buyamia turns messy Indonesian &amp; English supplier quotes into exact, trustworthy hotel savings—tested live on all 30 real assessment cases.
+          </p>
+        </div>
+
+        <div class="flex items-end justify-between border-t border-rule pt-5 text-xs">
+          <div>
+            <div class="text-[10px] uppercase tracking-[0.12em] text-muted">Prepared for</div>
+            <div class="mt-0.5 font-semibold text-ink">Wayne Thompson, Founder &amp; CEO</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-[0.12em] text-muted">Presented by</div>
+            <div class="mt-0.5 font-semibold text-ink">Naufal Andya Faiz · December 2026</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-span-5 relative h-full overflow-hidden">
+        <img src="assets/scene_bali_cover.jpg" alt="Bali hospitality interior" class="h-full w-full object-cover object-center" />
+        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/55 via-ink/15 to-transparent px-7 pb-5 pt-16 text-right text-[11px] text-white/90">
+          01 / 12
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SLIDE 02 — THE BUSINESS PROBLEM (3 REAL BUYAMIA CASES)
+       ========================================================================= -->
+  <section class="slide slide-bleed">
+    <div class="grid h-full grid-cols-12">
+      <div class="col-span-5 relative h-full overflow-hidden">
+        <img src="assets/scene_buyer_pain.jpg" alt="Hotel buyer comparing supplier bottles and cartons" class="h-full w-full object-cover object-center" />
+        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/70 via-ink/20 to-transparent px-7 pb-5 pt-16">
+          <div class="text-[11px] leading-snug text-white/90">
+            Real Bali hotel quotes mix English vs. Indonesian, 55 ml bottles vs. per liter, egg trays vs. kg, and missing-zero typos.
+          </div>
+        </div>
+      </div>
+
+      <div class="col-span-7 flex flex-col justify-between bg-white px-[16mm] py-[14mm]">
+        <div class="flex items-center justify-between text-[11px] text-muted">
+          <span class="ed-label text-rust-700">The Business Problem</span>
+          <span>Real Official Cases</span>
+        </div>
+
+        <div class="my-auto space-y-6">
+          <div>
+            <h2 class="font-serif text-[34px] font-medium leading-[1.12] tracking-[-0.02em] text-ink">
+              Why hotel price checks silently break.
+            </h2>
+            <p class="mt-2.5 text-[14px] leading-[1.6] text-muted">
+              Hotels buy in kitchen units, while suppliers quote in wholesale Indonesian packs. Three real cases from Buyamia's file show the cost of naive matching:
+            </p>
+          </div>
+
+          <table class="ed-table text-[12.5px]">
+            <thead>
+              <tr>
+                <th class="w-[30%]">Hotel Baseline</th>
+                <th class="w-[29%]">Supplier Quote</th>
+                <th class="w-[41%]">What Goes Wrong Without Rules</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold text-ink">Vanilla essence 55 ml<br /><span class="font-normal text-muted">Rp 8.910 / bottle</span></td>
+                <td class="text-ink">Vanili cair Red Bell<br /><span class="text-muted">Rp 127.273 / liter</span></td>
+                <td class="font-semibold text-forest-800">Looks 14× costlier, actually Rp 7.000 (-21.4% saving).</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-ink">Chicken eggs<br /><span class="font-normal text-muted">Rp 58.000 / tray 30</span></td>
+                <td class="text-ink">Telur ayam negeri<br /><span class="text-muted">Rp 28.000 / kg</span></td>
+                <td class="font-semibold text-ochre-700">Count vs. weight. Guessing egg weight fakes savings.</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-ink">Bird's eye chilli<br /><span class="font-normal text-muted">Rp 65.000 / kg</span></td>
+                <td class="text-ink">Cabai rawit<br /><span class="text-muted">Rp 6.500 / kg</span></td>
+                <td class="font-semibold text-rust-700">-90% missing-zero typo. Needs human confirmation.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="pull-quote text-[15px] leading-[1.5] text-ink">
+            "In hospitality purchasing, a confident wrong answer costs real money. Whenever units or prices are unclear, the system must ask—never guess."
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-[11px] text-muted">
+          <span>BUYAMIA · Business Problem</span>
+          <span class="tabular">02 / 12</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SLIDE 03 — HOW IT WORKS IN 4 SIMPLE GATES (CEO + CTO SHARED MENTAL MODEL)
+       ========================================================================= -->
+  <section class="slide slide-bleed">
+    <div class="grid h-full grid-cols-12">
+      <div class="col-span-4 relative flex flex-col justify-between bg-linen overflow-hidden">
+        <img src="assets/scene_buyer_laptop.jpg" alt="Hotel purchasing manager reviewing quotes" class="h-[74%] w-full object-cover object-center" />
+        <div class="flex-1 flex flex-col justify-center px-6 py-4 bg-linen border-t border-rule">
+          <div class="ed-label text-forest-800">Core Engineering Rule</div>
+          <p class="mt-1.5 text-[12.5px] leading-snug text-ink">
+            <strong>Code</strong> does all unit math.<br />
+            <strong>Memory</strong> handles repeats for free.<br />
+            <strong>AI</strong> only judges truly new items.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-span-8 flex flex-col justify-between bg-paper px-[16mm] py-[14mm]">
+        <div class="flex items-center justify-between text-[11px] text-muted">
+          <span class="ed-label text-forest-800">How the System Works</span>
+          <span>Exact Math First · Smart Memory Second · AI Last</span>
+        </div>
+
+        <div class="my-auto">
+          <h2 class="font-serif text-[31px] font-medium leading-[1.12] tracking-[-0.02em] text-ink">
+            Every quote passes 4 fast gates—<br />so we only pay for AI on brand-new items.
+          </h2>
+
+          <div class="mt-6 divide-y divide-ink/15 border-y border-ink/20">
+            <div class="grid grid-cols-12 gap-4 py-4 items-start">
+              <div class="col-span-2 font-serif text-[32px] leading-none text-forest-800">01</div>
+              <div class="col-span-7">
+                <div class="text-[14px] font-bold text-ink">Exact Math &amp; Exact Memory</div>
+                <p class="mt-1 text-[12.5px] leading-[1.5] text-muted">
+                  Deterministic code parses Indonesian packs (<strong class="text-ink">karton 12×1L</strong>, <strong class="text-ink">per liter</strong>), converts exact Rupiah (<strong class="text-ink">55 ml → Rp 7.000</strong>), flags typos (<strong class="text-ink">-90% chilli</strong>), and reuses exact past checks.
+                </p>
+              </div>
+              <div class="col-span-3 text-right">
+                <div class="text-xs font-bold text-forest-800">Rp 0 · 2–4 ms</div>
+                <div class="mt-0.5 text-[11px] text-muted">~50% of traffic</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-4 py-4 items-start">
+              <div class="col-span-2 font-serif text-[32px] leading-none text-ochre-700">02</div>
+              <div class="col-span-7">
+                <div class="text-[14px] font-bold text-ink">Smart Meaning Memory (Reworded Quotes)</div>
+                <p class="mt-1 text-[12.5px] leading-[1.5] text-muted">
+                  When suppliers reword an item (<strong class="text-ink">"Vanili cair Red Bell"</strong> vs. <strong class="text-ink">"Red Bell Essence Vanili"</strong>), our tuned local search matches it with <strong class="text-ink">100% recall</strong> and <strong class="text-ink">0% false matches</strong>.
+                </p>
+              </div>
+              <div class="col-span-3 text-right">
+                <div class="text-xs font-bold text-ochre-700">Rp 0 · 125 ms</div>
+                <div class="mt-0.5 text-[11px] text-muted">~20% paraphrases</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-4 py-4 items-start">
+              <div class="col-span-2 font-serif text-[32px] leading-none text-ink">03</div>
+              <div class="col-span-7">
+                <div class="text-[14px] font-bold text-ink">Cloud AI Judge (Brand-New Items Only)</div>
+                <p class="mt-1 text-[12.5px] leading-[1.5] text-muted">
+                  Only the remaining ~30% novel items call a lightweight LLM (<strong class="text-ink">Gemini Flash-Lite</strong> or <strong class="text-ink">GPT-6 Luna</strong>)—then the verified answer is cached forever.
+                </p>
+              </div>
+              <div class="col-span-3 text-right">
+                <div class="text-xs font-bold text-ink">Rp 0.59 / check avg</div>
+                <div class="mt-0.5 text-[11px] text-muted">~30% new SKUs</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-12 gap-4 py-4 items-start">
+              <div class="col-span-2 font-serif text-[32px] leading-none text-rust-700">04</div>
+              <div class="col-span-7">
+                <div class="text-[14px] font-bold text-ink">Human-in-the-Loop Safety Brake</div>
+                <p class="mt-1 text-[12.5px] leading-[1.5] text-muted">
+                  Ambiguous packs (<strong class="text-ink">"1 dus"</strong>, <strong class="text-ink">tray vs. kg</strong>) stop immediately and ask <strong class="text-ink">1 clear question</strong>. Staff answer once—remembered permanently at <strong class="text-ink">Rp 0</strong>.
+                </p>
+              </div>
+              <div class="col-span-3 text-right">
+                <div class="text-xs font-bold text-rust-700">0 Silent Guesses</div>
+                <div class="mt-0.5 text-[11px] text-muted">Learns from staff</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-[11px] text-muted">
+          <span>BUYAMIA · 4-Gate Architecture</span>
+          <span class="tabular">03 / 12</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SLIDE 04 — CLEAN PRODUCTION API & CTO GUARANTEES
+       ========================================================================= -->
+  <section class="slide">
+    <div class="flex items-baseline justify-between border-b border-ink pb-3">
+      <div>
+        <span class="ed-label text-forest-800">API Integration &amp; CTO Architecture</span>
+        <h2 class="mt-1 font-serif text-[29px] font-medium leading-tight tracking-[-0.015em] text-ink">
+          One Clean API Contract Any System Can Call
+        </h2>
+      </div>
+      <div class="whitespace-nowrap font-mono text-[11px] text-muted">POST https://api.buyamia.ai/v1/check</div>
+    </div>
+
+    <div class="my-auto grid grid-cols-12 gap-9 items-center">
+      <div class="col-span-7 space-y-4">
+        <div class="bg-[#161917] p-4 text-[10.5px] leading-[1.5] text-[#E7E5E0] font-mono">
+          <div class="mb-2 flex items-center justify-between border-b border-white/15 pb-1.5 text-[9.5px] uppercase tracking-wider text-[#9CC7BC]">
+            <span>Request · 1 Client Item + N Supplier Offers</span>
+            <span class="text-white/55">Idempotent · Stateless</span>
+          </div>
+<pre class="m-0 overflow-hidden whitespace-pre-wrap"><span class="text-[#9CC7BC]">POST</span> /v1/check
+{
+  "client_item": {
+    "name": "Vanilla essence Red Bell 55 ml",
+    "unit": "bottle 55 ml", "quantity": 10, "current_price": 8910
+  },
+  "offers": [
+    {"product_name":"Vanili cair Red Bell", "pack_description":"per liter", "price":127273},
+    {"product_name":"Vanili cair Red Bell", "pack_description":"1 dus",     "price":250000}
+  ]
+}</pre>
+        </div>
+
+        <div class="border-t-2 border-forest-800 bg-white p-4 text-[11px] leading-[1.5] text-ink font-mono">
+          <div class="mb-2 flex items-center justify-between border-b border-rule pb-1.5 text-[9.5px] uppercase tracking-wider text-muted">
+            <span>Response · Exact Normalized Price + Safety Question</span>
+            <span class="text-forest-800 font-semibold">0 Silent Guesses</span>
+          </div>
+<pre class="m-0 overflow-hidden whitespace-pre-wrap">{
+  "results": [
+    {"match": <span class="text-forest-800 font-bold">"yes"</span>,    "converted_price_idr": <span class="font-bold">7000</span>, "diff_pct": <span class="text-forest-800 font-bold">-21.4</span>,
+     "flags": ["different_size"], "clarification_question": null},
+    {"match": <span class="text-ochre-700 font-bold">"unsure"</span>, "converted_price_idr": <span class="text-rust-700 font-bold">null</span>, "flags": ["unit_mismatch"],
+     "clarification_question": <span class="text-ochre-700">"What is the exact content (in ml) for 1 dus?"</span>}
+  ]
+}</pre>
+        </div>
+      </div>
+
+      <div class="col-span-5 space-y-5 border-l border-rule pl-8">
+        <div class="ed-label text-ink">4 Guarantees Built for CTOs</div>
+
+        <div class="space-y-4 text-[13px]">
+          <div class="border-b border-rule pb-3">
+            <div class="font-bold text-ink">1 · Rules Own Math, AI Owns Meaning</div>
+            <p class="mt-0.5 text-[12px] leading-relaxed text-muted">
+              The LLM never calculates unit prices or percentages. Exact decimal code eliminates arithmetic hallucination completely.
+            </p>
+          </div>
+          <div class="border-b border-rule pb-3">
+            <div class="font-bold text-ink">2 · Hard Zero-Guess Policy Veto</div>
+            <p class="mt-0.5 text-[12px] leading-relaxed text-muted">
+              Even if an LLM tries to guess an unconvertible pack, our final policy layer overrides it to <strong class="text-ink">unsure + null price</strong>.
+            </p>
+          </div>
+          <div class="border-b border-rule pb-3">
+            <div class="font-bold text-ink">3 · Multi-Tenant &amp; Audit Ready</div>
+            <p class="mt-0.5 text-[12px] leading-relaxed text-muted">
+              Every decision logs trace ID, flags, and cost to PostgreSQL; tenant isolation blocks self-dealing and cross-hotel leaks.
+            </p>
+          </div>
+          <div>
+            <div class="font-bold text-ink">4 · Zero Vendor Lock-In</div>
+            <p class="mt-0.5 text-[12px] leading-relaxed text-muted">
+              Swap between Gemini, OpenAI, or self-hosted models via 1 environment flag without changing client integrations.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between border-t border-rule pt-2.5 text-[11px] text-muted">
+      <span>BUYAMIA · Production API Contract</span>
+      <span class="tabular">04 / 12</span>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SLIDE 05 — OFFICIAL 30-CASE ACCURACY PROOF
+       ========================================================================= -->
+  <section class="slide slide-white">
+    <div class="flex items-baseline justify-between border-b border-ink pb-3">
+      <div>
+        <span class="ed-label text-forest-800">Verified Results · Buyamia Official Sample File</span>
+        <h2 class="mt-1 font-serif text-[29px] font-medium leading-tight tracking-[-0.015em] text-ink">
+          100% Accuracy on All 15 Official Answer Keys—Zero Silent Guesses
+        </h2>
+      </div>
+      <div class="whitespace-nowrap text-xs font-semibold text-forest-800">30 Real Bali Purchasing Cases</div>
+    </div>
+
+    <div class="my-auto space-y-6">
+      <div class="grid grid-cols-4 divide-x divide-rule">
+        <div class="pr-6">
+          <div class="ed-label text-muted">Official Answer Keys</div>
+          <div class="tabular mt-1 font-serif text-[40px] leading-none text-forest-800">15 / 15</div>
+          <div class="mt-1.5 text-xs text-muted">100% match &amp; exact IDR price</div>
+        </div>
+        <div class="px-6">
+          <div class="ed-label text-muted">Unlabeled Half Audited</div>
+          <div class="tabular mt-1 font-serif text-[40px] leading-none text-forest-800">15 / 15</div>
+          <div class="mt-1.5 text-xs text-muted">All 15 even cases verified clean</div>
+        </div>
+        <div class="px-6">
+          <div class="ed-label text-muted">Silent Guesses</div>
+          <div class="tabular mt-1 font-serif text-[40px] leading-none text-ink">0</div>
+          <div class="mt-1.5 text-xs text-muted">Every ambiguous pack returns null</div>
+        </div>
+        <div class="pl-6">
+          <div class="ed-label text-muted">Cold Cost (100 Items)</div>
+          <div class="tabular mt-1 font-serif text-[40px] leading-none text-ochre-700">$0.008</div>
+          <div class="mt-1.5 text-xs text-muted">~Rp 135 on GPT-6 Luna ($0.03 Gemini)</div>
+        </div>
+      </div>
+
+      <table class="ed-table text-[12px] tabular">
+        <thead>
+          <tr>
+            <th class="w-[7%]">Case</th>
+            <th class="w-[27%]">Hotel Need → Supplier Offer</th>
+            <th class="text-center w-[10%]">Verdict</th>
+            <th class="text-right w-[18%]">Converted IDR</th>
+            <th class="w-[38%]">How the Engine Handled the Hard Case</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-mono text-muted">#1</td>
+            <td><strong class="text-ink">Vanilla 55 ml</strong> → Vanili cair <span class="text-muted">(per liter)</span></td>
+            <td class="text-center font-bold text-forest-800">YES</td>
+            <td class="text-right font-semibold text-forest-800">Rp 7.000 <span class="text-[10.5px]">(-21.4%)</span></td>
+            <td class="text-muted">Matched Indonesian/English + exact 55/1000 unit math.</td>
+          </tr>
+          <tr>
+            <td class="font-mono text-muted">#9</td>
+            <td><strong class="text-ink">Bintang 330 ml</strong> → Bintang <span class="text-muted">620 ml (krat 12)</span></td>
+            <td class="text-center font-bold text-rust-700">NO</td>
+            <td class="text-right font-mono text-muted">null</td>
+            <td class="text-ink">Blocked by single-serve bottle rule (a raw LLM wrongly said YES!).</td>
+          </tr>
+          <tr>
+            <td class="font-mono text-muted">#18</td>
+            <td><strong class="text-ink">Creamer Max</strong> <em>(no price)</em> → Box isi 50</td>
+            <td class="text-center font-bold text-forest-800">YES</td>
+            <td class="text-right font-semibold text-ink">Rp 36.850 <span class="text-[10.5px] text-muted">(no baseline)</span></td>
+            <td class="text-muted">Gracefully accepts missing client baseline without API errors.</td>
+          </tr>
+          <tr class="bg-ochre-100/45">
+            <td class="font-mono text-muted">#21</td>
+            <td><strong class="text-ink">Eggs (tray 30)</strong> → Telur ayam <span class="text-muted">(per kg)</span></td>
+            <td class="text-center font-bold text-ochre-700">UNSURE</td>
+            <td class="text-right font-mono font-semibold text-ochre-700">null (no guess)</td>
+            <td class="text-ink">Refuses to guess egg weight; asks <em>"What weight is 1 tray of 30?"</em></td>
+          </tr>
+          <tr>
+            <td class="font-mono text-muted">#27</td>
+            <td><strong class="text-ink">Bird's eye chilli</strong> → Cabai rawit <span class="text-muted">(Rp 6.500)</span></td>
+            <td class="text-center font-bold text-forest-800">YES</td>
+            <td class="text-right font-semibold text-rust-700">Rp 6.500 <span class="text-[10.5px]">(-90.0%)</span></td>
+            <td class="text-ink">Same item + flags missing-zero typo with 1 confirmation question.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="flex items-center justify-between border-t border-rule pt-2.5 text-[11px] text-muted">
+      <span>BUYAMIA · Official 30-Case Evaluation (Zero Hardcoding — Generalizable Rules Only)</span>
+      <span class="tabular">05 / 12</span>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SLIDE 06 — 5-STAGE ARCHITECTURE COMPARISON (SIMPLE EXECUTIVE MATRIX)
+       ========================================================================= -->
+  <section class="slide">
+    <div class="flex items-baseline justify-between border-b border-ink pb-3">
+      <div>
+        <span class="ed-label text-forest-800">Architecture Evolution · Measured Trade-Offs</span>
+        <h2 class="mt-1 font-serif text-[29px] font-medium leading-tight tracking-[-0.015em] text-ink">
+          Why We Evolved Beyond a Plain Cloud LLM API
+        </h2>
+      </div>
+      <div class="whitespace-nowrap text-xs text-muted">5 Architectures Tested End-to-End</div>
+    </div>
+
+    <div class="my-auto space-y-6">
+      <table class="ed-table text-[12.5px] tabular">
+        <thead>
+          <tr>
+            <th class="w-[24%]">Architecture</th>
+            <th class="text-center w-[13%]">Official Accuracy</th>
+            <th class="text-center w-[15%]">Typical Speed</th>
+            <th class="text-right w-[17%]">Cost / 1M Checks</th>
+            <th class="w-[31%]">Best Used When</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="bg-rust-100/40">
+            <td class="font-bold text-rust-700">1 · Cloud API Only</td>
+            <td class="text-center font-bold text-rust-700">14 / 15 (93%)</td>
+            <td class="text-center font-mono text-muted">~690 ms</td>
+            <td class="text-right font-mono text-rust-700">$533 <span class="text-[10.5px]">(Rp 8.5/hit)</span></td>
+            <td class="text-muted">Prototype only — fails single-serve rules &amp; pays on every repeat.</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-ink">2 · BasicFlow <span class="font-normal text-muted">(Rules + Exact Cache)</span></td>
+            <td class="text-center font-bold text-forest-800">15 / 15 (100%)</td>
+            <td class="text-center font-mono">2–4 ms <span class="text-[10.5px] text-muted">warm</span></td>
+            <td class="text-right font-mono">$230 <span class="text-[10.5px] text-muted">(Rp 3.7/hit)</span></td>
+            <td class="text-ink"><strong>Day-1 Launch (&lt;100k/mo):</strong> ultra-simple, 100% accurate.</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-ink">3 · AdvancedFlow <span class="font-normal text-muted">(+ Cloud Vector L2)</span></td>
+            <td class="text-center font-bold text-forest-800">15 / 15 (100%)</td>
+            <td class="text-center font-mono">374 ms <span class="text-[10.5px] text-muted">L2</span></td>
+            <td class="text-right font-mono">$139 <span class="text-[10.5px] text-muted">(Rp 2.2/hit)</span></td>
+            <td class="text-muted">Catches reworded quotes, but untuned embeddings risk look-alike errors.</td>
+          </tr>
+          <tr class="bg-forest-100/65">
+            <td class="font-bold text-forest-800">4 · FineTune Hybrid ★ <span class="font-normal">(Recommended)</span></td>
+            <td class="text-center font-bold text-forest-800">15 / 15 + 0% Traps</td>
+            <td class="text-center font-mono font-bold text-forest-800">125 ms <span class="text-[10.5px]">L2 ($0)</span></td>
+            <td class="text-right font-mono font-bold text-forest-800">$37 <span class="text-[10.5px]">(Rp 0.59/hit)</span></td>
+            <td class="text-ink"><strong>Production Sweet Spot (100k–15M/mo):</strong> safest, fastest L2, 14× cheaper.</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-ink">5 · Self-Hosted GPU <span class="font-normal text-muted">(2× Cloud L4 HA)</span></td>
+            <td class="text-center font-semibold text-ochre-700">14–15 / 15</td>
+            <td class="text-center font-mono text-muted">~200 ms <span class="text-[10.5px]">est.</span></td>
+            <td class="text-right font-mono">$1,175 <span class="text-[10.5px] text-muted">fixed/mo</span></td>
+            <td class="text-ink"><strong>Hyper-Scale (15M–50M+/mo)</strong> or strict enterprise VPC/NDA privacy.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid grid-cols-3 gap-6 border-t border-rule pt-5 text-[12.5px]">
+        <div>
+          <div class="ed-label text-forest-800">Why Rules Beat Pure AI</div>
+          <p class="mt-1 text-muted leading-relaxed">
+            Fixing Case #9 (330 ml vs. 620 ml beer) with a 0-cost rule raised accuracy from <strong>93% → 100%</strong> while cutting LLM spend.
+          </p>
+        </div>
+        <div class="border-l border-rule pl-6">
+          <div class="ed-label text-forest-800">Why FineTune Hybrid Wins</div>
+          <p class="mt-1 text-muted leading-relaxed">
+            Tiny local ML models run on CPU/Qdrant at <strong>$0/call</strong>, cutting Cloud AI traffic by <strong>70%</strong> and dropping cost to <strong>Rp 0.59/check</strong>.
+          </p>
+        </div>
+        <div class="border-l border-rule pl-6">
+          <div class="ed-label text-ochre-700">Why Not GPU on Day 1?</div>
+          <p class="mt-1 text-muted leading-relaxed">
+            24/7 redundant Cloud GPUs cost <strong>$1,175/mo fixed</strong>—that is <strong>32× more expensive</strong> than FineTune Hybrid at 1M checks/month!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between border-t border-rule pt-2.5 text-[11px] text-muted">
+      <span>BUYAMIA · 5-Stage Architecture Decision Matrix (50% Exact L1 + 20% Semantic L2 + 30% Novel LLM)</span>
+      <span class="tabular">06 / 12</span>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SLIDE 07 — WHY LOCAL TUNING MATTERS (BUSINESS IMPACT + 85% CUTOFF VISUAL)
+       ========================================================================= -->
+  <section class="slide slide-white">
+    <div class="flex items-baseline justify-between border-b border-ink pb-3">
+      <div>
+        <span class="ed-label text-forest-800">FineTune Hybrid · Business Impact</span>
+        <h2 class="mt-1 font-serif text-[29px] font-medium leading-tight tracking-[-0.015em] text-ink">
+          Save 70% on AI Costs—Without Ever Approving the Wrong Product
+        </h2>
+      </div>
+      <div class="whitespace-nowrap text-xs font-semibold text-forest-800">Trap Errors: 47% → 0%</div>
+    </div>
+
+    <div class="my-auto grid grid-cols-12 gap-8 items-center">
+      <!-- Left 7 cols: Crystal-Clear % Chart with Visible 85% Auto-Match Cutoff Line -->
+      <div class="col-span-7">
+        <div class="flex items-baseline justify-between mb-2">
+          <span class="text-xs font-bold text-ink">Local Memory Match Score (%): Before vs. After Tuning</span>
+          <span class="text-[11px] font-semibold text-forest-800">Auto-match only if ≥ 85%</span>
+        </div>
+        <div class="h-[255px]"><canvas id="chartContrastiveGap"></canvas></div>
+        <div class="mt-2.5 border-t border-rule pt-2 text-[11.5px] text-muted">
+          <strong class="text-ink">How to read this:</strong> Bars crossing the dashed <strong class="text-ink">85% line</strong> auto-match at Rp 0. Before tuning (grey), look-alike traps wrongly crossed 85%. After tuning (red), <strong class="text-forest-800">100% of traps stay safely blocked</strong> while real rewordings stay above 95%.
+        </div>
+      </div>
+
+      <!-- Right 5 cols: 3 Pure Business-Impact Takeaways (Zero Out-of-Scope Clutter) -->
+      <div class="col-span-5 space-y-5 border-l border-rule pl-7">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-forest-800">1 · Keep 70% AI Cost Savings</div>
+          <p class="mt-1 text-[12.5px] leading-relaxed text-muted">
+            When suppliers reword a known item (<em>"Vanili cair Red Bell"</em> vs. <em>"Red Bell Essence Vanili"</em>), local memory matches <strong class="text-ink">10/10 at Rp 0 (125 ms)</strong>—no Cloud AI fee.
+          </p>
+        </div>
+
+        <div class="border-t border-rule pt-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-rust-700">2 · Zero Wrong-Item Approvals</div>
+          <p class="mt-1 text-[12.5px] leading-relaxed text-muted">
+            Out-of-the-box local search got fooled by <strong class="text-rust-700">47%</strong> of look-alike traps (<em>Breast vs. Thigh</em>, <em>Sweet vs. Salty Soy</em>). Fine-tuning drops false matches to <strong class="text-forest-800">0% (15/15 blocked)</strong>.
+          </p>
+        </div>
+
+        <div class="border-t border-rule pt-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-ochre-700">3 · Gets Smarter Every Month (HITL)</div>
+          <p class="mt-1 text-[12.5px] leading-relaxed text-muted">
+            Each staff clarification is remembered permanently at <strong class="text-ink">Rp 0</strong> and feeds monthly retraining—shipping only if it scores <strong class="text-ink">100%</strong> on our hidden safety test suite.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between border-t border-rule pt-2.5 text-[11px] text-muted">
+      <span>BUYAMIA · FineTune Hybrid Live Verified: 15/15 Official · 10/10 Reworded Quotes ($0) · 0% Trap Errors</span>
+      <span class="tabular">07 / 12</span>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SLIDE 08 — FINETUNE HYBRID ALGORITHM (PART 1: LIVE REQUEST FLOW)
+       ========================================================================= -->
+  <section class="slide">
+    <div class="flex items-baseline justify-between border-b border-ink pb-3">
+      <div>
+        <span class="ed-label text-forest-800">FineTune Hybrid Algorithm · Part 1 (Runtime)</span>
+        <h2 class="mt-1 font-serif text-[29px] font-medium leading-tight tracking-[-0.015em] text-ink">
+          Inside FineTune Hybrid: What Happens on Every Price Check
+        </h2>
+      </div>
+      <div class="whitespace-nowrap text-xs font-semibold text-forest-800">4 Sequential Steps · 70% Free</div>
+    </div>
+
+    <div class="my-auto space-y-7">
+      <!-- Ultra-Simple 4-Step Runtime Flowchart SVG -->
+      <svg viewBox="0 0 1020 185" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="algArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#161917" />
+          </marker>
+          <marker id="algArrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D4A42" />
+          </marker>
+        </defs>
+
+        <!-- Step 1 -->
+        <rect x="4" y="14" width="222" height="114" fill="#FFFFFF" stroke="#161917" stroke-width="1.2"/>
+        <text x="18" y="36" font-family="DM Sans" font-size="10" font-weight="700" letter-spacing="1.1" fill="#57534E">STEP 1 · RULES &amp; MATH</text>
+        <text x="18" y="60" font-family="Newsreader" font-size="18" font-weight="600" fill="#161917">Parse Pack &amp; Price</text>
+        <text x="18" y="82" font-family="DM Sans" font-size="11.5" fill="#57534E">Converts Indonesian units</text>
+        <text x="18" y="99" font-family="DM Sans" font-size="11.5" fill="#57534E">(per liter, karton 12×1L).</text>
+        <text x="18" y="118" font-family="IBM Plex Mono" font-size="10" font-weight="600" fill="#0D4A42">&lt;1 ms · Rp 0 · 0% drift</text>
+        <line x1="226" y1="71" x2="262" y2="71" stroke="#161917" stroke-width="1.5" marker-end="url(#algArr)"/>
+
+        <!-- Step 2 -->
+        <rect x="266" y="14" width="222" height="114" fill="#FFFFFF" stroke="#161917" stroke-width="1.2"/>
+        <text x="280" y="36" font-family="DM Sans" font-size="10" font-weight="700" letter-spacing="1.1" fill="#57534E">STEP 2 · EXACT CACHE (L1)</text>
+        <text x="280" y="60" font-family="Newsreader" font-size="18" font-weight="600" fill="#161917">Seen Exact Words?</text>
+        <text x="280" y="82" font-family="DM Sans" font-size="11.5" fill="#57534E">Checks Redis + Postgres.</text>
+        <text x="280" y="99" font-family="DM Sans" font-size="11.5" fill="#57534E">YES → return immediately!</text>
+        <text x="280" y="118" font-family="IBM Plex Mono" font-size="10" font-weight="600" fill="#0D4A42">2–4 ms · Rp 0 · ~50% hits</text>
+        <line x1="488" y1="71" x2="524" y2="71" stroke="#161917" stroke-width="1.5" marker-end="url(#algArr)"/>
+
+        <!-- Step 3 (Highlighted Fine-Tuned Core) -->
+        <rect x="528" y="8" width="234" height="126" fill="#E4EFEA" stroke="#0D4A42" stroke-width="2.2"/>
+        <text x="542" y="31" font-family="DM Sans" font-size="10" font-weight="700" letter-spacing="1.1" fill="#0D4A42">STEP 3 · TUNED SEARCH (L2) ★</text>
+        <text x="542" y="55" font-family="Newsreader" font-size="18.5" font-weight="600" fill="#161917">Same Meaning ≥ 85%?</text>
+        <text x="542" y="78" font-family="DM Sans" font-size="11.5" fill="#161917">Local bge-m3 + 4 MB Adapter</text>
+        <text x="542" y="95" font-family="DM Sans" font-size="11.5" fill="#161917">checks Qdrant vector memory.</text>
+        <rect x="542" y="106" width="188" height="19" fill="#0D4A42"/>
+        <text x="551" y="119" font-family="IBM Plex Mono" font-size="10" font-weight="600" fill="#FFFFFF">125 ms · Rp 0 · 0% Traps</text>
+        <line x1="762" y1="71" x2="798" y2="71" stroke="#161917" stroke-width="1.5" marker-end="url(#algArr)"/>
+
+        <!-- Step 4 -->
+        <rect x="802" y="14" width="214" height="114" fill="#0D211E" stroke="#0D211E" stroke-width="1.2"/>
+        <text x="816" y="36" font-family="DM Sans" font-size="10" font-weight="700" letter-spacing="1.1" fill="#9CC7BC">STEP 4 · CLOUD AI JUDGE</text>
+        <text x="816" y="60" font-family="Newsreader" font-size="18" font-weight="600" fill="#FFFFFF">Brand-New Item Only</text>
+        <text x="816" y="82" font-family="DM Sans" font-size="11.5" fill="#D6D1C7">Calls GPT-6 Luna / Gemini</text>
+        <text x="816" y="99" font-family="DM Sans" font-size="11.5" fill="#D6D1C7">for the remaining ~30%.</text>
+        <text x="816" y="118" font-family="IBM Plex Mono" font-size="10" font-weight="600" fill="#E6C07B">~600 ms · Cached forever!</text>
+
+        <!-- Feedback Loop Arrow from Step 4 back to Step 2 & 3 -->
+        <path d="M 909 128 L 909 168 L 377 168 L 377 132" fill="none" stroke="#0D4A42" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#algArrG)"/>
+        <line x1="645" y1="168" x2="645" y2="138" stroke="#0D4A42" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#algArrG)"/>
+        <rect x="440" y="156" width="388" height="22" fill="#F7F5F0"/>
+        <text x="454" y="171" font-family="DM Sans" font-size="11" font-weight="700" fill="#0D4A42">Every new AI or Staff answer is saved back to Step 2 &amp; Step 3 forever</text>
+      </svg>
+
+      <!-- 3 Simple Role Division Columns -->
+      <div class="grid grid-cols-3 gap-7 border-t border-ink/20 pt-5 text-[12.5px]">
+        <div>
+          <div class="ed-label text-ink">1 · What Deterministic Code Owns</div>
+          <p class="mt-1.5 text-muted leading-relaxed">
+            <strong>100% of unit parsing &amp; Rupiah math</strong>, single-serve bottle guards, and the zero-guess veto (unclear packs always return <strong class="text-ink">null + 1 question</strong>).
+          </p>
+        </div>
+        <div class="border-l border-rule pl-6">
+          <div class="ed-label text-forest-800">2 · What the Fine-Tuned Layer Owns</div>
+          <p class="mt-1.5 text-muted leading-relaxed">
+            Converts product names into smart coordinates so reworded quotes match locally at <strong>≥85% (Rp 0)</strong> while look-alike traps drop <strong>&lt;85%</strong> and never auto-match.
+          </p>
+        </div>
+        <div class="border-l border-rule pl-6">
+          <div class="ed-label text-ochre-700">3 · What Cloud AI Owns</div>
+          <p class="mt-1.5 text-muted leading-relaxed">
+            Only answers one question on unseen items: <strong>"Is this the same product?"</strong> Once answered, future repeats never pay for Cloud AI again.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between border-t border-rule pt-2.5 text-[11px] text-muted">
+      <span>BUYAMIA · FineTune Hybrid Runtime Algorithm (Rules + Exact L1 + Tuned L2 + Novel Cloud LLM)</span>
+      <span class="tabular">08 / 12</span>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SLIDE 09 — FINETUNE HYBRID ALGORITHM (PART 2: CONNECTED 1 -> 2 -> 3 FLOW)
+       ========================================================================= -->
+  <section class="slide slide-white">
+    <div class="flex items-baseline justify-between border-b border-ink pb-3">
+      <div>
+        <span class="ed-label text-forest-800">FineTune Hybrid Algorithm · Part 2 (Monthly Learning Flow)</span>
+        <h2 class="mt-1 font-serif text-[29px] font-medium leading-tight tracking-[-0.015em] text-ink">
+          How Fine-Tuning Learns Safely—In 3 Connected Steps
+        </h2>
+      </div>
+      <div class="whitespace-nowrap text-xs font-semibold text-forest-800">Step 1 → Step 2 → Step 3</div>
+    </div>
+
+    <div class="my-auto space-y-6">
+      <!-- Connected 3-Step Horizontal Flow with Explicit Arrows -->
+      <div class="flex items-stretch gap-3">
+        <!-- STEP 1 -->
+        <div class="flex-1 border border-ink/20 bg-paper p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-serif text-[28px] leading-none text-forest-800">1</span>
+              <span class="ed-label text-forest-800">Input Data</span>
+            </div>
+            <div class="mt-2 text-[15px] font-bold text-ink">Export Staff Answers</div>
+            <p class="mt-1.5 text-[12px] leading-relaxed text-muted">
+              Once a month, we collect confirmed matches &amp; rejections from hotel staff into two simple lists:
+            </p>
+          </div>
+          <div class="mt-4 space-y-2 border-t border-rule pt-3 text-[11.5px]">
+            <div class="bg-forest-100/80 px-3 py-2 text-ink">
+              <strong class="text-forest-800">SAME ITEM (Pull Closer):</strong><br />
+              "Vanili cair Red Bell" = "Red Bell Essence"
+            </div>
+            <div class="bg-rust-100/80 px-3 py-2 text-ink">
+              <strong class="text-rust-700">DIFFERENT / TRAP (Push Apart):</strong><br />
+              "Chicken Breast" ≠ "Chicken Thigh"<br />
+              "Kecap Manis" ≠ "Kecap Asin"
+            </div>
+          </div>
+        </div>
+
+        <!-- ARROW 1 -> 2 -->
+        <div class="flex flex-col items-center justify-center shrink-0 w-9">
+          <svg viewBox="0 0 36 28" class="w-9 h-7" xmlns="http://www.w3.org/2000/svg">
+            <line x1="2" y1="14" x2="26" y2="14" stroke="#0D4A42" stroke-width="2.4"/>
+            <polygon points="24,7 35,14 24,21" fill="#0D4A42"/>
+          </svg>
+          <span class="text-[9px] font-bold uppercase tracking-wider text-forest-800 mt-0.5">Feeds</span>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="flex-1 border-2 border-forest-800 bg-forest-100/35 p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-serif text-[28px] leading-none text-forest-800">2</span>
+              <span class="ed-label text-forest-800">Train Correction Layer</span>
+            </div>
+            <div class="mt-2 text-[15px] font-bold text-ink">Fit Tiny 4 MB "Hospitality Lens"</div>
+            <p class="mt-1.5 text-[12px] leading-relaxed text-muted">
+              Keep the base language model <strong class="text-ink">untouched</strong> so it never forgets English/Indonesian. Train only a tiny <strong class="text-ink">4 MB correction layer</strong> on top (1.5s, Rp 0):
+            </p>
+          </div>
+
+          <!-- Tiny Intuitive Before -> After Separation Diagram -->
+          <div class="mt-3 border-t border-forest-800/20 pt-3">
+            <svg viewBox="0 0 260 88" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+              <!-- Before Box -->
+              <rect x="2" y="16" width="106" height="68" fill="#FFFFFF" stroke="#D8D3C8" stroke-width="1"/>
+              <text x="55" y="11" text-anchor="middle" font-family="DM Sans" font-size="9" font-weight="700" fill="#57534E">BEFORE (MIXED)</text>
+              <circle cx="38" cy="46" r="6" fill="#0D4A42"/>
+              <circle cx="52" cy="40" r="6" fill="#0D4A42"/>
+              <circle cx="62" cy="52" r="6" fill="#B8422B"/>
+              <text x="55" y="75" text-anchor="middle" font-family="DM Sans" font-size="8.5" fill="#B8422B" font-weight="600">Traps too close (93%)</text>
+
+              <!-- Center Arrow -->
+              <line x1="114" y1="50" x2="139" y2="50" stroke="#0D4A42" stroke-width="2"/>
+              <polygon points="137,45 147,50 137,55" fill="#0D4A42"/>
+
+              <!-- After Box -->
+              <rect x="152" y="16" width="106" height="68" fill="#FFFFFF" stroke="#0D4A42" stroke-width="1.4"/>
+              <text x="205" y="11" text-anchor="middle" font-family="DM Sans" font-size="9" font-weight="700" fill="#0D4A42">AFTER (SEPARATED)</text>
+              <circle cx="174" cy="46" r="6" fill="#0D4A42"/>
+              <circle cx="186" cy="46" r="6" fill="#0D4A42"/>
+              <line x1="206" y1="24" x2="206" y2="62" stroke="#161917" stroke-width="1.2" stroke-dasharray="3 2"/>
+              <circle cx="238" cy="48" r="6" fill="#B8422B"/>
+              <text x="205" y="75" text-anchor="middle" font-family="DM Sans" font-size="8.5" fill="#0D4A42" font-weight="700">Same ≥95% | Trap &lt;75%</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- ARROW 2 -> 3 -->
+        <div class="flex flex-col items-center justify-center shrink-0 w-9">
+          <svg viewBox="0 0 36 28" class="w-9 h-7" xmlns="http://www.w3.org/2000/svg">
+            <line x1="2" y1="14" x2="26" y2="14" stroke="#0D4A42" stroke-width="2.4"/>
+            <polygon points="24,7 35,14 24,21" fill="#0D4A42"/>
+          </svg>
+          <span class="text-[9px] font-bold uppercase tracking-wider text-forest-800 mt-0.5">Tests</span>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="flex-1 border border-ink/20 bg-paper p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-serif text-[28px] leading-none text-ochre-700">3</span>
+              <span class="ed-label text-ochre-700">Safety Gate</span>
+            </div>
+            <div class="mt-2 text-[15px] font-bold text-ink">Pass Hidden Test or Keep Old</div>
+            <p class="mt-1.5 text-[12px] leading-relaxed text-muted">
+              Before going live, the new version (<strong class="text-ink">v2</strong>) must pass a hidden exam of official cases &amp; traps it never saw in Step 2:
+            </p>
+          </div>
+          <div class="mt-4 space-y-2 border-t border-rule pt-3 text-[11.5px]">
+            <div class="bg-forest-100/80 px-3 py-2 text-ink">
+              <strong class="text-forest-800">100% Pass → Switch Live!</strong><br />
+              Swaps from v1 to v2 smoothly with <strong>zero downtime</strong>.
+            </div>
+            <div class="bg-ochre-100/80 px-3 py-2 text-ink">
+              <strong class="text-ochre-700">Miss Even 1 Case → Block!</strong><br />
+              Discard v2 automatically; hotel users stay safely on v1.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Executive Summary Strip -->
+      <div class="grid grid-cols-3 gap-6 border-t border-ink/20 pt-4 text-center">
+        <div>
+          <div class="font-serif text-[24px] leading-none text-forest-800">Rp 0</div>
+          <div class="mt-1 text-xs text-muted">Training &amp; serving cost (runs locally, no GPU bill)</div>
+        </div>
+        <div class="border-x border-rule">
+          <div class="font-serif text-[24px] leading-none text-ink">1.5 sec · 4 MB</div>
+          <div class="mt-1 text-xs text-muted">Update speed &amp; file size (tiny correction layer)</div>
+        </div>
+        <div>
+          <div class="font-serif text-[24px] leading-none text-forest-800">100% Safe</div>
+          <div class="mt-1 text-xs text-muted">Bad updates can never reach hotel purchasing teams</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between border-t border-rule pt-2.5 text-[11px] text-muted">
+      <span>BUYAMIA · FineTune Hybrid Monthly Learning Flow (Step 1 Collect → Step 2 Train Lens → Step 3 Safety Gate)</span>
+      <span class="tabular">09 / 12</span>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SLIDE 08 — SCALE ECONOMICS: API vs. CLOUD GPU BREAKEVEN
+       ========================================================================= -->
+  <section class="slide">
+    <div class="flex items-baseline justify-between border-b border-ink pb-3">
+      <div>
+        <span class="ed-label text-forest-800">Unit Economics &amp; Scale Breakeven</span>
+        <h2 class="mt-1 font-serif text-[29px] font-medium leading-tight tracking-[-0.015em] text-ink">
+          FineTune Hybrid Wins to 15M/Mo—2 Cloud GPUs Win at 50M+
+        </h2>
+      </div>
+      <div class="whitespace-nowrap text-xs text-muted">Official Dec 2026 API &amp; AWS/RunPod Rates</div>
+    </div>
+
+    <div class="my-auto space-y-5">
+      <div class="h-[190px]"><canvas id="chartGpuBreakeven"></canvas></div>
+
+      <table class="ed-table text-[12px] tabular">
+        <thead>
+          <tr>
+            <th class="w-[26%]">Monthly Volume (~100 checks/user)</th>
+            <th class="text-right w-[15%]">Cloud API Only</th>
+            <th class="text-right text-forest-800 w-[21%]">FineTune Hybrid ★ (Luna)</th>
+            <th class="text-right w-[18%]">2× Cloud L4 GPU (HA)</th>
+            <th class="w-[20%]">Clear Winner</th>
+          </tr>
+        </thead>
+        <tbody class="font-mono">
+          <tr>
+            <td class="font-sans font-semibold text-ink">10k / mo <span class="font-normal text-muted">(100 users · Launch)</span></td>
+            <td class="text-right text-rust-700">$5.33</td>
+            <td class="text-right font-bold text-forest-800">$0.37 <span class="text-[10.5px]">(Rp 0.59/hit)</span></td>
+            <td class="text-right text-muted">$1,175</td>
+            <td class="font-sans font-semibold text-forest-800">FineTune Hybrid</td>
+          </tr>
+          <tr>
+            <td class="font-sans font-semibold text-ink">1M / mo <span class="font-normal text-muted">(10k users · Growth)</span></td>
+            <td class="text-right text-rust-700">$533</td>
+            <td class="text-right font-bold text-forest-800">$37 <span class="text-[10.5px]">(Rp 593k/mo)</span></td>
+            <td class="text-right text-muted">$1,175</td>
+            <td class="font-sans font-semibold text-forest-800">FineTune (32× cheaper)</td>
+          </tr>
+          <tr class="bg-linen">
+            <td class="font-sans font-semibold text-ink">15M / mo <span class="font-normal text-muted">(150k users · Regional)</span></td>
+            <td class="text-right text-rust-700">$7,994</td>
+            <td class="text-right font-bold text-forest-800">$556 <span class="text-[10.5px]">(Rp 8.9M/mo)</span></td>
+            <td class="text-right font-semibold text-ink">$1,175 <span class="text-[10.5px]">(Rp 1.25/hit)</span></td>
+            <td class="font-sans font-semibold text-forest-800">FineTune still 2.1× less</td>
+          </tr>
+          <tr class="bg-forest-100/60">
+            <td class="font-sans font-bold text-ink">50M / mo <span class="font-normal text-muted">(500k users · Scale)</span></td>
+            <td class="text-right text-rust-700">$26,645</td>
+            <td class="text-right">$1,853 <span class="text-[10.5px]">(Rp 29.6M/mo)</span></td>
+            <td class="text-right font-bold text-forest-800">$1,175 <span class="text-[10.5px]">(Rp 0.38/hit)</span></td>
+            <td class="font-sans font-bold text-forest-800">2× Cloud GPU HA wins!</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="border-l-2 border-forest-800 bg-forest-100/45 px-4 py-2 text-[12px] text-ink">
+        <strong class="text-forest-800">Why 50M checks/month only needs 2 GPUs:</strong> Exact L1 + Tuned L2 handle 70% of traffic on CPU, leaving only ~6–28 novel req/sec for the GPU cluster (easily served by 2× AWS L4 or RunPod 4090).
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between border-t border-rule pt-2.5 text-[11px] text-muted">
+      <span>BUYAMIA · Cost per Check &amp; Cloud GPU Crossover Analysis (Gemini Flash-Lite: $138/1M · GPT-6 Luna: $37/1M)</span>
+      <span class="tabular">10 / 12</span>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SLIDE 09 — BACKEND RUNTIME CHOICE & HONEST LIMITATIONS (CTO REALISM)
+       ========================================================================= -->
+  <section class="slide slide-white">
+    <div class="flex items-baseline justify-between border-b border-ink pb-3">
+      <div>
+        <span class="ed-label text-forest-800">Engineering Pragmatism · Stack &amp; Trade-Offs</span>
+        <h2 class="mt-1 font-serif text-[29px] font-medium leading-tight tracking-[-0.015em] text-ink">
+          Ship Python on Day 1. Upgrade to Go or Rust Only When Scale Demands It.
+        </h2>
+      </div>
+      <div class="whitespace-nowrap text-xs font-semibold text-forest-800">30/30 Live 3-Engine Parity</div>
+    </div>
+
+    <div class="my-auto grid grid-cols-12 gap-9 items-center">
+      <!-- Left 6 cols: Clean 3-Runtime Throughput & RAM Chart -->
+      <div class="col-span-6">
+        <div class="flex items-baseline justify-between mb-2">
+          <span class="text-xs font-bold text-ink">300-Req Stress Test: Throughput (req/s) &amp; RAM (MB)</span>
+          <span class="text-[11px] text-muted">Identical API &amp; 15/15 score</span>
+        </div>
+        <div class="h-[220px]"><canvas id="chartRuntimeSimple"></canvas></div>
+        <div class="mt-3 space-y-1.5 border-t border-rule pt-3 text-[12px] text-muted">
+          <div><strong class="text-ink">Python FastAPI (Day-1 Pick):</strong> Fastest team velocity &amp; native AI ecosystem (164 req/s, 96 MB RAM).</div>
+          <div><strong class="text-forest-800">Go Fiber / Rust Actix (Drop-In Scale):</strong> Already built &amp; verified at 30/30 parity—3× lighter RAM (32 MB) &amp; 4 ms p99 tail latency.</div>
+        </div>
+      </div>
+
+      <!-- Right 6 cols: Honest Limitations & Next Safeguards -->
+      <div class="col-span-6 space-y-4 border-l border-rule pl-8">
+        <div class="ed-label text-rust-700">Honest Limitations · What It Still Gets Wrong</div>
+
+        <div class="space-y-3.5 text-[12.5px]">
+          <div class="border-b border-rule pb-3">
+            <div class="font-bold text-ink">1 · Brand-New Local Slang or Unlisted Packs</div>
+            <p class="mt-0.5 text-muted leading-relaxed">
+              An unfamiliar shorthand pack (e.g., <em>"1 ball"</em> or a brand-new distributor SKU) needs 1 staff confirmation the first time—by design, it never guesses.
+            </p>
+          </div>
+
+          <div class="border-b border-rule pb-3">
+            <div class="font-bold text-ink">2 · Cross-Dimension Conversions (Count ↔ Weight)</div>
+            <p class="mt-0.5 text-muted leading-relaxed">
+              Converting <em>tray of 30 eggs</em> to <em>per kg</em> or <em>18 kg oil</em> to <em>liters</em> requires product-specific density/weight. We pause and ask once, then save it permanently.
+            </p>
+          </div>
+
+          <div>
+            <div class="font-bold text-ink">3 · Local Laptop GPU vs. Production Cloud GPU</div>
+            <p class="mt-0.5 text-muted leading-relaxed">
+              Our local 6 GB laptop experiment proved tuning lifts a 7B model from <strong>27% → 93%</strong> at $0 API cost, but real production traffic needs 24 GB Cloud GPUs (vLLM) for ~200 ms speed.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between border-t border-rule pt-2.5 text-[11px] text-muted">
+      <span>BUYAMIA · Backend Stack Parity &amp; Honest Engineering Boundaries</span>
+      <span class="tabular">11 / 12</span>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SLIDE 10 — EXECUTIVE ROLLOUT ROADMAP (DEEP FOREST INK)
+       ========================================================================= -->
+  <section class="slide slide-ink">
+    <div class="flex items-center justify-between border-b border-white/15 pb-4 text-[11px] text-white/60">
+      <span class="ed-label text-white/80">Recommended Rollout Plan</span>
+      <span>15/15 Official Accuracy · Zero Rewrites Required</span>
+    </div>
+
+    <div class="my-auto space-y-9">
+      <div class="max-w-4xl">
+        <h2 class="font-serif text-[42px] font-medium leading-[1.08] tracking-[-0.02em] text-white">
+          Ship Simple Today.<br /><span class="italic text-[#9CC7BC]">Scale to 50M Checks Without Rewriting a Line.</span>
+        </h2>
+        <p class="mt-3.5 text-[15px] leading-[1.6] text-white/75">
+          Because exact rules and smart caching absorb 70% of workload upfront, Buyamia launches for pennies today and upgrades smoothly as transaction volume grows.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-8 border-t border-white/20 pt-7">
+        <div>
+          <div class="flex items-baseline gap-2.5">
+            <span class="font-serif text-[30px] leading-none text-[#9CC7BC]">01</span>
+            <span class="ed-label text-[#9CC7BC]">Launch · Day 1</span>
+          </div>
+          <div class="mt-2.5 text-[16px] font-bold text-white">Ship BasicFlow (Python)</div>
+          <p class="mt-1.5 text-[13px] leading-relaxed text-white/75">
+            Exact unit math + exact cache + PostgreSQL audit log. <strong class="text-white">100% accurate</strong>, costs <strong class="text-white">$2–$23/month</strong>, and captures real buyer clarifications from Day 1.
+          </p>
+        </div>
+
+        <div class="border-l border-white/15 pl-7">
+          <div class="flex items-baseline gap-2.5">
+            <span class="font-serif text-[30px] leading-none text-[#E6C07B]">02</span>
+            <span class="ed-label text-[#E6C07B]">Growth · 100k–15M / Mo ★</span>
+          </div>
+          <div class="mt-2.5 text-[16px] font-bold text-white">Activate FineTune Hybrid</div>
+          <p class="mt-1.5 text-[13px] leading-relaxed text-white/75">
+            Turn on our tuned local rewording cache + GPT-6 Luna. Cuts cost to <strong class="text-white">Rp 0.59/check ($37/mo at 1M)</strong> with <strong class="text-white">0% trap errors</strong>.
+          </p>
+        </div>
+
+        <div class="border-l border-white/15 pl-7">
+          <div class="flex items-baseline gap-2.5">
+            <span class="font-serif text-[30px] leading-none text-white">03</span>
+            <span class="ed-label text-white/80">Scale · 15M–50M+ / Mo</span>
+          </div>
+          <div class="mt-2.5 text-[16px] font-bold text-white">Go/Rust + 2× Cloud GPU</div>
+          <p class="mt-1.5 text-[13px] leading-relaxed text-white/75">
+            Flip traffic to our verified Go/Rust service + <strong class="text-white">2× Cloud GPUs</strong> (<strong class="text-white">Rp 0.38/check</strong>, 100% VPC privacy) and evolve to Master SKU matching.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between border-t border-white/15 pt-5">
+        <div class="text-xs text-white/65">
+          Live demo ready: <strong class="text-white">100 curated Bali procurement items</strong> (incl. all 30 official cases) + real-time Buyer &amp; Supplier workbench.
+        </div>
+        <div class="font-serif text-lg italic text-white whitespace-nowrap">Naufal Andya Faiz</div>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between border-t border-white/15 pt-3 text-[11px] text-white/60">
+      <span>BUYAMIA Senior AI Engineer Assessment · Like-for-Like Price Comparison</span>
+      <span class="tabular">12 / 12</span>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       CHART.JS (3 CLEAN EXECUTIVE CHARTS · DIRECT DATA LABELS)
+       ========================================================================= -->
+  <script>
+    Chart.register(ChartDataLabels);
+    Chart.defaults.font.family = "'DM Sans', system-ui, sans-serif";
+    Chart.defaults.color = "#57534E";
+    Chart.defaults.animation = false;
+
+    const gridColor = "#E5E0D6";
+    const inkColor = "#161917";
+    const forestColor = "#0D4A42";
+    const rustColor = "#B8422B";
+    const ochreColor = "#9A6316";
+    const stoneColor = "#A8A29E";
+
+    // Custom vertical 85% Auto-Match Cutoff Line plugin for Slide 07
+    const cutoffLinePlugin = {
+      id: "cutoffLine",
+      afterDatasetsDraw(chart) {
+        const { ctx, chartArea: { top, bottom }, scales: { x } } = chart;
+        const xPos = x.getPixelForValue(85);
+        ctx.save();
+        ctx.beginPath();
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = "#161917";
+        ctx.lineWidth = 1.6;
+        ctx.moveTo(xPos, top - 4);
+        ctx.lineTo(xPos, bottom);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#161917";
+        ctx.font = "700 9.5px 'DM Sans', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("85% Auto-Match Line", xPos, top - 8);
+        ctx.restore();
+      }
+    };
+
+    // Chart 1 (Slide 07): Before vs After Tuning (% with Visible 85% Cutoff Line)
+    new Chart(document.getElementById("chartContrastiveGap"), {
+      type: "bar",
+      plugins: [cutoffLinePlugin],
+      data: {
+        labels: [
+          "Same · Vanilla (Reworded)",
+          "Same · Sunlight Refill",
+          "Trap · Breast vs. Thigh",
+          "Trap · Arabica vs. Robusta",
+          "Trap · Beer 330 vs. 620 ml",
+          "Trap · Sweet vs. Salty Soy"
+        ],
+        datasets: [
+          {
+            label: "Before Tuning (Untuned)",
+            data: [98, 94, 93, 92, 80, 86],
+            backgroundColor: stoneColor,
+            borderRadius: 2,
+            datalabels: {
+              anchor: "end", align: "right", offset: 4, color: "#57534E",
+              font: { family: "'IBM Plex Mono'", weight: "500", size: 9.5 },
+              formatter: (v) => v + "%"
+            }
+          },
+          {
+            label: "After Tuning (Fine-Tuned ★)",
+            data: [97, 96, 74, 60, 53, 26],
+            backgroundColor: [forestColor, forestColor, rustColor, rustColor, rustColor, rustColor],
+            borderRadius: 2,
+            datalabels: {
+              anchor: "end", align: "right", offset: 4, color: inkColor,
+              font: { family: "'IBM Plex Mono'", weight: "700", size: 10 },
+              formatter: (v) => v + "%"
+            }
+          }
+        ]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { top: 20, right: 44 } },
+        plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 10.5 } } } },
+        scales: {
+          x: {
+            min: 0, max: 110,
+            title: { display: true, text: "← Safely Blocked (<85%)   |   Auto-Match at Rp 0 (≥85%) →", font: { size: 10, weight: "600" } },
+            grid: { color: gridColor }, border: { color: inkColor },
+            ticks: { callback: (v) => (v <= 100 ? v + "%" : "") }
+          },
+          y: { grid: { display: false }, border: { color: inkColor }, ticks: { font: { size: 10.5, weight: "600" }, color: inkColor } }
+        }
+      }
+    });
+
+    // Chart 2 (Slide 08): Monthly Cost Crossover Curve (Log Scale)
+    new Chart(document.getElementById("chartGpuBreakeven"), {
+      type: "line",
+      data: {
+        labels: ["10k / mo", "100k / mo", "1M / mo", "5M / mo", "15M / mo", "50M / mo"],
+        datasets: [
+          {
+            label: "Cloud API Only",
+            data: [5.33, 53.29, 532.9, 2664.5, 7993.5, 26645],
+            borderColor: rustColor, backgroundColor: rustColor, borderWidth: 2, pointRadius: 3.5, borderDash: [4, 3],
+            datalabels: { display: (ctx) => ctx.dataIndex === 5, align: "right", offset: 6, color: rustColor, font: { family: "'IBM Plex Mono'", weight: "700", size: 10 }, formatter: (v) => "$" + Math.round(v).toLocaleString() }
+          },
+          {
+            label: "FineTune Hybrid ★ (GPT-6 Luna)",
+            data: [0.37, 3.71, 37.05, 185.25, 555.75, 1852.5],
+            borderColor: forestColor, backgroundColor: forestColor, borderWidth: 3, pointRadius: 4,
+            datalabels: {
+              display: (ctx) => ctx.dataIndex >= 2,
+              align: (ctx) => (ctx.dataIndex === 5 ? "right" : "bottom"),
+              offset: (ctx) => (ctx.dataIndex === 5 ? 6 : 6),
+              color: forestColor,
+              font: { family: "'IBM Plex Mono'", weight: "700", size: 10 },
+              formatter: (v) => "$" + Math.round(v).toLocaleString()
+            }
+          },
+          {
+            label: "2× Cloud L4 GPUs HA ($1,175 fixed)",
+            data: [1175.3, 1175.3, 1175.3, 1175.3, 1175.3, 1175.3],
+            borderColor: inkColor, backgroundColor: inkColor, borderWidth: 2, borderDash: [6, 4], pointRadius: 0,
+            datalabels: {
+              display: (ctx) => ctx.dataIndex === 1 || ctx.dataIndex === 5,
+              align: (ctx) => (ctx.dataIndex === 5 ? "bottom" : "top"),
+              offset: (ctx) => (ctx.dataIndex === 5 ? 8 : 6),
+              color: inkColor,
+              font: { family: "'IBM Plex Mono'", weight: "700", size: 10 },
+              formatter: (v, ctx) => (ctx.dataIndex === 5 ? "$1,175 (Wins!)" : "$1,175 fixed")
+            }
+          }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        layout: { padding: { top: 14, right: 70 } },
+        plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 10.5 } } } },
+        scales: {
+          x: { grid: { display: false }, border: { color: inkColor }, ticks: { font: { size: 10.5, weight: "600" }, color: inkColor } },
+          y: {
+            type: "logarithmic", min: 0.2, max: 100000,
+            title: { display: true, text: "USD / Month (Log Scale)", font: { size: 10 } },
+            grid: { color: gridColor }, border: { display: false },
+            ticks: { callback: (v) => ([1, 10, 100, 1000, 10000].includes(v) ? "$" + v.toLocaleString() : "") }
+          }
+        }
+      }
+    });
+
+    // Chart 3 (Slide 09): Simple 3-Runtime Throughput & RAM Comparison
+    new Chart(document.getElementById("chartRuntimeSimple"), {
+      type: "bar",
+      data: {
+        labels: ["Python · FastAPI", "Go · Fiber v3", "Rust · Actix-web"],
+        datasets: [
+          {
+            label: "Throughput (req/s)",
+            data: [163.8, 177.5, 144.2],
+            backgroundColor: forestColor,
+            borderRadius: 2,
+            datalabels: { anchor: "end", align: "end", offset: 2, color: forestColor, font: { family: "'IBM Plex Mono'", weight: "700", size: 10 }, formatter: (v) => Math.round(v) + " rps" }
+          },
+          {
+            label: "Memory RAM (MB)",
+            data: [95.7, 31.7, 41.7],
+            backgroundColor: "#57534E",
+            borderRadius: 2,
+            datalabels: { anchor: "end", align: "end", offset: 2, color: "#57534E", font: { family: "'IBM Plex Mono'", weight: "600", size: 10 }, formatter: (v) => Math.round(v) + " MB" }
+          }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        layout: { padding: { top: 20 } },
+        plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 10.5 } } } },
+        scales: {
+          x: { grid: { display: false }, border: { color: inkColor }, ticks: { font: { size: 10.5, weight: "600" }, color: inkColor } },
+          y: { beginAtZero: true, max: 220, grid: { color: gridColor }, border: { display: false } }
+        }
+      }
+    });
+
+    window.__CHARTS_READY__ = true;
+  </script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+{
+  "model": "HistGradientBoostingClassifier (LightGBM-equivalent GBDT)",
+  "train_samples": 3600,
+  "val_samples": 900,
+  "train_time_s": 9.34,
+  "val_roc_auc": 1.0,
+  "val_f1": 1.0,
+  "inference_ms_per_1000_offers": 80.66,
+  "model_size_kb": 143.3,
+  "volatility_stress_40": {
+    "base_static_rules": {
+      "accuracy_pct": 50.0,
+      "precision": 0.5,
+      "recall": 0.25,
+      "f1": 0.3333
+    },
+    "tuned_ml_gbdt": {
+      "accuracy_pct": 100.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "official_30_zero_leakage_audit": {
+    "evaluated_convertible_cases": 26,
+    "base_static_correct": 26,
+    "ml_gbdt_correct": 26,
+    "base_acc_pct": 100.0,
+    "ml_acc_pct": 100.0,
+    "details": [
+      {
+        "case_id": 1,
+        "item": "Vanilla essence Red Bell 55ml",
+        "cat_tier": 1,
+        "diff_pct": -21.44,
+        "truth": 0,
+        "base_pred": 0,
+        "ml_pred": 0,
+        "ml_prob": 0.0
+      },
+      {
+        "case_id": 2,
+        "item": "Shrimp cracker Finna 380 gr",
+        "cat_tier": 1,
+        "diff_pct": -16.87,
+        "truth": 0,
+        "base_pred": 0,
+        "ml_pred": 0,
+        "ml_prob": 0.0
+      },
+      {
+        "case_id": 3,
+        "item": "Garlic powder Jays 80 gr",
+        "cat_tier": 1,
+        "diff_pct": -6.15,
+        "truth": 0,
+        "base_pred": 0,
+        "ml_pred": 0,
+        "ml_prob": 0.0
+      },
+      {
+        "case_id": 4,
+        "item": "Pen (ballpoint, black)",
+        "cat_tier": 0,
+        "diff_pct": -90.0,
+        "truth": 1,
+        "base_pred": 1,
+        "ml_pred": 1,
+        "ml_prob": 1.0
+      },
+      {
+        "case_id": 5,
+        "item": "Sweet soy sauce ABC",
+        "cat_tier": 1,
+        "diff_pct": -47.91,
+        "truth": 1,
+        "base_pred": 1,
+        "ml_pred": 1,
+        "ml_prob": 1.0
+      },
+      {
+        "case_id": 6,
+        "item": "Tomato sauce ABC galon 5.7 kg",
+        "cat_tier": 1,
+        "diff_pct": -5.49,
+        "truth": 0,
+        "base_pred": 0,
+        "ml_pred": 0,
+        "ml_prob": 0.0
+      },
+      {
+        "case_id": 7,
+        "item": "Toilet paper Livi Evo Premium",
+        "cat_tier": 0,
+        "diff_pct": -0.18,
+        "truth": 0,
+        "base_pred": 0,
+        "ml_pred": 0,
+        "ml_prob": 0.0
+      },
+      {
+        "case_id": 8,
+        "item": "Rice vinegar Narcissus 600 ml",
+        "cat_tier": 1,
+        "diff_pct": -8.34,
+        "truth": 0,
+        "base_pred": 0,
+        "ml_pred": 0,
+        "ml_prob": 0.0
+      },
+      {
+        "case_id": 11,
+        "item": "Wooden fork",
+        "cat_tier": 0,
+        "diff_pct": 0.0,
+        "truth": 0,
+        "base_pred": 0,
+        "ml_pred": 0,
+        "ml_prob": 0.0
+      },
+      {
+        "case_id": 12,
+        "item": "Steel wool dish scrubber",
+        "cat_tier": 0,
+        "diff_pct": -18.22,
+        "truth": 0,
+        "base_pred": 0,
+        "ml_pred": 0,
+        "ml_prob": 0.0
+      },
+      {
+        "case_id": 13,
+        "item": "Dish sponge",
+        "cat_tier": 0,
+        "diff_pct": -41.02,
+        "truth": 0,
+        "base_pred": 0,
+        "ml_pred": 0,
+        "ml_prob": 0.0
+      },
+      {
+        "case_id": 14,
+        "item": "Paper printer A4",
+        "cat_tier": 0,
+        "diff_pct": -99.8,
+        "truth": 1,
+        "base_pred": 1,
+        "ml_pred": 1,
+        "ml_prob": 1.0
+      },
+      {
+        "case_id": 15,
+        "item": "Garbage bag Klin Pak 80x100 (8 pcs)",
+        "cat_tier": 0,
+        "diff_pct": 31.58,
+        "truth": 0,
+        "base_pred": 0,
+        "ml_pred": 0,
+        "ml_prob": 0.0
+      },
+      {
+        "case_id": 16,
+        "item": "Soda water Polaris 330 ml",
+        "cat_tier": 0,
+        "diff_pct": 1.02,
+        "truth": 0,
+        "base_pred": 0,
+        "ml_pred": 0,
+        "ml_prob": 0.0
+      },
+      {
+        "case_id": 17,
+        "item": "Corn starch Maizena 1 kg",
+        "cat_tier": 1,
+        "diff_pct": -10.8,
+        "truth": 0,
+        "base_pred": 0,
+        "ml_pred": 0,
+        "ml_prob": 0.0
+      },
+      {
+        "case_id": 19,
+        "item": "Coffee capsule Excelso",
+        "cat_tier": 0,
+        "diff_pct": -99.06,
+        "truth": 1,
+        "base_pred": 1,
+        "ml_pred": 1,
+        "ml_prob": 1.0
+      },
+      {
+        "case_id": 20,
+        "item": "Flour Cakra Kembar",
+        "cat_tier": 1,
+        "diff_pct": -2.19,
+        "truth": 0,
+        "base_pred": 0,
+        "ml_pred": 0,
+        "ml_prob": 0.0
+      },
+      {
+        "case_id": 22,
+        "item": "Cooking oil Bimoli 18 L",
+        "cat_tier": 1,
+        "diff_pct": 20.0,
+        "truth": 0,
+        "base_pred": 0,
+        "ml_pred": 0,
+        "ml_prob": 0.0
+      },
+      {
+        "case_id": 23,
+        "item": "Mineral water gallon 19 L",
+        "cat_tier": 0,
+        "diff_pct": 9.09,
+        "truth": 0,
+        "base_pred": 0,
+        "ml_pred": 0,
+        "ml_prob": 0.0
+      },
+      {
+        "case_id": 24,
+        "item": "Sugar 50 kg",
+        "cat_tier": 1,
+        "diff_pct": 5.77,
+        "truth": 0,
+        "base_pred": 0,
+        "ml_pred": 0,
+        "ml_prob": 0.0
+      },
+      {
+        "case_id": 25,
+        "item": "Rice premium 25 kg",
+        "cat_tier": 1,
+        "diff_pct": 13.04,
+        "truth": 0,
+        "base_pred": 0,
+        "ml_pred": 0,
+        "ml_prob": 0.0
+      },
+      {
+        "case_id": 26,
+        "item": "Shallots",
+        "cat_tier": 2,
+        "diff_pct": 10.53,
+        "truth": 0,
+        "base_pred": 0,
+        "ml_pred": 0,
+        "ml_prob": 0.0
+      },
+      {
+        "case_id": 27,
+        "item": "Bird's eye chilli",
+        "cat_tier": 2,
+        "diff_pct": -90.0,
+        "truth": 1,
+        "base_pred": 1,
+        "ml_pred": 1,
+        "ml_prob": 0.999
+      },
+      {
+        "case_id": 28,
+        "item": "Drinking glass 350 ml",
+        "cat_tier": 0,
+        "diff_pct": -6.67,
+        "truth": 0,
+        "base_pred": 0,
+        "ml_pred": 0,
+        "ml_prob": 0.0
+      },
+      {
+        "case_id": 29,
+        "item": "Dish soap Sunlight 5 L",
+        "cat_tier": 1,
+        "diff_pct": 64.59,
+        "truth": 0,
+        "base_pred": 0,
+        "ml_pred": 0,
+        "ml_prob": 0.0
+      },
+      {
+        "case_id": 30,
+        "item": "Honey 650 ml",
+        "cat_tier": 1,
+        "diff_pct": -4.6,
+        "truth": 0,
+        "base_pred": 0,
+        "ml_pred": 0,
+        "ml_prob": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,974 @@
+{
+  "dataset_name": "buyamia_synthetic_30_hard_cases",
+  "version": "1.0.0",
+  "total_cases": 30,
+  "total_offers": 33,
+  "cases": [
+    {
+      "case_id": "CASE-01",
+      "category": "extreme_unit_conversion",
+      "difficulty": "hard",
+      "client_item": {
+        "name": "Olive oil extra virgin",
+        "unit": "1 L",
+        "quantity": 5,
+        "current_price": 185000
+      },
+      "offers": [
+        {
+          "product_name": "Bertolli Extra Virgin Olive Oil",
+          "pack_description": "botol 55ml",
+          "price": 16500
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "yes",
+          "expected_converted_price_idr": 300000.0,
+          "expected_diff_idr": 115000.0,
+          "expected_diff_pct": 62.16,
+          "expected_flags": [
+            "different_size"
+          ],
+          "must_have_question": false,
+          "notes": "PDF example: generic client item + extreme 55ml -> 1L conversion (+62.16%)"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-02",
+      "category": "compound_pack_conversion",
+      "difficulty": "medium",
+      "client_item": {
+        "name": "Susu UHT Full Cream",
+        "unit": "1 L",
+        "quantity": 24,
+        "current_price": 19500
+      },
+      "offers": [
+        {
+          "product_name": "Greenfields UHT Full Cream",
+          "pack_description": "12x1L karton",
+          "price": 222000
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "yes",
+          "expected_converted_price_idr": 18500.0,
+          "expected_diff_idr": -1000.0,
+          "expected_diff_pct": -5.13,
+          "expected_flags": [
+            "different_size"
+          ],
+          "must_have_question": false,
+          "notes": "PDF compound pack 12x1L carton -> per 1L = Rp 18,500 (-5.13%)"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-03",
+      "category": "indonesian_decimal_comma",
+      "difficulty": "medium",
+      "client_item": {
+        "name": "Air Mineral Aqua",
+        "unit": "1 L",
+        "quantity": 50,
+        "current_price": 4500
+      },
+      "offers": [
+        {
+          "product_name": "Aqua Air Mineral",
+          "pack_description": "botol 1,5 L",
+          "price": 6300
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "yes",
+          "expected_converted_price_idr": 4200.0,
+          "expected_diff_idr": -300.0,
+          "expected_diff_pct": -6.67,
+          "expected_flags": [
+            "different_size"
+          ],
+          "must_have_question": false,
+          "notes": "Indonesian decimal comma '1,5 L' -> 1500ml"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-04",
+      "category": "bilingual_weight_conversion",
+      "difficulty": "medium",
+      "client_item": {
+        "name": "Mentega Anchor Unsalted",
+        "unit": "1 kg",
+        "quantity": 10,
+        "current_price": 165000
+      },
+      "offers": [
+        {
+          "product_name": "Anchor Unsalted Butter",
+          "pack_description": "blok 250gr",
+          "price": 44000
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "yes",
+          "expected_converted_price_idr": 176000.0,
+          "expected_diff_idr": 11000.0,
+          "expected_diff_pct": 6.67,
+          "expected_flags": [
+            "different_size"
+          ],
+          "must_have_question": false,
+          "notes": "Bilingual Mentega=Butter + Indonesian 'gr' unit conversion"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-05",
+      "category": "nested_compound_pack",
+      "difficulty": "hard",
+      "client_item": {
+        "name": "Coca-Cola Regular",
+        "unit": "330 ml",
+        "quantity": 120,
+        "current_price": 5500
+      },
+      "offers": [
+        {
+          "product_name": "Coca Cola Original",
+          "pack_description": "dus isi 24 kaleng @ 330ml",
+          "price": 124800
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "yes",
+          "expected_converted_price_idr": 5200.0,
+          "expected_diff_idr": -300.0,
+          "expected_diff_pct": -5.45,
+          "expected_flags": [
+            "different_size"
+          ],
+          "must_have_question": false,
+          "notes": "Indonesian nested carton 'dus isi 24 kaleng @ 330ml'"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-06",
+      "category": "indonesian_ons_unit",
+      "difficulty": "hard",
+      "client_item": {
+        "name": "Bawang Putih Kating",
+        "unit": "1 kg",
+        "quantity": 15,
+        "current_price": 42000
+      },
+      "offers": [
+        {
+          "product_name": "Bawang Putih Kating Lokal",
+          "pack_description": "5 ons",
+          "price": 20000
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "yes",
+          "expected_converted_price_idr": 40000.0,
+          "expected_diff_idr": -2000.0,
+          "expected_diff_pct": -4.76,
+          "expected_flags": [
+            "different_size"
+          ],
+          "must_have_question": false,
+          "notes": "Indonesian metric 'ons' = 100g (NOT US oz 28.35g!)"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-07",
+      "category": "anti_double_count_lusin",
+      "difficulty": "hard",
+      "client_item": {
+        "name": "Sendok Makan Stainless 18/10",
+        "unit": "1 pcs",
+        "quantity": 100,
+        "current_price": 9500
+      },
+      "offers": [
+        {
+          "product_name": "Sendok Makan Stainless Steel 18/10",
+          "pack_description": "2 lusin (24 pcs)",
+          "price": 216000
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "yes",
+          "expected_converted_price_idr": 9000.0,
+          "expected_diff_idr": -500.0,
+          "expected_diff_pct": -5.26,
+          "expected_flags": [
+            "different_size"
+          ],
+          "must_have_question": false,
+          "notes": "Parenthetical restatement '2 lusin (24 pcs)' must NOT multiply 2*12*24!"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-08",
+      "category": "indonesian_slang_migor",
+      "difficulty": "medium",
+      "client_item": {
+        "name": "Minyak Goreng Kelapa Sawit",
+        "unit": "1 L",
+        "quantity": 40,
+        "current_price": 18000
+      },
+      "offers": [
+        {
+          "product_name": "Migor Bimoli Spesial",
+          "pack_description": "jerigen 5L",
+          "price": 87500
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "yes",
+          "expected_converted_price_idr": 17500.0,
+          "expected_diff_idr": -500.0,
+          "expected_diff_pct": -2.78,
+          "expected_flags": [
+            "different_size"
+          ],
+          "must_have_question": false,
+          "notes": "Indonesian procurement slang 'Migor' = Minyak Goreng + generic client item"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-09",
+      "category": "valid_b2b_discount_no_false_positive",
+      "difficulty": "easy",
+      "client_item": {
+        "name": "Oatside Barista Blend",
+        "unit": "1 L",
+        "quantity": 60,
+        "current_price": 39000
+      },
+      "offers": [
+        {
+          "product_name": "Oatside Barista Blend Oat Milk",
+          "pack_description": "1L tetrapak",
+          "price": 34320
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "yes",
+          "expected_converted_price_idr": 34320.0,
+          "expected_diff_idr": -4680.0,
+          "expected_diff_pct": -12.0,
+          "expected_flags": [],
+          "must_have_question": false,
+          "notes": "Exact match, same size, legitimate -12% B2B discount must NOT flag price error"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-10",
+      "category": "variant_mismatch_kecap",
+      "difficulty": "medium",
+      "client_item": {
+        "name": "Kecap Manis Bango",
+        "unit": "600 ml",
+        "quantity": 12,
+        "current_price": 28000
+      },
+      "offers": [
+        {
+          "product_name": "Kecap Asin Bango",
+          "pack_description": "600 ml botol",
+          "price": 25000
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "no",
+          "expected_converted_price_idr": null,
+          "expected_diff_idr": null,
+          "expected_diff_pct": null,
+          "expected_flags": [],
+          "must_have_question": false,
+          "notes": "Sweet soy sauce vs salty soy sauce — same brand, incompatible culinary variant"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-11",
+      "category": "product_class_mismatch_skm",
+      "difficulty": "medium",
+      "client_item": {
+        "name": "Susu UHT Full Cream",
+        "unit": "1 L",
+        "quantity": 30,
+        "current_price": 19500
+      },
+      "offers": [
+        {
+          "product_name": "Frisian Flag SKM Putih",
+          "pack_description": "kaleng 370gr",
+          "price": 13500
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "no",
+          "expected_converted_price_idr": null,
+          "expected_diff_idr": null,
+          "expected_diff_pct": null,
+          "expected_flags": [
+            "unit_mismatch"
+          ],
+          "must_have_question": false,
+          "notes": "UHT milk vs Sweetened Condensed Milk (SKM) — completely different product"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-12",
+      "category": "meat_cut_mismatch",
+      "difficulty": "hard",
+      "client_item": {
+        "name": "Dada Ayam Fillet Boneless",
+        "unit": "1 kg",
+        "quantity": 25,
+        "current_price": 58000
+      },
+      "offers": [
+        {
+          "product_name": "Ayam Broiler Karkas Utuh",
+          "pack_description": "1 kg",
+          "price": 36000
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "no",
+          "expected_converted_price_idr": null,
+          "expected_diff_idr": null,
+          "expected_diff_pct": null,
+          "expected_flags": [],
+          "must_have_question": false,
+          "notes": "Boneless chicken breast fillet vs whole carcass — different yield & product"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-13",
+      "category": "coffee_species_mismatch",
+      "difficulty": "medium",
+      "client_item": {
+        "name": "Biji Kopi Kintamani Arabica",
+        "unit": "1 kg",
+        "quantity": 20,
+        "current_price": 195000
+      },
+      "offers": [
+        {
+          "product_name": "Kopi Bali Robusta Dark Roast",
+          "pack_description": "1 kg bag",
+          "price": 110000
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "no",
+          "expected_converted_price_idr": null,
+          "expected_diff_idr": null,
+          "expected_diff_pct": null,
+          "expected_flags": [],
+          "must_have_question": false,
+          "notes": "Arabica vs Robusta — fundamentally different coffee grade"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-14",
+      "category": "non_convertible_cup_spec",
+      "difficulty": "hard",
+      "client_item": {
+        "name": "Paper Cup Hot 12oz Double Wall",
+        "unit": "1 pcs",
+        "quantity": 1000,
+        "current_price": 850
+      },
+      "offers": [
+        {
+          "product_name": "Paper Cup Hot 8oz Double Wall",
+          "pack_description": "pack 50 pcs",
+          "price": 32500
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "no",
+          "expected_converted_price_idr": null,
+          "expected_diff_idr": null,
+          "expected_diff_pct": null,
+          "expected_flags": [
+            "different_size"
+          ],
+          "must_have_question": false,
+          "notes": "12oz cup vs 8oz cup — non-convertible physical capacity spec"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-15",
+      "category": "oil_grade_mismatch",
+      "difficulty": "hard",
+      "client_item": {
+        "name": "Extra Virgin Olive Oil",
+        "unit": "1 L",
+        "quantity": 10,
+        "current_price": 190000
+      },
+      "offers": [
+        {
+          "product_name": "Borges Olive Pomace Oil",
+          "pack_description": "1 L botol",
+          "price": 115000
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "no",
+          "expected_converted_price_idr": null,
+          "expected_diff_idr": null,
+          "expected_diff_pct": null,
+          "expected_flags": [],
+          "must_have_question": false,
+          "notes": "Extra Virgin vs Pomace olive oil — distinct hospitality culinary grade"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-16",
+      "category": "linen_gsm_mismatch",
+      "difficulty": "hard",
+      "client_item": {
+        "name": "Handuk Mandi Hotel Putih 600gsm",
+        "unit": "1 pcs",
+        "quantity": 50,
+        "current_price": 135000
+      },
+      "offers": [
+        {
+          "product_name": "Handuk Mandi Katun 300gsm",
+          "pack_description": "1 pcs",
+          "price": 65000
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "no",
+          "expected_converted_price_idr": null,
+          "expected_diff_idr": null,
+          "expected_diff_pct": null,
+          "expected_flags": [],
+          "must_have_question": false,
+          "notes": "600gsm luxury hotel towel vs 300gsm light towel — non-equivalent spec"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-17",
+      "category": "ambiguous_container_dus",
+      "difficulty": "hard",
+      "client_item": {
+        "name": "Susu UHT Full Cream Greenfields",
+        "unit": "1 L",
+        "quantity": 24,
+        "current_price": 21000
+      },
+      "offers": [
+        {
+          "product_name": "Greenfields UHT Full Cream",
+          "pack_description": "1 dus",
+          "price": 240000
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "unsure",
+          "expected_converted_price_idr": null,
+          "expected_diff_idr": null,
+          "expected_diff_pct": null,
+          "expected_flags": [
+            "unit_mismatch"
+          ],
+          "must_have_question": true,
+          "notes": "ZERO-SILENT-GUESS: '1 dus' has unknown unit count — NEVER assume 12!"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-18",
+      "category": "cross_dimension_mass_vs_volume",
+      "difficulty": "hard",
+      "client_item": {
+        "name": "Minyak Goreng Tropical",
+        "unit": "1 L",
+        "quantity": 20,
+        "current_price": 18500
+      },
+      "offers": [
+        {
+          "product_name": "Minyak Goreng Tropical",
+          "pack_description": "jerigen 18 kg",
+          "price": 315000
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "unsure",
+          "expected_converted_price_idr": null,
+          "expected_diff_idr": null,
+          "expected_diff_pct": null,
+          "expected_flags": [
+            "unit_mismatch"
+          ],
+          "must_have_question": true,
+          "notes": "ZERO-SILENT-GUESS: 1 L (VOLUME) vs 18 kg (MASS) — never guess oil density silently!"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-19",
+      "category": "ambiguous_container_tray",
+      "difficulty": "hard",
+      "client_item": {
+        "name": "Telur Ayam Negeri",
+        "unit": "1 kg",
+        "quantity": 30,
+        "current_price": 29000
+      },
+      "offers": [
+        {
+          "product_name": "Telur Ayam Negeri Segar",
+          "pack_description": "1 tray",
+          "price": 54000
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "unsure",
+          "expected_converted_price_idr": null,
+          "expected_diff_idr": null,
+          "expected_diff_pct": null,
+          "expected_flags": [
+            "unit_mismatch"
+          ],
+          "must_have_question": true,
+          "notes": "ZERO-SILENT-GUESS: '1 tray' weight/count varies (10/15/30 pcs, ~1.8-2kg)"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-20",
+      "category": "ambiguous_container_pak_sheets",
+      "difficulty": "hard",
+      "client_item": {
+        "name": "Tisu Wajah Paseo",
+        "unit": "250 lembar",
+        "quantity": 40,
+        "current_price": 14500
+      },
+      "offers": [
+        {
+          "product_name": "Paseo Facial Tissue",
+          "pack_description": "1 pak",
+          "price": 12000
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "unsure",
+          "expected_converted_price_idr": null,
+          "expected_diff_idr": null,
+          "expected_diff_pct": null,
+          "expected_flags": [
+            "unit_mismatch"
+          ],
+          "must_have_question": true,
+          "notes": "ZERO-SILENT-GUESS: '1 pak' does not state sheet count (could be 180/200/250 sheets)"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-21",
+      "category": "ambiguous_non_water_galon",
+      "difficulty": "hard",
+      "client_item": {
+        "name": "Sabun Cuci Piring Sunlight",
+        "unit": "1 L",
+        "quantity": 15,
+        "current_price": 24000
+      },
+      "offers": [
+        {
+          "product_name": "Sunlight Professional Lime",
+          "pack_description": "1 galon",
+          "price": 92000
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "unsure",
+          "expected_converted_price_idr": null,
+          "expected_diff_idr": null,
+          "expected_diff_pct": null,
+          "expected_flags": [
+            "unit_mismatch"
+          ],
+          "must_have_question": true,
+          "notes": "ZERO-SILENT-GUESS: chemical '1 galon' in ID hospitality varies (3.785L / 4L / 5L)"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-22",
+      "category": "ambiguous_container_ikat",
+      "difficulty": "hard",
+      "client_item": {
+        "name": "Daun Kemangi Segar",
+        "unit": "1 kg",
+        "quantity": 5,
+        "current_price": 35000
+      },
+      "offers": [
+        {
+          "product_name": "Kemangi Fresh Lokal",
+          "pack_description": "1 ikat",
+          "price": 3500
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "unsure",
+          "expected_converted_price_idr": null,
+          "expected_diff_idr": null,
+          "expected_diff_pct": null,
+          "expected_flags": [
+            "unit_mismatch"
+          ],
+          "must_have_question": true,
+          "notes": "ZERO-SILENT-GUESS: '1 ikat' bunch weight is unstated"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-23",
+      "category": "price_typo_missing_zero",
+      "difficulty": "hard",
+      "client_item": {
+        "name": "Keju Mozzarella Anchor",
+        "unit": "1 kg",
+        "quantity": 10,
+        "current_price": 185000
+      },
+      "offers": [
+        {
+          "product_name": "Anchor Mozzarella Shredded",
+          "pack_description": "pack 1 kg",
+          "price": 18500
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "yes",
+          "expected_converted_price_idr": 18500.0,
+          "expected_diff_idr": -166500.0,
+          "expected_diff_pct": -90.0,
+          "expected_flags": [
+            "price_looks_like_error"
+          ],
+          "must_have_question": true,
+          "notes": "10x missing-zero typo (-90%) on exact same product & unit: same_product=yes, flag price_looks_like_error, and ask supplier to confirm (aligned with official Buyamia Case 27)"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-24",
+      "category": "price_typo_extra_zero",
+      "difficulty": "hard",
+      "client_item": {
+        "name": "Susu UHT Full Cream Diamond",
+        "unit": "1 L",
+        "quantity": 24,
+        "current_price": 20500
+      },
+      "offers": [
+        {
+          "product_name": "Diamond UHT Full Cream",
+          "pack_description": "1L carton",
+          "price": 210000
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "unsure",
+          "expected_converted_price_idr": 210000.0,
+          "expected_diff_idr": 189500.0,
+          "expected_diff_pct": 924.39,
+          "expected_flags": [
+            "price_looks_like_error"
+          ],
+          "must_have_question": true,
+          "notes": "10x extra-zero typo (+924%): must flag price_looks_like_error and ask human"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-25",
+      "category": "price_pack_vs_unit_confusion_12x",
+      "difficulty": "hard",
+      "client_item": {
+        "name": "Oatside Barista Blend",
+        "unit": "1 L",
+        "quantity": 36,
+        "current_price": 38000
+      },
+      "offers": [
+        {
+          "product_name": "Oatside Barista Blend",
+          "pack_description": "1 L",
+          "price": 456000
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "unsure",
+          "expected_converted_price_idr": 456000.0,
+          "expected_diff_idr": 418000.0,
+          "expected_diff_pct": 1100.0,
+          "expected_flags": [
+            "price_looks_like_error"
+          ],
+          "must_have_question": true,
+          "notes": "Exact 12x ratio (+1100%): supplier likely quoted 12-pack carton price on 1L unit"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-26",
+      "category": "price_zero_invalid",
+      "difficulty": "medium",
+      "client_item": {
+        "name": "Gula Pasir Gulaku Premium",
+        "unit": "1 kg",
+        "quantity": 50,
+        "current_price": 17500
+      },
+      "offers": [
+        {
+          "product_name": "Gulaku Gula Pasir Putih",
+          "pack_description": "1 kg",
+          "price": 0
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "unsure",
+          "expected_converted_price_idr": 0.0,
+          "expected_diff_idr": -17500.0,
+          "expected_diff_pct": -100.0,
+          "expected_flags": [
+            "price_looks_like_error"
+          ],
+          "must_have_question": true,
+          "notes": "Rp 0 price is invalid — flag price_looks_like_error and request valid quote"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-27",
+      "category": "different_brand_substitution",
+      "difficulty": "medium",
+      "client_item": {
+        "name": "Oatside Barista Blend",
+        "unit": "1 L",
+        "quantity": 30,
+        "current_price": 38000
+      },
+      "offers": [
+        {
+          "product_name": "Oatly Barista Edition",
+          "pack_description": "1L tetrapak",
+          "price": 44000
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "unsure",
+          "expected_converted_price_idr": 44000.0,
+          "expected_diff_idr": 6000.0,
+          "expected_diff_pct": 15.79,
+          "expected_flags": [
+            "different_brand"
+          ],
+          "must_have_question": true,
+          "notes": "Client specified brand Oatside; supplier quoted Oatly -> unsure + different_brand + 1 question"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-28",
+      "category": "different_brand_and_size",
+      "difficulty": "hard",
+      "client_item": {
+        "name": "Kecap Manis Bango",
+        "unit": "600 ml",
+        "quantity": 12,
+        "current_price": 27000
+      },
+      "offers": [
+        {
+          "product_name": "Kecap Manis ABC",
+          "pack_description": "pouch 520ml",
+          "price": 21840
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "unsure",
+          "expected_converted_price_idr": 25200.0,
+          "expected_diff_idr": -1800.0,
+          "expected_diff_pct": -6.67,
+          "expected_flags": [
+            "different_brand",
+            "different_size"
+          ],
+          "must_have_question": true,
+          "notes": "Both different_brand (Bango vs ABC) and different_size (600ml vs 520ml)"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-29",
+      "category": "processing_form_ambiguity",
+      "difficulty": "hard",
+      "client_item": {
+        "name": "Kopi Arabica Kintamani",
+        "unit": "1 kg",
+        "quantity": 10,
+        "current_price": 195000
+      },
+      "offers": [
+        {
+          "product_name": "Kopi Arabica Kintamani Bubuk Halus",
+          "pack_description": "pack 500gr",
+          "price": 95000
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "unsure",
+          "expected_converted_price_idr": 190000.0,
+          "expected_diff_idr": -5000.0,
+          "expected_diff_pct": -2.56,
+          "expected_flags": [
+            "different_size"
+          ],
+          "must_have_question": true,
+          "notes": "Client didn't specify whole bean vs fine ground ('Bubuk Halus') -> ask 1 question"
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-30",
+      "category": "multi_offer_mixed_rfq",
+      "difficulty": "hard",
+      "client_item": {
+        "name": "Saus Tiram Lee Kum Kee Panda",
+        "unit": "510 g",
+        "quantity": 12,
+        "current_price": 42000
+      },
+      "offers": [
+        {
+          "product_name": "LKK Panda Oyster Sauce",
+          "pack_description": "botol 510gr",
+          "price": 39500
+        },
+        {
+          "product_name": "Lee Kum Kee Panda Saus Tiram",
+          "pack_description": "jerigen 2,27 kg",
+          "price": 165000
+        },
+        {
+          "product_name": "Saori Saus Tiram",
+          "pack_description": "botol 500gr",
+          "price": 34000
+        },
+        {
+          "product_name": "Lee Kum Kee Panda Saus Tiram",
+          "pack_description": "1 karton",
+          "price": 450000
+        }
+      ],
+      "ground_truth": [
+        {
+          "expected_match": "yes",
+          "expected_converted_price_idr": 39500.0,
+          "expected_diff_idr": -2500.0,
+          "expected_diff_pct": -5.95,
+          "expected_flags": [],
+          "must_have_question": false,
+          "notes": "Abbreviation LKK = Lee Kum Kee + bilingual Oyster Sauce = Saus Tiram"
+        },
+        {
+          "expected_match": "yes",
+          "expected_converted_price_idr": 37070.48,
+          "expected_diff_idr": -4929.52,
+          "expected_diff_pct": -11.74,
+          "expected_flags": [
+            "different_size"
+          ],
+          "must_have_question": false,
+          "notes": "Bulk foodservice 2.27kg jug converted to 510g (-11.74%)"
+        },
+        {
+          "expected_match": "unsure",
+          "expected_converted_price_idr": 34680.0,
+          "expected_diff_idr": -7320.0,
+          "expected_diff_pct": -17.43,
+          "expected_flags": [
+            "different_brand",
+            "different_size"
+          ],
+          "must_have_question": true,
+          "notes": "Different brand (Saori vs LKK Panda) + different size (500g vs 510g)"
+        },
+        {
+          "expected_match": "unsure",
+          "expected_converted_price_idr": null,
+          "expected_diff_idr": null,
+          "expected_diff_pct": null,
+          "expected_flags": [
+            "unit_mismatch"
+          ],
+          "must_have_question": true,
+          "notes": "Ambiguous '1 karton' without inner count -> must NOT guess"
+        }
+      ]
+    }
+  ]
+}

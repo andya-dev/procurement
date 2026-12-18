@@ -1,0 +1,44 @@
+{
+  "a": {
+    "language": "Python (FastAPI :8001)",
+    "requests": 200,
+    "http_200": 200,
+    "wall_clock_s": 7.681,
+    "throughput_rps": 26.0,
+    "client_p50_ms": 44.13,
+    "client_p95_ms": 6995.24,
+    "client_p99_ms": 7010.55,
+    "server_p50_ms": 10.0,
+    "server_p95_ms": 6979.16,
+    "server_p99_ms": 6993.13,
+    "rss_memory_mb": 75.35
+  },
+  "b": {
+    "language": "Rust (Axum :8002)",
+    "requests": 200,
+    "http_200": 200,
+    "wall_clock_s": 8.149,
+    "throughput_rps": 24.5,
+    "client_p50_ms": 24.94,
+    "client_p95_ms": 7622.72,
+    "client_p99_ms": 7729.03,
+    "server_p50_ms": 1.76,
+    "server_p95_ms": 7589.94,
+    "server_p99_ms": 7722.33,
+    "rss_memory_mb": 39.73
+  },
+  "c": {
+    "language": "Go (net/http :8003)",
+    "requests": 200,
+    "http_200": 200,
+    "wall_clock_s": 0.827,
+    "throughput_rps": 241.8,
+    "client_p50_ms": 26.4,
+    "client_p95_ms": 235.35,
+    "client_p99_ms": 504.96,
+    "server_p50_ms": 1.23,
+    "server_p95_ms": 170.65,
+    "server_p99_ms": 439.11,
+    "rss_memory_mb": 22.14
+  }
+}

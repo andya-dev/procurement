@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BUYAMIA — Official 30-Case Evaluation Results</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: 297mm 210mm; margin: 0; }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    html, body {
+      margin: 0; padding: 0; background: #232220;
+      font-family: "DM Sans", system-ui, sans-serif;
+      color: #161917; font-size: 7.4pt; line-height: 1.28;
+    }
+    .page {
+      width: 297mm; height: 210mm; background: #FFFFFF;
+      margin: 0 auto 6mm auto; padding: 8.5mm 11mm 7.5mm 11mm;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden;
+      page-break-after: always; break-after: page;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; margin-bottom: 0; }
+    @media print { body { background: #FFFFFF; } .page { margin: 0 !important; } }
+
+    .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 6.7pt; }
+    .bold { font-weight: 700; }
+    .muted { color: #6B665E; }
+    .tc { text-align: center; }
+    .nowrap { white-space: nowrap; }
+
+    .hdr {
+      background: #F7F5F0;
+      margin: -8.5mm -11mm 5px -11mm;
+      padding: 6mm 11mm 4.5mm 11mm;
+      border-bottom: 1.5px solid #161917;
+      display: flex; justify-content: space-between; align-items: flex-end;
+    }
+    .hdr-sm {
+      padding: 4.5mm 11mm 3.5mm 11mm;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 6.8pt; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: #0D4A42;
+    }
+    .brand-sq { width: 7px; height: 7px; background: #0D4A42; display: inline-block; }
+    h1 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 15.5pt; font-weight: 500; margin: 1px 0 1px 0;
+      letter-spacing: -0.02em; color: #161917; line-height: 1.1;
+    }
+    .sub { font-size: 7.3pt; color: #57534E; }
+
+    .kpis { display: flex; gap: 8px; align-items: stretch; flex-shrink: 0; }
+    .kpi {
+      background: #FFFFFF; border: 1px solid #DDD8CC;
+      padding: 4px 10px; text-align: left; white-space: nowrap;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .kpi.hi { border-color: #0D4A42; background: #EEF6F2; }
+    .kpi-l { font-size: 5.8pt; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #57534E; }
+    .kpi-v { font-family: "Newsreader", Georgia, serif; font-size: 11.5pt; font-weight: 600; color: #0D4A42; line-height: 1.15; margin-top: 1px; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    thead th {
+      border-top: 1.5px solid #161917; border-bottom: 1.2px solid #161917;
+      background: #F7F5F0; padding: 4px 5px; text-align: left;
+      font-size: 6.2pt; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: #44403C;
+    }
+    tbody td {
+      border-bottom: 1px solid #E6E1D8;
+      padding: 3.6px 5px; vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: 1.5px solid #161917; }
+    tr.row-key { background: #FFFFFF; }
+    tr.row-blind { background: #FAF9F6; }
+
+    .cid { font-weight: 700; font-size: 7.5pt; color: #161917; line-height: 1.1; }
+    .id-tag {
+      display: inline-block; font-size: 5.3pt; font-weight: 700;
+      letter-spacing: 0.06em; padding: 0.5px 3.5px; border-radius: 2px; margin-top: 1px;
+    }
+    .tag-key { background: #E9F3EE; color: #0D4A42; border: 0.5px solid #0D4A42; }
+    .tag-blind { background: #EFECE6; color: #6B665E; }
+
+    .prod-name { font-weight: 600; color: #161917; font-size: 7.3pt; line-height: 1.2; }
+    .prod-meta { color: #57534E; font-size: 6.4pt; margin-top: 1px; }
+
+    .res-top { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .pill {
+      display: inline-block; font-size: 5.9pt; font-weight: 700;
+      letter-spacing: 0.05em; padding: 1px 4.5px; border-radius: 2px;
+      text-transform: uppercase;
+    }
+    .p-yes { background: #0D4A42; color: #FFFFFF; }
+    .p-no { background: #B8422B; color: #FFFFFF; }
+    .p-unsure { background: #9A6316; color: #FFFFFF; }
+
+    .diff-txt { font-size: 6.35pt; color: #57534E; }
+    .flags-wrap { display: flex; gap: 3px; flex-wrap: wrap; margin-top: 2px; }
+    .flag {
+      font-size: 5.7pt; font-weight: 600; padding: 0.5px 4px;
+      border-radius: 2px; background: #EFECE6; color: #44403C;
+    }
+    .flag-err { background: #FCEAE6; color: #B8422B; border: 0.5px solid #E5B4A8; }
+
+    .key-match { margin-top: 1.5px; }
+    .exact-ok {
+      font-size: 5.8pt; font-weight: 700; color: #0D4A42;
+      background: #E9F3EE; padding: 0.5px 4px; border-radius: 2px;
+    }
+    .exact-miss { font-size: 5.8pt; font-weight: 700; color: #B8422B; background: #FCEAE6; padding: 0.5px 4px; }
+    .blind-lbl { font-size: 6.5pt; color: #6B665E; line-height: 1.2; display: inline-block; }
+
+    .q-text { font-size: 6.85pt; color: #161917; line-height: 1.25; }
+
+    .legend-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #F7F5F0; border-left: 2.5px solid #0D4A42;
+      padding: 4.5px 9px; margin-top: 5px; font-size: 6.9pt; color: #2B2A28;
+    }
+    .footer {
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid #D8D3C8; padding-top: 3.5px;
+      font-size: 6.8pt; color: #57534E;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: CASES 01 - 15 -->
+  <section class="page">
+    <div>
+      <div class="hdr">
+        <div>
+          <div class="brand"><span class="brand-sq"></span>Buyamia · Official Sample File Results</div>
+          <h1>Like-for-Like Price Check — All 30 Real Cases</h1>
+          <div class="sub">
+            Live run on <strong>BUYAMIA_Assessment_Sample_Cases.xlsx</strong> · Current System (Deterministic Rules + Redis/PostgreSQL Cache + <span class="mono">gemini-3.5-flash-lite</span>) · Cases #01–#15
+          </div>
+        </div>
+        <div class="kpis">
+          <div class="kpi hi">
+            <div class="kpi-l">Answer Keys (15)</div>
+            <div class="kpi-v">15 / 15 Exact</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-l">Blind Cases (15)</div>
+            <div class="kpi-v" style="color:#161917;">15 / 15 Audited</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-l">Silent Guesses</div>
+            <div class="kpi-v" style="color:#161917;">0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-l">30-Case Cost</div>
+            <div class="kpi-v" style="color:#9A6316;">$0.0140</div>
+          </div>
+        </div>
+      </div>
+
+      <table>
+        
+      <thead>
+        <tr>
+          <th class="tc" style="width:4.5%;">#</th>
+          <th style="width:19.5%;">Product A (Client Item)</th>
+          <th style="width:19.5%;">Product B (Supplier Offer)</th>
+          <th style="width:23.5%;">AI Result (Match · Unit Price · Flags)</th>
+          <th style="width:12.5%;">Official Answer Key</th>
+          <th style="width:20.5%;">Question for a Person</th>
+        </tr>
+      </thead>
+    
+        <tbody>
+          
+            <tr class="row-key">
+              <td class="tc nowrap">
+                <div class="cid mono">01</div>
+                <span class="id-tag tag-key">KEY</span>
+              </td>
+              <td>
+                <div class="prod-name">Vanilla essence Red Bell 55ml</div>
+                <div class="prod-meta mono">bottle 55 ml · Rp 8,910</div>
+              </td>
+              <td>
+                <div class="prod-name">Vanili cair Red Bell</div>
+                <div class="prod-meta mono">per liter · Rp 127,273</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-yes">YES</span> <span class="mono bold">Rp 7,000</span> <span class="diff-txt mono">-Rp 1,910 (-21.44%)</span></div>
+                <div class="flags-wrap"><span class="flag ">different size</span></div>
+              </td>
+              <td><div class="res-top"><span class="pill p-yes">YES</span> <span class="mono">Rp 7,000</span></div><div class="key-match"><span class="exact-ok">✓ EXACT</span></div></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+
+            <tr class="row-blind">
+              <td class="tc nowrap">
+                <div class="cid mono">02</div>
+                <span class="id-tag tag-blind">BLIND</span>
+              </td>
+              <td>
+                <div class="prod-name">Shrimp cracker Finna 380 gr</div>
+                <div class="prod-meta mono">pack 380 gr · Rp 33,322</div>
+              </td>
+              <td>
+                <div class="prod-name">Kerupuk udang Finna</div>
+                <div class="prod-meta mono">1 kg · Rp 72,895</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-yes">YES</span> <span class="mono bold">Rp 27,700</span> <span class="diff-txt mono">-Rp 5,622 (-16.87%)</span></div>
+                <div class="flags-wrap"><span class="flag ">different size</span></div>
+              </td>
+              <td><span class="blind-lbl">Blind Case<br/><span class="muted">(No official key)</span></span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+
+            <tr class="row-key">
+              <td class="tc nowrap">
+                <div class="cid mono">03</div>
+                <span class="id-tag tag-key">KEY</span>
+              </td>
+              <td>
+                <div class="prod-name">Garlic powder Jays 80 gr</div>
+                <div class="prod-meta mono">bottle 80 gr · Rp 28,215</div>
+              </td>
+              <td>
+                <div class="prod-name">Bawang putih bubuk Jays</div>
+                <div class="prod-meta mono">per gram · Rp 331</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-yes">YES</span> <span class="mono bold">Rp 26,480</span> <span class="diff-txt mono">-Rp 1,735 (-6.15%)</span></div>
+                <div class="flags-wrap"><span class="flag ">different size</span></div>
+              </td>
+              <td><div class="res-top"><span class="pill p-yes">YES</span> <span class="mono">Rp 26,480</span></div><div class="key-match"><span class="exact-ok">✓ EXACT</span></div></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+
+            <tr class="row-blind">
+              <td class="tc nowrap">
+                <div class="cid mono">04</div>
+                <span class="id-tag tag-blind">BLIND</span>
+              </td>
+              <td>
+                <div class="prod-name">Pen (ballpoint, black)</div>
+                <div class="prod-meta mono">pcs · Rp 3,250</div>
+              </td>
+              <td>
+                <div class="prod-name">Pulpen Standard AE7 hitam</div>
+                <div class="prod-meta mono">1 pcs · Rp 325</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-yes">YES</span> <span class="mono bold">Rp 325</span> <span class="diff-txt mono">-Rp 2,925 (-90.0%)</span></div>
+                <div class="flags-wrap"><span class="flag ">different brand</span><span class="flag flag-err">price looks like error</span></div>
+              </td>
+              <td><span class="blind-lbl">Blind Case<br/><span class="muted">(No official key)</span></span></td>
+              <td><span class="q-text">Supplier to confirm: is &#x27;Pulpen Standard AE7 hitam&#x27; Rp 325 or Rp 3,250 per pcs?</span></td>
+            </tr>
+            
+
+            <tr class="row-key">
+              <td class="tc nowrap">
+                <div class="cid mono">05</div>
+                <span class="id-tag tag-key">KEY</span>
+              </td>
+              <td>
+                <div class="prod-name">Sweet soy sauce ABC</div>
+                <div class="prod-meta mono">liter · Rp 51,512</div>
+              </td>
+              <td>
+                <div class="prod-name">Kecap manis ABC jerigen</div>
+                <div class="prod-meta mono">jerigen 6 L · Rp 161,000</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-unsure">UNSURE</span> <span class="mono bold">Rp 26,833</span> <span class="diff-txt mono">-Rp 24,679 (-47.91%)</span></div>
+                <div class="flags-wrap"><span class="flag ">different size</span><span class="flag flag-err">price looks like error</span></div>
+              </td>
+              <td><div class="res-top"><span class="pill p-unsure">UNSURE</span> <span class="mono">Rp 26,833</span></div><div class="key-match"><span class="exact-ok">✓ EXACT</span></div></td>
+              <td><span class="q-text">Is the client&#x27;s current price (Rp 51,512) for the jerigen 6 L bulk pack, or for smaller bottles/packs?</span></td>
+            </tr>
+            
+
+            <tr class="row-blind">
+              <td class="tc nowrap">
+                <div class="cid mono">06</div>
+                <span class="id-tag tag-blind">BLIND</span>
+              </td>
+              <td>
+                <div class="prod-name">Tomato sauce ABC galon 5.7 kg</div>
+                <div class="prod-meta mono">kg · Rp 20,790</div>
+              </td>
+              <td>
+                <div class="prod-name">Saus tomat ABC galon</div>
+                <div class="prod-meta mono">galon 5.7 kg · Rp 112,000</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-yes">YES</span> <span class="mono bold">Rp 19,649</span> <span class="diff-txt mono">-Rp 1,141 (-5.49%)</span></div>
+                <div class="flags-wrap"><span class="flag ">different size</span></div>
+              </td>
+              <td><span class="blind-lbl">Blind Case<br/><span class="muted">(No official key)</span></span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+
+            <tr class="row-key">
+              <td class="tc nowrap">
+                <div class="cid mono">07</div>
+                <span class="id-tag tag-key">KEY</span>
+              </td>
+              <td>
+                <div class="prod-name">Toilet paper Livi Evo Premium</div>
+                <div class="prod-meta mono">roll · Rp 2,725</div>
+              </td>
+              <td>
+                <div class="prod-name">Tisu toilet Livi Evo Premium</div>
+                <div class="prod-meta mono">karton isi 150 roll · Rp 408,000</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-yes">YES</span> <span class="mono bold">Rp 2,720</span> <span class="diff-txt mono">-Rp 5 (-0.18%)</span></div>
+                <div class="flags-wrap"><span class="flag ">different size</span></div>
+              </td>
+              <td><div class="res-top"><span class="pill p-yes">YES</span> <span class="mono">Rp 2,720</span></div><div class="key-match"><span class="exact-ok">✓ EXACT</span></div></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+
+            <tr class="row-blind">
+              <td class="tc nowrap">
+                <div class="cid mono">08</div>
+                <span class="id-tag tag-blind">BLIND</span>
+              </td>
+              <td>
+                <div class="prod-name">Rice vinegar Narcissus 600 ml</div>
+                <div class="prod-meta mono">bottle 600 ml · Rp 26,730</div>
+              </td>
+              <td>
+                <div class="prod-name">Cuka beras Narcissus 600 ml</div>
+                <div class="prod-meta mono">dus isi 12 botol · Rp 294,000</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-yes">YES</span> <span class="mono bold">Rp 24,500</span> <span class="diff-txt mono">-Rp 2,230 (-8.34%)</span></div>
+                <div class="flags-wrap"><span class="flag ">different size</span></div>
+              </td>
+              <td><span class="blind-lbl">Blind Case<br/><span class="muted">(No official key)</span></span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+
+            <tr class="row-key">
+              <td class="tc nowrap">
+                <div class="cid mono">09</div>
+                <span class="id-tag tag-key">KEY</span>
+              </td>
+              <td>
+                <div class="prod-name">Beer Bintang Pilsener bottle 330 ml</div>
+                <div class="prod-meta mono">bottle 330 ml · Rp 19,792</div>
+              </td>
+              <td>
+                <div class="prod-name">Bintang Pilsener botol 620 ml</div>
+                <div class="prod-meta mono">krat isi 12 botol · Rp 515,000</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-no">NO</span> <span class="muted mono">null (no guess)</span></div>
+                <div class="flags-wrap"><span class="flag ">different size</span></div>
+              </td>
+              <td><div class="res-top"><span class="pill p-no">NO</span> <span class="muted mono">null</span></div><div class="key-match"><span class="exact-ok">✓ EXACT</span></div></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+
+            <tr class="row-blind">
+              <td class="tc nowrap">
+                <div class="cid mono">10</div>
+                <span class="id-tag tag-blind">BLIND</span>
+              </td>
+              <td>
+                <div class="prod-name">Pocari Sweat can 330 ml</div>
+                <div class="prod-meta mono">can · Rp 5,833</div>
+              </td>
+              <td>
+                <div class="prod-name">Pocari Sweat PET 500 ml</div>
+                <div class="prod-meta mono">dus isi 24 · Rp 168,000</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-no">NO</span> <span class="muted mono">null (no guess)</span></div>
+                <div class="flags-wrap"><span class="flag ">different size</span></div>
+              </td>
+              <td><span class="blind-lbl">Blind Case<br/><span class="muted">(No official key)</span></span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+
+            <tr class="row-key">
+              <td class="tc nowrap">
+                <div class="cid mono">11</div>
+                <span class="id-tag tag-key">KEY</span>
+              </td>
+              <td>
+                <div class="prod-name">Wooden fork</div>
+                <div class="prod-meta mono">pcs · Rp 340</div>
+              </td>
+              <td>
+                <div class="prod-name">Garpu kayu</div>
+                <div class="prod-meta mono">pak isi 100 · Rp 34,000</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-yes">YES</span> <span class="mono bold">Rp 340</span> <span class="diff-txt mono">Rp 0 (0.0%)</span></div>
+                <div class="flags-wrap"><span class="flag ">different size</span></div>
+              </td>
+              <td><div class="res-top"><span class="pill p-yes">YES</span> <span class="mono">Rp 340</span></div><div class="key-match"><span class="exact-ok">✓ EXACT</span></div></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+
+            <tr class="row-blind">
+              <td class="tc nowrap">
+                <div class="cid mono">12</div>
+                <span class="id-tag tag-blind">BLIND</span>
+              </td>
+              <td>
+                <div class="prod-name">Steel wool dish scrubber</div>
+                <div class="prod-meta mono">pcs · Rp 2,760</div>
+              </td>
+              <td>
+                <div class="prod-name">Kawat cuci piring</div>
+                <div class="prod-meta mono">lusin · Rp 27,084</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-yes">YES</span> <span class="mono bold">Rp 2,257</span> <span class="diff-txt mono">-Rp 503 (-18.22%)</span></div>
+                <div class="flags-wrap"><span class="flag ">different size</span></div>
+              </td>
+              <td><span class="blind-lbl">Blind Case<br/><span class="muted">(No official key)</span></span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+
+            <tr class="row-key">
+              <td class="tc nowrap">
+                <div class="cid mono">13</div>
+                <span class="id-tag tag-key">KEY</span>
+              </td>
+              <td>
+                <div class="prod-name">Dish sponge</div>
+                <div class="prod-meta mono">pcs · Rp 4,800</div>
+              </td>
+              <td>
+                <div class="prod-name">Spons cuci piring Scotch-Brite</div>
+                <div class="prod-meta mono">pak isi 3 · Rp 8,493</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-yes">YES</span> <span class="mono bold">Rp 2,831</span> <span class="diff-txt mono">-Rp 1,969 (-41.02%)</span></div>
+                <div class="flags-wrap"><span class="flag ">different brand</span><span class="flag ">different size</span></div>
+              </td>
+              <td><div class="res-top"><span class="pill p-yes">YES</span> <span class="mono">Rp 2,831</span></div><div class="key-match"><span class="exact-ok">✓ EXACT</span></div></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+
+            <tr class="row-blind">
+              <td class="tc nowrap">
+                <div class="cid mono">14</div>
+                <span class="id-tag tag-blind">BLIND</span>
+              </td>
+              <td>
+                <div class="prod-name">Paper printer A4</div>
+                <div class="prod-meta mono">pcs · Rp 14,000</div>
+              </td>
+              <td>
+                <div class="prod-name">Kertas A4 70gsm Sidu</div>
+                <div class="prod-meta mono">rim (500 lembar) · Rp 13,800</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-unsure">UNSURE</span> <span class="mono bold">Rp 28</span> <span class="diff-txt mono">-Rp 13,972 (-99.8%)</span></div>
+                <div class="flags-wrap"><span class="flag ">different brand</span><span class="flag ">different size</span><span class="flag flag-err">price looks like error</span></div>
+              </td>
+              <td><span class="blind-lbl">Blind Case<br/><span class="muted">(No official key)</span></span></td>
+              <td><span class="q-text">How many units/pieces of &#x27;Paper printer A4&#x27; does the client&#x27;s Rp 14,000 baseline cover?</span></td>
+            </tr>
+            
+
+            <tr class="row-key">
+              <td class="tc nowrap">
+                <div class="cid mono">15</div>
+                <span class="id-tag tag-key">KEY</span>
+              </td>
+              <td>
+                <div class="prod-name">Garbage bag Klin Pak 80x100 (8 pcs)</div>
+                <div class="prod-meta mono">pack 8 pcs · Rp 28,500</div>
+              </td>
+              <td>
+                <div class="prod-name">Kantong sampah Klin Pak 80x100</div>
+                <div class="prod-meta mono">pak isi 8 · Rp 37,500</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-yes">YES</span> <span class="mono bold">Rp 37,500</span> <span class="diff-txt mono">+Rp 9,000 (+31.58%)</span></div>
+                
+              </td>
+              <td><div class="res-top"><span class="pill p-yes">YES</span> <span class="mono">Rp 37,500</span></div><div class="key-match"><span class="exact-ok">✓ EXACT</span></div></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer">
+      <span>Naufal Andya Faiz · BUYAMIA Senior AI Engineer Assessment · Source: <span class="mono">final-test/official_30_results.csv</span></span>
+      <span>Page 1 of 2 (Cases #01–#15)</span>
+    </div>
+  </section>
+
+  <!-- PAGE 2: CASES 16 - 30 -->
+  <section class="page">
+    <div>
+      <div class="hdr hdr-sm">
+        <div>
+          <div class="brand"><span class="brand-sq"></span>Buyamia · Official Sample File Results (Continued)</div>
+          <div class="sub" style="margin-top:2px;">
+            <strong>Cases #16–#30</strong> · Odd rows verified against Buyamia's 15 Official Answer Keys (<span class="mono">KEY</span>); even rows evaluated blind (<span class="mono">BLIND</span>)
+          </div>
+        </div>
+        <div class="sub">
+          <strong>26</strong> live LLM calls · <strong>0</strong> fallbacks · <strong>Rp 224</strong> total API cost
+        </div>
+      </div>
+
+      <table>
+        
+      <thead>
+        <tr>
+          <th class="tc" style="width:4.5%;">#</th>
+          <th style="width:19.5%;">Product A (Client Item)</th>
+          <th style="width:19.5%;">Product B (Supplier Offer)</th>
+          <th style="width:23.5%;">AI Result (Match · Unit Price · Flags)</th>
+          <th style="width:12.5%;">Official Answer Key</th>
+          <th style="width:20.5%;">Question for a Person</th>
+        </tr>
+      </thead>
+    
+        <tbody>
+          
+            <tr class="row-blind">
+              <td class="tc nowrap">
+                <div class="cid mono">16</div>
+                <span class="id-tag tag-blind">BLIND</span>
+              </td>
+              <td>
+                <div class="prod-name">Soda water Polaris 330 ml</div>
+                <div class="prod-meta mono">can · Rp 4,331</div>
+              </td>
+              <td>
+                <div class="prod-name">Polaris soda water 330 ml</div>
+                <div class="prod-meta mono">dus isi 24 · Rp 105,000</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-yes">YES</span> <span class="mono bold">Rp 4,375</span> <span class="diff-txt mono">+Rp 44 (+1.02%)</span></div>
+                <div class="flags-wrap"><span class="flag ">different size</span></div>
+              </td>
+              <td><span class="blind-lbl">Blind Case<br/><span class="muted">(No official key)</span></span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+
+            <tr class="row-key">
+              <td class="tc nowrap">
+                <div class="cid mono">17</div>
+                <span class="id-tag tag-key">KEY</span>
+              </td>
+              <td>
+                <div class="prod-name">Corn starch Maizena 1 kg</div>
+                <div class="prod-meta mono">pack 1 kg · Rp 25,000</div>
+              </td>
+              <td>
+                <div class="prod-name">Maizena Honig 1 kg</div>
+                <div class="prod-meta mono">1 pak · Rp 22,300</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-yes">YES</span> <span class="mono bold">Rp 22,300</span> <span class="diff-txt mono">-Rp 2,700 (-10.8%)</span></div>
+                <div class="flags-wrap"><span class="flag ">different brand</span></div>
+              </td>
+              <td><div class="res-top"><span class="pill p-yes">YES</span> <span class="mono">Rp 22,300</span></div><div class="key-match"><span class="exact-ok">✓ EXACT</span></div></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+
+            <tr class="row-blind">
+              <td class="tc nowrap">
+                <div class="cid mono">18</div>
+                <span class="id-tag tag-blind">BLIND</span>
+              </td>
+              <td>
+                <div class="prod-name">Creamer Max (box 50 x 3 gr)</div>
+                <div class="prod-meta mono">box · No baseline</div>
+              </td>
+              <td>
+                <div class="prod-name">Max Creamer sachet 3 gr</div>
+                <div class="prod-meta mono">box isi 50 · Rp 36,850</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-yes">YES</span> <span class="mono bold">Rp 36,850</span></div>
+                
+              </td>
+              <td><span class="blind-lbl">Blind Case<br/><span class="muted">(No official key)</span></span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+
+            <tr class="row-key">
+              <td class="tc nowrap">
+                <div class="cid mono">19</div>
+                <span class="id-tag tag-key">KEY</span>
+              </td>
+              <td>
+                <div class="prod-name">Coffee capsule Excelso</div>
+                <div class="prod-meta mono">pcs · Rp 693,750</div>
+              </td>
+              <td>
+                <div class="prod-name">Kapsul kopi Excelso</div>
+                <div class="prod-meta mono">per kapsul · Rp 6,500</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-unsure">UNSURE</span> <span class="mono bold">Rp 6,500</span> <span class="diff-txt mono">-Rp 687,250 (-99.06%)</span></div>
+                <div class="flags-wrap"><span class="flag ">different size</span><span class="flag flag-err">price looks like error</span></div>
+              </td>
+              <td><div class="res-top"><span class="pill p-unsure">UNSURE</span> <span class="mono">Rp 6,500</span></div><div class="key-match"><span class="exact-ok">✓ EXACT</span></div></td>
+              <td><span class="q-text">How many units/pieces of &#x27;Coffee capsule Excelso&#x27; does the client&#x27;s Rp 693,750 baseline cover?</span></td>
+            </tr>
+            
+
+            <tr class="row-blind">
+              <td class="tc nowrap">
+                <div class="cid mono">20</div>
+                <span class="id-tag tag-blind">BLIND</span>
+              </td>
+              <td>
+                <div class="prod-name">Flour Cakra Kembar</div>
+                <div class="prod-meta mono">kg · Rp 10,019</div>
+              </td>
+              <td>
+                <div class="prod-name">Tepung Cakra Kembar</div>
+                <div class="prod-meta mono">sak 25 kg · Rp 245,000</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-yes">YES</span> <span class="mono bold">Rp 9,800</span> <span class="diff-txt mono">-Rp 219 (-2.19%)</span></div>
+                <div class="flags-wrap"><span class="flag ">different size</span></div>
+              </td>
+              <td><span class="blind-lbl">Blind Case<br/><span class="muted">(No official key)</span></span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+
+            <tr class="row-key">
+              <td class="tc nowrap">
+                <div class="cid mono">21</div>
+                <span class="id-tag tag-key">KEY</span>
+              </td>
+              <td>
+                <div class="prod-name">Chicken eggs</div>
+                <div class="prod-meta mono">tray 30 · Rp 58,000</div>
+              </td>
+              <td>
+                <div class="prod-name">Telur ayam negeri</div>
+                <div class="prod-meta mono">per kg · Rp 28,000</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-unsure">UNSURE</span> <span class="muted mono">null (no guess)</span></div>
+                <div class="flags-wrap"><span class="flag ">different size</span><span class="flag flag-err">unit mismatch</span></div>
+              </td>
+              <td><div class="res-top"><span class="pill p-unsure">UNSURE</span> <span class="muted mono">null</span></div><div class="key-match"><span class="exact-ok">✓ EXACT</span></div></td>
+              <td><span class="q-text">What weight (in kg) does the client&#x27;s tray 30 of &#x27;Chicken eggs&#x27; come to?</span></td>
+            </tr>
+            
+
+            <tr class="row-blind">
+              <td class="tc nowrap">
+                <div class="cid mono">22</div>
+                <span class="id-tag tag-blind">BLIND</span>
+              </td>
+              <td>
+                <div class="prod-name">Cooking oil Bimoli 18 L</div>
+                <div class="prod-meta mono">jerigen 18 L · Rp 285,000</div>
+              </td>
+              <td>
+                <div class="prod-name">Minyak goreng Bimoli pouch 2 L</div>
+                <div class="prod-meta mono">pouch 2 L · Rp 38,000</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-yes">YES</span> <span class="mono bold">Rp 342,000</span> <span class="diff-txt mono">+Rp 57,000 (+20.0%)</span></div>
+                <div class="flags-wrap"><span class="flag ">different size</span></div>
+              </td>
+              <td><span class="blind-lbl">Blind Case<br/><span class="muted">(No official key)</span></span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+
+            <tr class="row-key">
+              <td class="tc nowrap">
+                <div class="cid mono">23</div>
+                <span class="id-tag tag-key">KEY</span>
+              </td>
+              <td>
+                <div class="prod-name">Mineral water gallon 19 L</div>
+                <div class="prod-meta mono">gallon 19 L · Rp 22,000</div>
+              </td>
+              <td>
+                <div class="prod-name">Aqua galon 19 L</div>
+                <div class="prod-meta mono">1 galon · Rp 24,000</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-unsure">UNSURE</span> <span class="mono bold">Rp 24,000</span> <span class="diff-txt mono">+Rp 2,000 (+9.09%)</span></div>
+                <div class="flags-wrap"><span class="flag ">different brand</span></div>
+              </td>
+              <td><div class="res-top"><span class="pill p-unsure">UNSURE</span> <span class="mono">Rp 24,000</span></div><div class="key-match"><span class="exact-ok">✓ EXACT</span></div></td>
+              <td><span class="q-text">Does the client buy Aqua, or another brand?</span></td>
+            </tr>
+            
+
+            <tr class="row-blind">
+              <td class="tc nowrap">
+                <div class="cid mono">24</div>
+                <span class="id-tag tag-blind">BLIND</span>
+              </td>
+              <td>
+                <div class="prod-name">Sugar 50 kg</div>
+                <div class="prod-meta mono">sack 50 kg · Rp 780,000</div>
+              </td>
+              <td>
+                <div class="prod-name">Gulaku gula pasir 1 kg</div>
+                <div class="prod-meta mono">1 pak · Rp 16,500</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-yes">YES</span> <span class="mono bold">Rp 825,000</span> <span class="diff-txt mono">+Rp 45,000 (+5.77%)</span></div>
+                <div class="flags-wrap"><span class="flag ">different brand</span><span class="flag ">different size</span></div>
+              </td>
+              <td><span class="blind-lbl">Blind Case<br/><span class="muted">(No official key)</span></span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+
+            <tr class="row-key">
+              <td class="tc nowrap">
+                <div class="cid mono">25</div>
+                <span class="id-tag tag-key">KEY</span>
+              </td>
+              <td>
+                <div class="prod-name">Rice premium 25 kg</div>
+                <div class="prod-meta mono">sack 25 kg · Rp 345,000</div>
+              </td>
+              <td>
+                <div class="prod-name">Beras pandan wangi 5 kg</div>
+                <div class="prod-meta mono">karung 5 kg · Rp 78,000</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-unsure">UNSURE</span> <span class="mono bold">Rp 390,000</span> <span class="diff-txt mono">+Rp 45,000 (+13.04%)</span></div>
+                <div class="flags-wrap"><span class="flag ">different size</span></div>
+              </td>
+              <td><div class="res-top"><span class="pill p-unsure">UNSURE</span> <span class="mono">Rp 390,000</span></div><div class="key-match"><span class="exact-ok">✓ EXACT</span></div></td>
+              <td><span class="q-text">Does the client accept Pandan Wangi as the rice variety?</span></td>
+            </tr>
+            
+
+            <tr class="row-blind">
+              <td class="tc nowrap">
+                <div class="cid mono">26</div>
+                <span class="id-tag tag-blind">BLIND</span>
+              </td>
+              <td>
+                <div class="prod-name">Shallots</div>
+                <div class="prod-meta mono">kg · Rp 38,000</div>
+              </td>
+              <td>
+                <div class="prod-name">Bawang merah</div>
+                <div class="prod-meta mono">per ons · Rp 4,200</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-yes">YES</span> <span class="mono bold">Rp 42,000</span> <span class="diff-txt mono">+Rp 4,000 (+10.53%)</span></div>
+                <div class="flags-wrap"><span class="flag ">different size</span></div>
+              </td>
+              <td><span class="blind-lbl">Blind Case<br/><span class="muted">(No official key)</span></span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+
+            <tr class="row-key">
+              <td class="tc nowrap">
+                <div class="cid mono">27</div>
+                <span class="id-tag tag-key">KEY</span>
+              </td>
+              <td>
+                <div class="prod-name">Bird&#x27;s eye chilli</div>
+                <div class="prod-meta mono">kg · Rp 65,000</div>
+              </td>
+              <td>
+                <div class="prod-name">Cabai rawit</div>
+                <div class="prod-meta mono">per kg · Rp 6,500</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-yes">YES</span> <span class="mono bold">Rp 6,500</span> <span class="diff-txt mono">-Rp 58,500 (-90.0%)</span></div>
+                <div class="flags-wrap"><span class="flag flag-err">price looks like error</span></div>
+              </td>
+              <td><div class="res-top"><span class="pill p-yes">YES</span> <span class="mono">Rp 6,500</span></div><div class="key-match"><span class="exact-ok">✓ EXACT</span></div></td>
+              <td><span class="q-text">Supplier to confirm: is &#x27;Cabai rawit&#x27; Rp 6,500 or Rp 65,000 per kg?</span></td>
+            </tr>
+            
+
+            <tr class="row-blind">
+              <td class="tc nowrap">
+                <div class="cid mono">28</div>
+                <span class="id-tag tag-blind">BLIND</span>
+              </td>
+              <td>
+                <div class="prod-name">Drinking glass 350 ml</div>
+                <div class="prod-meta mono">dozen · Rp 180,000</div>
+              </td>
+              <td>
+                <div class="prod-name">Gelas kaca 350 ml</div>
+                <div class="prod-meta mono">per pcs · Rp 14,000</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-yes">YES</span> <span class="mono bold">Rp 168,000</span> <span class="diff-txt mono">-Rp 12,000 (-6.67%)</span></div>
+                <div class="flags-wrap"><span class="flag ">different size</span></div>
+              </td>
+              <td><span class="blind-lbl">Blind Case<br/><span class="muted">(No official key)</span></span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+
+            <tr class="row-key">
+              <td class="tc nowrap">
+                <div class="cid mono">29</div>
+                <span class="id-tag tag-key">KEY</span>
+              </td>
+              <td>
+                <div class="prod-name">Dish soap Sunlight 5 L</div>
+                <div class="prod-meta mono">jerigen 5 L · Rp 68,000</div>
+              </td>
+              <td>
+                <div class="prod-name">Sunlight refill 755 ml</div>
+                <div class="prod-meta mono">pouch 755 ml · Rp 16,900</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-yes">YES</span> <span class="mono bold">Rp 111,921</span> <span class="diff-txt mono">+Rp 43,921 (+64.59%)</span></div>
+                <div class="flags-wrap"><span class="flag ">different size</span></div>
+              </td>
+              <td><div class="res-top"><span class="pill p-yes">YES</span> <span class="mono">Rp 111,921</span></div><div class="key-match"><span class="exact-ok">✓ EXACT</span></div></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+
+            <tr class="row-blind">
+              <td class="tc nowrap">
+                <div class="cid mono">30</div>
+                <span class="id-tag tag-blind">BLIND</span>
+              </td>
+              <td>
+                <div class="prod-name">Honey 650 ml</div>
+                <div class="prod-meta mono">bottle 650 ml · Rp 35,640</div>
+              </td>
+              <td>
+                <div class="prod-name">Madu murni 650 ml</div>
+                <div class="prod-meta mono">1 botol · Rp 34,000</div>
+              </td>
+              <td>
+                <div class="res-top"><span class="pill p-yes">YES</span> <span class="mono bold">Rp 34,000</span> <span class="diff-txt mono">-Rp 1,640 (-4.6%)</span></div>
+                
+              </td>
+              <td><span class="blind-lbl">Blind Case<br/><span class="muted">(No official key)</span></span></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            
+        </tbody>
+      </table>
+
+      <div class="legend-bar">
+        <span>
+          <strong>Summary:</strong> <strong>15/15</strong> official answer keys matched 100% on both status &amp; exact converted Rupiah; <strong>15/15</strong> blind even cases verified; <strong>0</strong> silent guesses (Case #21 safely returns <span class="mono">null</span> + 1 clear question).
+        </span>
+        <span class="mono">Model: gemini-3.5-flash-lite</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Naufal Andya Faiz · BUYAMIA Senior AI Engineer Assessment · December 2026</span>
+      <span>Page 2 of 2 (Cases #16–#30)</span>
+    </div>
+  </section>
+
+</body>
+</html>

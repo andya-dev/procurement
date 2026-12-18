@@ -1,0 +1,339 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Official Q-Cash Design System Color Tokens */
+  --color-q-blue-bri-80: #00549b;
+  --color-q-blue-bri-70: #006cc7;
+  --color-q-blue-bri-20: #a6d6ff;
+  --color-q-blue-bri-10: #cce8ff;
+
+  --color-q-blue-80: #1078ca;
+  --color-q-blue-70: #138cec;
+  --color-q-blue-30: #9acef7;
+  --color-q-blue-20: #bbdefa;
+  --color-q-blue-10: #ddeffc;
+
+  --color-q-orange-100: #d16104;
+  --color-q-orange-80: #f87304;
+  --color-q-orange-10: #feeddf;
+
+  --color-q-green-100: #1d8348;
+  --color-q-green-80: #27ae60;
+  --color-q-green-30: #a4ebc2;
+  --color-q-green-10: #e1f8eb;
+
+  --color-q-yellow-100: #9a7405;
+  --color-q-yellow-80: #f2c94c;
+  --color-q-yellow-30: #faebbc;
+  --color-q-yellow-10: #fdf8e9;
+
+  --color-q-red-90: #e41f1f;
+  --color-q-red-80: #e84040;
+  --color-q-red-30: #f6b7b7;
+  --color-q-red-10: #fce7e7;
+
+  --color-q-neutral-10: #f8f9f9;
+  --color-q-neutral-20: #eaebeb;
+  --color-q-neutral-30: #d3d4d4;
+  --color-q-neutral-40: #b5b6b6;
+  --color-q-neutral-50: #a3a3a3;
+  --color-q-neutral-60: #929393;
+  --color-q-neutral-80: #777777;
+  --color-q-dark-10: #666666;
+  --color-q-dark-20: #525252;
+  --color-q-dark-40: #292929;
+}
+
+:root {
+  --q-elev-1: 0px 4px 10px rgba(119, 119, 119, 0.10);
+  --q-elev-2: 0px 8px 20px rgba(119, 119, 119, 0.10);
+  --q-elev-3: 0px 16px 30px rgba(119, 119, 119, 0.10);
+  --q-elev-4: 0px 32px 40px rgba(119, 119, 119, 0.10);
+  --q-table-divider: inset 0px -1px 0px rgba(111, 111, 111, 0.10);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    font-family: var(--font-sans);
+    background-color: #f8f9f9;
+    color: #292929;
+    scrollbar-gutter: stable;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* Q-Cash Ultra-Thin Arrowless Scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #d3d4d4 transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #eaebeb;
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #b5b6b6;
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #929393;
+  }
+
+  *::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Q-Cash Elevation & Surface Utilities */
+.q-card {
+  background: #ffffff;
+  border: 1px solid #eaebeb;
+  border-radius: 12px;
+  box-shadow: var(--q-elev-1);
+}
+
+.q-card-flat {
+  background: #ffffff;
+  border: 1px solid #eaebeb;
+  border-radius: 12px;
+}
+
+.q-elev-1 {
+  box-shadow: var(--q-elev-1);
+}
+
+.q-elev-2 {
+  box-shadow: var(--q-elev-2);
+}
+
+.q-elev-3 {
+  box-shadow: var(--q-elev-3);
+}
+
+/* Q-Cash Buttons (buttons.txt exact spec) */
+.q-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #006cc7;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 20px;
+  border-radius: 8px;
+  padding: 9px 16px;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+  cursor: pointer;
+}
+
+.q-btn-primary:hover:not(:disabled) {
+  background-color: #00549b;
+}
+
+.q-btn-primary:active:not(:disabled) {
+  background-color: #0084f4;
+}
+
+.q-btn-primary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px #9acef7;
+}
+
+.q-btn-primary:disabled {
+  background-color: #eaebeb;
+  color: #a3a3a3;
+  cursor: not-allowed;
+}
+
+.q-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #ffffff;
+  color: #006cc7;
+  border: 1px solid #006cc7;
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 20px;
+  border-radius: 8px;
+  padding: 8px 15px;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  cursor: pointer;
+}
+
+.q-btn-secondary:hover:not(:disabled) {
+  background-color: #ddeffc;
+  border-color: #00549b;
+  color: #00549b;
+}
+
+.q-btn-secondary:disabled {
+  border-color: #d3d4d4;
+  color: #a3a3a3;
+  background-color: #f8f9f9;
+  cursor: not-allowed;
+}
+
+.q-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #e84040;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 20px;
+  border-radius: 8px;
+  padding: 9px 16px;
+  transition: background-color 140ms ease;
+  cursor: pointer;
+}
+
+.q-btn-danger:hover:not(:disabled) {
+  background-color: #b61616;
+}
+
+/* Q-Cash Text Field (input.txt exact spec) */
+.field-input {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #d3d4d4;
+  border-radius: 8px;
+  color: #292929;
+  font-size: 13.5px;
+  line-height: 20px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.field-input::placeholder {
+  color: #a3a3a3;
+}
+
+.field-input:hover:not(:disabled) {
+  border-color: #b5b6b6;
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: #006cc7;
+  box-shadow: 0 0 0 3px #ddeffc;
+}
+
+.field-input:disabled {
+  background: #f8f9f9;
+  color: #a3a3a3;
+  cursor: not-allowed;
+}
+
+/* Q-Cash Table Hairlines (tables.txt exact spec) */
+.q-table th {
+  background: #f8f9f9;
+  color: #292929;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--q-table-divider);
+}
+
+.q-table td {
+  box-shadow: var(--q-table-divider);
+}
+
+.q-table tbody tr {
+  background: #ffffff;
+  transition: background-color 120ms ease;
+}
+
+.q-table tbody tr:hover {
+  background: #f4f9fe;
+}
+
+/* Q-Cash Filter Chip (chip & badge.txt exact spec) */
+.q-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #eaebeb;
+  background: #ffffff;
+  color: #292929;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 140ms ease;
+  cursor: pointer;
+}
+
+.q-chip:hover {
+  border-color: #b5b6b6;
+  background: #f8f9f9;
+}
+
+.q-chip-active {
+  border-color: #1078ca;
+  background: #ddeffc;
+  color: #006cc7;
+  font-weight: 600;
+}
+
+.q-chip-dashed {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 100px;
+  border: 1px dashed #d3d4d4;
+  background: #ffffff;
+  color: #525252;
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: all 140ms ease;
+  cursor: pointer;
+}
+
+.q-chip-dashed:hover {
+  border-color: #006cc7;
+  color: #006cc7;
+  background: #f4f9fe;
+}
+
+.q-chip-dashed-active {
+  border-style: solid;
+  border-color: #1078ca;
+  background: #ddeffc;
+  color: #006cc7;
+  font-weight: 600;
+}

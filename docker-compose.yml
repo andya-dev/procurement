@@ -1,0 +1,158 @@
+# ==============================================================================
+# BUYAMIA Like-for-Like Price Check — One-Command Full Stack (Docker Compose)
+# ==============================================================================
+# Quickstart:
+#   1. cp .env.example .env   (set GEMINI_API_KEY)
+#   2. docker compose up -d --build
+#   3. Open http://localhost:8010  (Buyer / Seller / HITL Workbench + Router API)
+#
+# Profiles:
+#   - Default (`docker compose up -d --build`):
+#       PostgreSQL 16 + Redis 7 + Qdrant + Python FastAPI (:8001) + Go Fiber v3 (:8003) + Router & UI (:8010)
+#   - Full 3-Engine Fleet (`docker compose --profile all-engines up -d --build`):
+#       Adds Rust Actix-web 4 (:8002) for live 3-engine A/B/C Shadow Compare!
+# ==============================================================================
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: buyamia-lfl-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-buyamia}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-buyamia2026}
+      POSTGRES_DB: ${POSTGRES_DB:-buyamia_lfl}
+    ports:
+      - "${POSTGRES_HOST_PORT:-5434}:5432"
+    volumes:
+      - buyamia_lfl_pgdata:/var/lib/postgresql/data
+      - ./infra/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-buyamia} -d ${POSTGRES_DB:-buyamia_lfl}"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  redis:
+    image: redis:7-alpine
+    container_name: buyamia-lfl-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "${REDIS_HOST_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: buyamia-lfl-qdrant
+    restart: unless-stopped
+    ports:
+      - "${QDRANT_HOST_PORT:-6333}:6333"
+      - "${QDRANT_GRPC_PORT:-6334}:6334"
+
+  python-fastapi:
+    build:
+      context: ./services/python-fastapi
+      dockerfile: Dockerfile
+    container_name: buyamia-lfl-python
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://buyamia:buyamia2026@postgres:5432/buyamia_lfl
+      REDIS_URL: redis://redis:6379/0
+      QDRANT_URL: http://qdrant:6333
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      GEMINI_TIER2_MODEL: ${GEMINI_TIER2_MODEL:-gemini-3.5-flash}
+      GEMINI_EMBED_MODEL: ${GEMINI_EMBED_MODEL:-gemini-embedding-001}
+      OPTION_A_PORT: "8001"
+    ports:
+      - "${OPTION_A_PORT:-8001}:8001"
+
+  go-fiber:
+    build:
+      context: ./services/go-fiber
+      dockerfile: Dockerfile
+    container_name: buyamia-lfl-go
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      BIND_HOST: "0.0.0.0"
+      DATABASE_URL: postgresql://buyamia:buyamia2026@postgres:5432/buyamia_lfl
+      REDIS_URL: redis://redis:6379/0
+      QDRANT_URL: http://qdrant:6333
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      GEMINI_TIER2_MODEL: ${GEMINI_TIER2_MODEL:-gemini-3.5-flash}
+      GEMINI_EMBED_MODEL: ${GEMINI_EMBED_MODEL:-gemini-embedding-001}
+      OPTION_C_PORT: "8003"
+    ports:
+      - "${OPTION_C_PORT:-8003}:8003"
+
+  rust-actix:
+    profiles: ["all-engines"]
+    build:
+      context: ./services/rust-actix
+      dockerfile: Dockerfile
+    container_name: buyamia-lfl-rust
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      BIND_HOST: "0.0.0.0"
+      DATABASE_URL: postgresql://buyamia:buyamia2026@postgres:5432/buyamia_lfl
+      REDIS_URL: redis://redis:6379/0
+      QDRANT_URL: http://qdrant:6333
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      GEMINI_TIER2_MODEL: ${GEMINI_TIER2_MODEL:-gemini-3.5-flash}
+      GEMINI_EMBED_MODEL: ${GEMINI_EMBED_MODEL:-gemini-embedding-001}
+      OPTION_B_PORT: "8002"
+    ports:
+      - "${OPTION_B_PORT:-8002}:8002"
+
+  router:
+    build:
+      context: .
+      dockerfile: services/router/Dockerfile
+    container_name: buyamia-lfl-router
+    restart: unless-stopped
+    depends_on:
+      redis:
+        condition: service_healthy
+      python-fastapi:
+        condition: service_started
+      go-fiber:
+        condition: service_started
+    environment:
+      OPTION_A_URL: http://python-fastapi:8001
+      OPTION_B_URL: http://rust-actix:8002
+      OPTION_C_URL: http://go-fiber:8003
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      QDRANT_URL: http://qdrant:6333
+    ports:
+      - "${ROUTER_PORT:-8010}:8010"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/v1/health', timeout=3)\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  buyamia_lfl_pgdata:

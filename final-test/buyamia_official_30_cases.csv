@@ -1,0 +1,31 @@
+case_id,client_item,client_unit,client_price_per_unit_idr,supplier_product,supplier_pack,supplier_price_idr
+1,Vanilla essence Red Bell 55ml,bottle 55 ml,8910,Vanili cair Red Bell,per liter,127273
+2,Shrimp cracker Finna 380 gr,pack 380 gr,33322,Kerupuk udang Finna,1 kg,72895
+3,Garlic powder Jays 80 gr,bottle 80 gr,28215,Bawang putih bubuk Jays,per gram,331
+4,"Pen (ballpoint, black)",pcs,3250,Pulpen Standard AE7 hitam,1 pcs,325
+5,Sweet soy sauce ABC,liter,51512,Kecap manis ABC jerigen,jerigen 6 L,161000
+6,Tomato sauce ABC galon 5.7 kg,kg,20790,Saus tomat ABC galon,galon 5.7 kg,112000
+7,Toilet paper Livi Evo Premium,roll,2725,Tisu toilet Livi Evo Premium,karton isi 150 roll,408000
+8,Rice vinegar Narcissus 600 ml,bottle 600 ml,26730,Cuka beras Narcissus 600 ml,dus isi 12 botol,294000
+9,Beer Bintang Pilsener bottle 330 ml,bottle 330 ml,19792,Bintang Pilsener botol 620 ml,krat isi 12 botol,515000
+10,Pocari Sweat can 330 ml,can,5833,Pocari Sweat PET 500 ml,dus isi 24,168000
+11,Wooden fork,pcs,340,Garpu kayu,pak isi 100,34000
+12,Steel wool dish scrubber,pcs,2760,Kawat cuci piring,lusin,27084
+13,Dish sponge,pcs,4800,Spons cuci piring Scotch-Brite,pak isi 3,8493
+14,Paper printer A4,pcs,14000,Kertas A4 70gsm Sidu,rim (500 lembar),13800
+15,Garbage bag Klin Pak 80x100 (8 pcs),pack 8 pcs,28500,Kantong sampah Klin Pak 80x100,pak isi 8,37500
+16,Soda water Polaris 330 ml,can,4331,Polaris soda water 330 ml,dus isi 24,105000
+17,Corn starch Maizena 1 kg,pack 1 kg,25000,Maizena Honig 1 kg,1 pak,22300
+18,Creamer Max (box 50 x 3 gr),box,,Max Creamer sachet 3 gr,box isi 50,36850
+19,Coffee capsule Excelso,pcs,693750,Kapsul kopi Excelso,per kapsul,6500
+20,Flour Cakra Kembar,kg,10019,Tepung Cakra Kembar,sak 25 kg,245000
+21,Chicken eggs,tray 30,58000,Telur ayam negeri,per kg,28000
+22,Cooking oil Bimoli 18 L,jerigen 18 L,285000,Minyak goreng Bimoli pouch 2 L,pouch 2 L,38000
+23,Mineral water gallon 19 L,gallon 19 L,22000,Aqua galon 19 L,1 galon,24000
+24,Sugar 50 kg,sack 50 kg,780000,Gulaku gula pasir 1 kg,1 pak,16500
+25,Rice premium 25 kg,sack 25 kg,345000,Beras pandan wangi 5 kg,karung 5 kg,78000
+26,Shallots,kg,38000,Bawang merah,per ons,4200
+27,Bird's eye chilli,kg,65000,Cabai rawit,per kg,6500
+28,Drinking glass 350 ml,dozen,180000,Gelas kaca 350 ml,per pcs,14000
+29,Dish soap Sunlight 5 L,jerigen 5 L,68000,Sunlight refill 755 ml,pouch 755 ml,16900
+30,Honey 650 ml,bottle 650 ml,35640,Madu murni 650 ml,1 botol,34000

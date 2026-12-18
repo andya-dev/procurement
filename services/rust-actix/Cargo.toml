@@ -1,0 +1,30 @@
+[package]
+name = "buyamia-lfl-option-b-rust"
+version = "1.0.0"
+edition = "2021"
+description = "BUYAMIA Like-for-Like Price Check — Option B: Pure Rust Actix-web 4 + rust_decimal + sqlx PG 16 + Redis 7 Streams/DLQ + Direct HTTP/2 Gemini"
+
+[dependencies]
+actix-web = "4"
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "http2"] }
+redis = { version = "0.27", features = ["tokio-comp", "connection-manager"] }
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio-rustls", "postgres", "chrono", "json", "macros"] }
+rust_decimal = { version = "1.36", features = ["serde-float"] }
+regex = "1"
+sha2 = "0.10"
+hex = "0.4"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4", "v5"] }
+dotenvy = "0.15"
+futures = "0.3"
+sysinfo = "0.32"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

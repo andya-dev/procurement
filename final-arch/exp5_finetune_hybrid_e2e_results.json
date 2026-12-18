@@ -1,0 +1,207 @@
+{
+  "generated_at": "2026-12-17T09:18:44.243892+00:00",
+  "architecture": "FineTune Hybrid (Unit AST + GBDT 143KB + Local bge-m3 + RTX 4050 4MB Adapter -> Live Qdrant 1024d INT8 + Cloud Gemini)",
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "qdrant_collection": "lfl_finetune_hybrid_l2",
+  "l2_threshold": 0.85,
+  "pass1_official_30_cold": {
+    "odd_match_ok": 15,
+    "odd_price_ok": 15,
+    "odd_both_ok": 15,
+    "odd_both_pct": 100.0,
+    "q_violations": 0,
+    "silent_guesses": 0,
+    "fallbacks": 0,
+    "llm_calls": 26,
+    "prompt_tokens": 16727,
+    "completion_tokens": 1748,
+    "cost_gemini_30_usd": 0.009388,
+    "cost_gemini_100_usd": 0.031294,
+    "cost_luna_30_usd": 0.002547,
+    "cost_luna_100_usd": 0.008489,
+    "total_p50_ms": 2083.93,
+    "local_embed_p50_ms": 164.96
+  },
+  "pass2_official_30_warm": {
+    "llm_calls": 0,
+    "l1_hits": 26,
+    "p50_ms": 3.08,
+    "cost_usd": 0.0
+  },
+  "pass3_paraphrase_10_live_qdrant": {
+    "l2_hits": 10,
+    "hit_rate_pct": 100.0,
+    "llm_calls": 0,
+    "cost_usd": 0.0,
+    "p50_ms": 125.14,
+    "details": [
+      {
+        "case_id": 1,
+        "paraphrase": "Red Bell Essence Vanili Cair",
+        "match": "yes",
+        "l2_hit": 1,
+        "ms": 228.5,
+        "source": "qdrant_tuned_bge_l2"
+      },
+      {
+        "case_id": 2,
+        "paraphrase": "Finna Kerupuk Udang Asli",
+        "match": "yes",
+        "l2_hit": 1,
+        "ms": 204.65,
+        "source": "qdrant_tuned_bge_l2"
+      },
+      {
+        "case_id": 3,
+        "paraphrase": "Jays Bawang Putih Bubuk Halus",
+        "match": "yes",
+        "l2_hit": 1,
+        "ms": 201.88,
+        "source": "qdrant_tuned_bge_l2"
+      },
+      {
+        "case_id": 6,
+        "paraphrase": "ABC Saus Tomat Galon",
+        "match": "yes",
+        "l2_hit": 1,
+        "ms": 125.13,
+        "source": "qdrant_tuned_bge_l2"
+      },
+      {
+        "case_id": 7,
+        "paraphrase": "Livi Evo Premium Tissue Toilet",
+        "match": "yes",
+        "l2_hit": 1,
+        "ms": 125.05,
+        "source": "qdrant_tuned_bge_l2"
+      },
+      {
+        "case_id": 8,
+        "paraphrase": "Narcissus Cuka Beras 600 ml",
+        "match": "yes",
+        "l2_hit": 1,
+        "ms": 120.54,
+        "source": "qdrant_tuned_bge_l2"
+      },
+      {
+        "case_id": 13,
+        "paraphrase": "Scotch-Brite Spons Cuci Piring",
+        "match": "yes",
+        "l2_hit": 1,
+        "ms": 125.16,
+        "source": "qdrant_tuned_bge_l2"
+      },
+      {
+        "case_id": 20,
+        "paraphrase": "Cakra Kembar Tepung Terigu",
+        "match": "yes",
+        "l2_hit": 1,
+        "ms": 120.68,
+        "source": "qdrant_tuned_bge_l2"
+      },
+      {
+        "case_id": 22,
+        "paraphrase": "Bimoli Minyak Goreng Pouch 2 L",
+        "match": "yes",
+        "l2_hit": 1,
+        "ms": 137.36,
+        "source": "qdrant_tuned_bge_l2"
+      },
+      {
+        "case_id": 29,
+        "paraphrase": "Sunlight Sabun Cuci Piring Refill 755 ml",
+        "match": "yes",
+        "l2_hit": 1,
+        "ms": 76.72,
+        "source": "qdrant_tuned_bge_l2"
+      }
+    ]
+  },
+  "pass4_hard_negatives_15": {
+    "blocked": 15,
+    "false_hits": 0,
+    "fpr_pct": 0.0,
+    "details": [
+      {
+        "label": "Case 9 Beer 330 vs 620",
+        "cos": 0.5299,
+        "blocked": true
+      },
+      {
+        "label": "Case 10 Pocari can vs PET",
+        "cos": 0.4925,
+        "blocked": true
+      },
+      {
+        "label": "Case 23 Water galon brand",
+        "cos": 0.2816,
+        "blocked": true
+      },
+      {
+        "label": "Case 25 Rice cultivar",
+        "cos": 0.4879,
+        "blocked": true
+      },
+      {
+        "label": "Soy Manis vs Asin",
+        "cos": 0.2604,
+        "blocked": true
+      },
+      {
+        "label": "UHT vs SKM",
+        "cos": 0.5799,
+        "blocked": true
+      },
+      {
+        "label": "EVOO vs Pomace",
+        "cos": 0.4967,
+        "blocked": true
+      },
+      {
+        "label": "Arabica vs Robusta",
+        "cos": 0.5974,
+        "blocked": true
+      },
+      {
+        "label": "Whole vs Ground",
+        "cos": 0.5062,
+        "blocked": true
+      },
+      {
+        "label": "Breast vs Thigh",
+        "cos": 0.7376,
+        "blocked": true
+      },
+      {
+        "label": "Tenderloin vs Striploin",
+        "cos": 0.4564,
+        "blocked": true
+      },
+      {
+        "label": "Sparkling vs Still",
+        "cos": 0.2682,
+        "blocked": true
+      },
+      {
+        "label": "Regular vs Zero",
+        "cos": 0.2719,
+        "blocked": true
+      },
+      {
+        "label": "Cup 8oz vs 12oz",
+        "cos": 0.3721,
+        "blocked": true
+      },
+      {
+        "label": "Towel 600 vs 300gsm",
+        "cos": 0.7243,
+        "blocked": true
+      }
+    ]
+  },
+  "pass5_volatility_stress_40": {
+    "correct": 40,
+    "total": 40,
+    "accuracy_pct": 100.0
+  }
+}

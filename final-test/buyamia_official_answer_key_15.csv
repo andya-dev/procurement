@@ -1,0 +1,16 @@
+case_id,same_product,converted_price_idr,flags,question_for_a_person
+1,yes,7000,unit mismatch (per L vs 55 ml bottle),
+3,yes,26480,unit mismatch (per gram vs 80 gr bottle),
+5,unsure,26833,price 48% below client price; check client's pack size,"Is the client's price for the 6 L jerrycan, or for smaller bottles?"
+7,yes,2720,,
+9,no,,different size (620 ml vs 330 ml),
+11,yes,340,,
+13,yes,2831,brand not specified by client,
+15,yes,37500,supplier 31.6% more expensive,
+17,yes,22300,,
+19,unsure,6500,"client price looks like a box, not one capsule","How many capsules does the client's Rp693,750 cover?"
+21,unsure,,needs weight per egg to convert,What weight does the client's tray of 30 eggs come to?
+23,unsure,24000,brand not specified by client; supplier 9% more expensive,"Does the client buy Aqua, or another brand?"
+25,unsure,390000,variety may differ (premium vs pandan wangi),Is the client's premium rice pandan wangi?
+27,yes,6500,price looks like an error (90% below client price),"Supplier to confirm: Rp6,500 or Rp65,000 per kg?"
+29,yes,111921,different pack size; supplier 65% more expensive per litre,

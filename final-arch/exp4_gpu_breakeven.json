@@ -1,0 +1,336 @@
+{
+  "assumptions": {
+    "hrs_per_month": 730.0,
+    "idr_per_usd": 16000.0,
+    "business_peak_multiplier": 5.0
+  },
+  "gpus": [
+    {
+      "id": "runpod_4090_comm",
+      "name": "RunPod Community RTX 4090 (24 GB)",
+      "usd_hr": 0.44,
+      "vllm_qwen7b_rps": 45,
+      "tier": "Community / Dev-Scale",
+      "monthly_usd_1x": 321.2,
+      "monthly_idr_1x_m": 5.14,
+      "monthly_usd_2x_ha": 642.4,
+      "monthly_idr_2x_ha_m": 10.28,
+      "breakeven": {
+        "base_p1_gemini_cold": {
+          "breakeven_items_mo_1x": 699584,
+          "breakeven_sustained_rps_1x": 0.266,
+          "breakeven_peak5x_rps_1x": 1.33,
+          "breakeven_items_mo_2x_ha": 1399168,
+          "breakeven_sustained_rps_2x_ha": 0.532,
+          "breakeven_peak5x_rps_2x_ha": 2.66
+        },
+        "base_p1_gemini_prod50": {
+          "breakeven_items_mo_1x": 1399138,
+          "breakeven_sustained_rps_1x": 0.532,
+          "breakeven_peak5x_rps_1x": 2.66,
+          "breakeven_items_mo_2x_ha": 2798275,
+          "breakeven_sustained_rps_2x_ha": 1.065,
+          "breakeven_peak5x_rps_2x_ha": 5.32
+        },
+        "base_p2_gemini_prod": {
+          "breakeven_items_mo_1x": 2315789,
+          "breakeven_sustained_rps_1x": 0.881,
+          "breakeven_peak5x_rps_1x": 4.41,
+          "breakeven_items_mo_2x_ha": 4631579,
+          "breakeven_sustained_rps_2x_ha": 1.762,
+          "breakeven_peak5x_rps_2x_ha": 8.81
+        },
+        "tuned_hybrid_luna_prod": {
+          "breakeven_items_mo_1x": 8669366,
+          "breakeven_sustained_rps_1x": 3.299,
+          "breakeven_peak5x_rps_1x": 16.5,
+          "breakeven_items_mo_2x_ha": 17338731,
+          "breakeven_sustained_rps_2x_ha": 6.598,
+          "breakeven_peak5x_rps_2x_ha": 32.99
+        }
+      }
+    },
+    {
+      "id": "runpod_l4_sec",
+      "name": "RunPod Secure L4 (24 GB)",
+      "usd_hr": 0.69,
+      "vllm_qwen7b_rps": 22,
+      "tier": "Secure Datacenter",
+      "monthly_usd_1x": 503.7,
+      "monthly_idr_1x_m": 8.06,
+      "monthly_usd_2x_ha": 1007.4,
+      "monthly_idr_2x_ha_m": 16.12,
+      "breakeven": {
+        "base_p1_gemini_cold": {
+          "breakeven_items_mo_1x": 1097075,
+          "breakeven_sustained_rps_1x": 0.417,
+          "breakeven_peak5x_rps_1x": 2.08,
+          "breakeven_items_mo_2x_ha": 2194150,
+          "breakeven_sustained_rps_2x_ha": 0.835,
+          "breakeven_peak5x_rps_2x_ha": 4.17
+        },
+        "base_p1_gemini_prod50": {
+          "breakeven_items_mo_1x": 2194102,
+          "breakeven_sustained_rps_1x": 0.835,
+          "breakeven_peak5x_rps_1x": 4.17,
+          "breakeven_items_mo_2x_ha": 4388204,
+          "breakeven_sustained_rps_2x_ha": 1.67,
+          "breakeven_peak5x_rps_2x_ha": 8.35
+        },
+        "base_p2_gemini_prod": {
+          "breakeven_items_mo_1x": 3631579,
+          "breakeven_sustained_rps_1x": 1.382,
+          "breakeven_peak5x_rps_1x": 6.91,
+          "breakeven_items_mo_2x_ha": 7263158,
+          "breakeven_sustained_rps_2x_ha": 2.764,
+          "breakeven_peak5x_rps_2x_ha": 13.82
+        },
+        "tuned_hybrid_luna_prod": {
+          "breakeven_items_mo_1x": 13595142,
+          "breakeven_sustained_rps_1x": 5.173,
+          "breakeven_peak5x_rps_1x": 25.87,
+          "breakeven_items_mo_2x_ha": 27190283,
+          "breakeven_sustained_rps_2x_ha": 10.346,
+          "breakeven_peak5x_rps_2x_ha": 51.73
+        }
+      }
+    },
+    {
+      "id": "gcp_g2_l4",
+      "name": "GCP g2-standard-4 (L4 24 GB)",
+      "usd_hr": 0.72,
+      "vllm_qwen7b_rps": 22,
+      "tier": "Hyperscaler Enterprise",
+      "monthly_usd_1x": 525.6,
+      "monthly_idr_1x_m": 8.41,
+      "monthly_usd_2x_ha": 1051.2,
+      "monthly_idr_2x_ha_m": 16.82,
+      "breakeven": {
+        "base_p1_gemini_cold": {
+          "breakeven_items_mo_1x": 1144774,
+          "breakeven_sustained_rps_1x": 0.436,
+          "breakeven_peak5x_rps_1x": 2.18,
+          "breakeven_items_mo_2x_ha": 2289548,
+          "breakeven_sustained_rps_2x_ha": 0.871,
+          "breakeven_peak5x_rps_2x_ha": 4.36
+        },
+        "base_p1_gemini_prod50": {
+          "breakeven_items_mo_1x": 2289498,
+          "breakeven_sustained_rps_1x": 0.871,
+          "breakeven_peak5x_rps_1x": 4.36,
+          "breakeven_items_mo_2x_ha": 4578996,
+          "breakeven_sustained_rps_2x_ha": 1.742,
+          "breakeven_peak5x_rps_2x_ha": 8.71
+        },
+        "base_p2_gemini_prod": {
+          "breakeven_items_mo_1x": 3789474,
+          "breakeven_sustained_rps_1x": 1.442,
+          "breakeven_peak5x_rps_1x": 7.21,
+          "breakeven_items_mo_2x_ha": 7578947,
+          "breakeven_sustained_rps_2x_ha": 2.884,
+          "breakeven_peak5x_rps_2x_ha": 14.42
+        },
+        "tuned_hybrid_luna_prod": {
+          "breakeven_items_mo_1x": 14186235,
+          "breakeven_sustained_rps_1x": 5.398,
+          "breakeven_peak5x_rps_1x": 26.99,
+          "breakeven_items_mo_2x_ha": 28372470,
+          "breakeven_sustained_rps_2x_ha": 10.796,
+          "breakeven_peak5x_rps_2x_ha": 53.98
+        }
+      }
+    },
+    {
+      "id": "aws_g6_l4",
+      "name": "AWS g6.xlarge (L4 24 GB)",
+      "usd_hr": 0.805,
+      "vllm_qwen7b_rps": 22,
+      "tier": "Hyperscaler Enterprise",
+      "monthly_usd_1x": 587.65,
+      "monthly_idr_1x_m": 9.4,
+      "monthly_usd_2x_ha": 1175.3,
+      "monthly_idr_2x_ha_m": 18.8,
+      "breakeven": {
+        "base_p1_gemini_cold": {
+          "breakeven_items_mo_1x": 1279921,
+          "breakeven_sustained_rps_1x": 0.487,
+          "breakeven_peak5x_rps_1x": 2.44,
+          "breakeven_items_mo_2x_ha": 2559841,
+          "breakeven_sustained_rps_2x_ha": 0.974,
+          "breakeven_peak5x_rps_2x_ha": 4.87
+        },
+        "base_p1_gemini_prod50": {
+          "breakeven_items_mo_1x": 2559786,
+          "breakeven_sustained_rps_1x": 0.974,
+          "breakeven_peak5x_rps_1x": 4.87,
+          "breakeven_items_mo_2x_ha": 5119571,
+          "breakeven_sustained_rps_2x_ha": 1.948,
+          "breakeven_peak5x_rps_2x_ha": 9.74
+        },
+        "base_p2_gemini_prod": {
+          "breakeven_items_mo_1x": 4236842,
+          "breakeven_sustained_rps_1x": 1.612,
+          "breakeven_peak5x_rps_1x": 8.06,
+          "breakeven_items_mo_2x_ha": 8473684,
+          "breakeven_sustained_rps_2x_ha": 3.224,
+          "breakeven_peak5x_rps_2x_ha": 16.12
+        },
+        "tuned_hybrid_luna_prod": {
+          "breakeven_items_mo_1x": 15860999,
+          "breakeven_sustained_rps_1x": 6.035,
+          "breakeven_peak5x_rps_1x": 30.18,
+          "breakeven_items_mo_2x_ha": 31721997,
+          "breakeven_sustained_rps_2x_ha": 12.071,
+          "breakeven_peak5x_rps_2x_ha": 60.35
+        }
+      }
+    },
+    {
+      "id": "aws_g5_a10g",
+      "name": "AWS g5.xlarge (A10G 24 GB)",
+      "usd_hr": 1.006,
+      "vllm_qwen7b_rps": 28,
+      "tier": "Hyperscaler Enterprise",
+      "monthly_usd_1x": 734.38,
+      "monthly_idr_1x_m": 11.75,
+      "monthly_usd_2x_ha": 1468.76,
+      "monthly_idr_2x_ha_m": 23.5,
+      "breakeven": {
+        "base_p1_gemini_cold": {
+          "breakeven_items_mo_1x": 1599503,
+          "breakeven_sustained_rps_1x": 0.609,
+          "breakeven_peak5x_rps_1x": 3.04,
+          "breakeven_items_mo_2x_ha": 3199007,
+          "breakeven_sustained_rps_2x_ha": 1.217,
+          "breakeven_peak5x_rps_2x_ha": 6.09
+        },
+        "base_p1_gemini_prod50": {
+          "breakeven_items_mo_1x": 3198937,
+          "breakeven_sustained_rps_1x": 1.217,
+          "breakeven_peak5x_rps_1x": 6.09,
+          "breakeven_items_mo_2x_ha": 6397874,
+          "breakeven_sustained_rps_2x_ha": 2.435,
+          "breakeven_peak5x_rps_2x_ha": 12.18
+        },
+        "base_p2_gemini_prod": {
+          "breakeven_items_mo_1x": 5294737,
+          "breakeven_sustained_rps_1x": 2.015,
+          "breakeven_peak5x_rps_1x": 10.08,
+          "breakeven_items_mo_2x_ha": 10589474,
+          "breakeven_sustained_rps_2x_ha": 4.029,
+          "breakeven_peak5x_rps_2x_ha": 20.14
+        },
+        "tuned_hybrid_luna_prod": {
+          "breakeven_items_mo_1x": 19821323,
+          "breakeven_sustained_rps_1x": 7.542,
+          "breakeven_peak5x_rps_1x": 37.71,
+          "breakeven_items_mo_2x_ha": 39642645,
+          "breakeven_sustained_rps_2x_ha": 15.085,
+          "breakeven_peak5x_rps_2x_ha": 75.43
+        }
+      }
+    },
+    {
+      "id": "runpod_l40s_sec",
+      "name": "RunPod Secure L40S (48 GB, Qwen-14B/32B)",
+      "usd_hr": 1.14,
+      "vllm_qwen7b_rps": 85,
+      "tier": "Enterprise Heavy",
+      "monthly_usd_1x": 832.2,
+      "monthly_idr_1x_m": 13.32,
+      "monthly_usd_2x_ha": 1664.4,
+      "monthly_idr_2x_ha_m": 26.63,
+      "breakeven": {
+        "base_p1_gemini_cold": {
+          "breakeven_items_mo_1x": 1812559,
+          "breakeven_sustained_rps_1x": 0.69,
+          "breakeven_peak5x_rps_1x": 3.45,
+          "breakeven_items_mo_2x_ha": 3625117,
+          "breakeven_sustained_rps_2x_ha": 1.379,
+          "breakeven_peak5x_rps_2x_ha": 6.89
+        },
+        "base_p1_gemini_prod50": {
+          "breakeven_items_mo_1x": 3625038,
+          "breakeven_sustained_rps_1x": 1.379,
+          "breakeven_peak5x_rps_1x": 6.89,
+          "breakeven_items_mo_2x_ha": 7250076,
+          "breakeven_sustained_rps_2x_ha": 2.759,
+          "breakeven_peak5x_rps_2x_ha": 13.79
+        },
+        "base_p2_gemini_prod": {
+          "breakeven_items_mo_1x": 6000000,
+          "breakeven_sustained_rps_1x": 2.283,
+          "breakeven_peak5x_rps_1x": 11.41,
+          "breakeven_items_mo_2x_ha": 12000000,
+          "breakeven_sustained_rps_2x_ha": 4.566,
+          "breakeven_peak5x_rps_2x_ha": 22.83
+        },
+        "tuned_hybrid_luna_prod": {
+          "breakeven_items_mo_1x": 22461538,
+          "breakeven_sustained_rps_1x": 8.547,
+          "breakeven_peak5x_rps_1x": 42.73,
+          "breakeven_items_mo_2x_ha": 44923077,
+          "breakeven_sustained_rps_2x_ha": 17.094,
+          "breakeven_peak5x_rps_2x_ha": 85.47
+        }
+      }
+    }
+  ],
+  "monthly_tco_tiers": [
+    {
+      "tier": "Startup (10k items/mo \u00b7 0.004 rps)",
+      "items_per_month": 10000,
+      "sustained_rps": 0.004,
+      "peak_5x_rps": 0.02,
+      "base_p1_gemini_usd": 2.3,
+      "base_p2_gemini_usd": 1.39,
+      "tuned_hybrid_luna_usd": 0.37,
+      "gpu_runpod_4090_1x_usd": 321.2,
+      "gpu_aws_g6_l4_2x_ha_usd": 1175.3
+    },
+    {
+      "tier": "Growth (100k items/mo \u00b7 0.04 rps)",
+      "items_per_month": 100000,
+      "sustained_rps": 0.038,
+      "peak_5x_rps": 0.19,
+      "base_p1_gemini_usd": 22.96,
+      "base_p2_gemini_usd": 13.87,
+      "tuned_hybrid_luna_usd": 3.71,
+      "gpu_runpod_4090_1x_usd": 321.2,
+      "gpu_aws_g6_l4_2x_ha_usd": 1175.3
+    },
+    {
+      "tier": "Regional Bali/JKT (1M items/mo \u00b7 0.38 rps)",
+      "items_per_month": 1000000,
+      "sustained_rps": 0.381,
+      "peak_5x_rps": 1.9,
+      "base_p1_gemini_usd": 229.57,
+      "base_p2_gemini_usd": 138.7,
+      "tuned_hybrid_luna_usd": 37.05,
+      "gpu_runpod_4090_1x_usd": 321.2,
+      "gpu_aws_g6_l4_2x_ha_usd": 1175.3
+    },
+    {
+      "tier": "National SE-Asia (5M items/mo \u00b7 1.90 rps)",
+      "items_per_month": 5000000,
+      "sustained_rps": 1.903,
+      "peak_5x_rps": 9.51,
+      "base_p1_gemini_usd": 1147.85,
+      "base_p2_gemini_usd": 693.5,
+      "tuned_hybrid_luna_usd": 185.25,
+      "gpu_runpod_4090_1x_usd": 321.2,
+      "gpu_aws_g6_l4_2x_ha_usd": 1175.3
+    },
+    {
+      "tier": "Enterprise Mega (20M items/mo \u00b7 7.61 rps)",
+      "items_per_month": 20000000,
+      "sustained_rps": 7.61,
+      "peak_5x_rps": 38.05,
+      "base_p1_gemini_usd": 4591.4,
+      "base_p2_gemini_usd": 2774.0,
+      "tuned_hybrid_luna_usd": 741.0,
+      "gpu_runpod_4090_1x_usd": 321.2,
+      "gpu_aws_g6_l4_2x_ha_usd": 1175.3
+    }
+  ]
+}

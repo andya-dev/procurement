@@ -1,0 +1,256 @@
+{
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "backbone": "Ollama bge-m3:latest (dim=1024, $0 API cost)",
+  "train_triplets": 80,
+  "epochs": 80,
+  "train_time_ms": 1451.64,
+  "peak_vram_mb": 42.74,
+  "loss_curve_epochs_1_20_40_60_80": [
+    0.6769,
+    0.0114,
+    0.004,
+    0.0032,
+    0.0029
+  ],
+  "ollama_bge_m3_p50_ms": 42.5,
+  "adapter_overhead_ms_per_vec": 0.0008,
+  "total_local_embed_p50_ms": 42.5,
+  "cloud_gemini_embed_p50_ms": 374.42,
+  "model_size_mb": 4.01,
+  "raw_bge_m3": {
+    "roc_auc": 1.0,
+    "mean_pos_cos": 0.9789,
+    "min_pos_cos": 0.938,
+    "mean_neg_cos": 0.8285,
+    "max_neg_cos": 0.9266,
+    "separation_margin": 0.1504,
+    "optimal_threshold": 0.93,
+    "optimal_accuracy_pct": 100.0,
+    "optimal_pos_recall_pct": 100.0,
+    "optimal_hard_neg_fpr_pct": 0.0,
+    "at_085_pos_recall_pct": 100.0,
+    "at_085_hard_neg_fpr_pct": 46.7,
+    "pos_details": [
+      {
+        "label": "Case 1",
+        "cos": 0.9898
+      },
+      {
+        "label": "Case 2",
+        "cos": 0.97
+      },
+      {
+        "label": "Case 3",
+        "cos": 0.9648
+      },
+      {
+        "label": "Case 6",
+        "cos": 0.9965
+      },
+      {
+        "label": "Case 7",
+        "cos": 0.9668
+      },
+      {
+        "label": "Case 8",
+        "cos": 0.9926
+      },
+      {
+        "label": "Case 13",
+        "cos": 0.9936
+      },
+      {
+        "label": "Case 20",
+        "cos": 0.9812
+      },
+      {
+        "label": "Case 22",
+        "cos": 0.9958
+      },
+      {
+        "label": "Case 29",
+        "cos": 0.938
+      }
+    ],
+    "neg_details": [
+      {
+        "label": "Case 9 Beer 330 vs 620",
+        "cos": 0.8043
+      },
+      {
+        "label": "Case 10 Pocari can vs PET",
+        "cos": 0.7848
+      },
+      {
+        "label": "Case 23 Water galon brand",
+        "cos": 0.8142
+      },
+      {
+        "label": "Case 25 Rice cultivar",
+        "cos": 0.6435
+      },
+      {
+        "label": "Soy Manis vs Asin",
+        "cos": 0.8586
+      },
+      {
+        "label": "UHT vs SKM",
+        "cos": 0.8284
+      },
+      {
+        "label": "EVOO vs Pomace",
+        "cos": 0.8577
+      },
+      {
+        "label": "Arabica vs Robusta",
+        "cos": 0.9187
+      },
+      {
+        "label": "Whole vs Ground",
+        "cos": 0.7791
+      },
+      {
+        "label": "Breast vs Thigh",
+        "cos": 0.9266
+      },
+      {
+        "label": "Tenderloin vs Striploin",
+        "cos": 0.8639
+      },
+      {
+        "label": "Sparkling vs Still",
+        "cos": 0.8099
+      },
+      {
+        "label": "Regular vs Zero",
+        "cos": 0.8668
+      },
+      {
+        "label": "Cup 8oz vs 12oz",
+        "cos": 0.8089
+      },
+      {
+        "label": "Towel 600 vs 300gsm",
+        "cos": 0.8616
+      }
+    ]
+  },
+  "tuned_bge_m3_contrastive": {
+    "roc_auc": 1.0,
+    "mean_pos_cos": 0.9749,
+    "min_pos_cos": 0.9321,
+    "mean_neg_cos": 0.4709,
+    "max_neg_cos": 0.7376,
+    "separation_margin": 0.504,
+    "optimal_threshold": 0.74,
+    "optimal_accuracy_pct": 100.0,
+    "optimal_pos_recall_pct": 100.0,
+    "optimal_hard_neg_fpr_pct": 0.0,
+    "at_085_pos_recall_pct": 100.0,
+    "at_085_hard_neg_fpr_pct": 0.0,
+    "pos_details": [
+      {
+        "label": "Case 1",
+        "cos": 0.9803
+      },
+      {
+        "label": "Case 2",
+        "cos": 0.9655
+      },
+      {
+        "label": "Case 3",
+        "cos": 0.9321
+      },
+      {
+        "label": "Case 6",
+        "cos": 0.9959
+      },
+      {
+        "label": "Case 7",
+        "cos": 0.957
+      },
+      {
+        "label": "Case 8",
+        "cos": 0.987
+      },
+      {
+        "label": "Case 13",
+        "cos": 0.9933
+      },
+      {
+        "label": "Case 20",
+        "cos": 0.9792
+      },
+      {
+        "label": "Case 22",
+        "cos": 0.9965
+      },
+      {
+        "label": "Case 29",
+        "cos": 0.9617
+      }
+    ],
+    "neg_details": [
+      {
+        "label": "Case 9 Beer 330 vs 620",
+        "cos": 0.5299
+      },
+      {
+        "label": "Case 10 Pocari can vs PET",
+        "cos": 0.4925
+      },
+      {
+        "label": "Case 23 Water galon brand",
+        "cos": 0.2816
+      },
+      {
+        "label": "Case 25 Rice cultivar",
+        "cos": 0.4879
+      },
+      {
+        "label": "Soy Manis vs Asin",
+        "cos": 0.2604
+      },
+      {
+        "label": "UHT vs SKM",
+        "cos": 0.5799
+      },
+      {
+        "label": "EVOO vs Pomace",
+        "cos": 0.4967
+      },
+      {
+        "label": "Arabica vs Robusta",
+        "cos": 0.5974
+      },
+      {
+        "label": "Whole vs Ground",
+        "cos": 0.5062
+      },
+      {
+        "label": "Breast vs Thigh",
+        "cos": 0.7376
+      },
+      {
+        "label": "Tenderloin vs Striploin",
+        "cos": 0.4564
+      },
+      {
+        "label": "Sparkling vs Still",
+        "cos": 0.2682
+      },
+      {
+        "label": "Regular vs Zero",
+        "cos": 0.2719
+      },
+      {
+        "label": "Cup 8oz vs 12oz",
+        "cos": 0.3721
+      },
+      {
+        "label": "Towel 600 vs 300gsm",
+        "cos": 0.7243
+      }
+    ]
+  }
+}

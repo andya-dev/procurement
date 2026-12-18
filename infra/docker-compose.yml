@@ -1,0 +1,50 @@
+# BUYAMIA Like-for-Like Price Check — Shared Infrastructure Stack
+# Usage:
+#   docker compose up -d postgres          # Start only isolated PG 16 on :5434 (if Redis & Qdrant already live)
+#   docker compose --profile full up -d    # Start full portable stack (PG 16 + Redis 7 + Qdrant)
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: buyamia-lfl-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-buyamia}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-buyamia2026}
+      POSTGRES_DB: ${POSTGRES_DB:-buyamia_lfl}
+    ports:
+      - "0.0.0.0:5434:5432"
+    volumes:
+      - buyamia_lfl_pgdata:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-buyamia} -d ${POSTGRES_DB:-buyamia_lfl}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: buyamia-lfl-redis
+    profiles: ["full"]
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "0.0.0.0:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: buyamia-lfl-qdrant
+    profiles: ["full"]
+    restart: unless-stopped
+    ports:
+      - "0.0.0.0:6333:6333"
+      - "0.0.0.0:6334:6334"
+
+volumes:
+  buyamia_lfl_pgdata:

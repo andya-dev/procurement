@@ -1,0 +1,75 @@
+# ==============================================================================
+# BUYAMIA Like-for-Like Price Check — Production .gitignore
+# ==============================================================================
+
+# Secrets & local environment files (NEVER commit real API keys!)
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!infra/.env.example
+*.pem
+*.key
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Rust
+services/rust-actix/target/
+**/*.rs.bk
+
+# Go
+services/go-fiber/*.exe
+services/go-fiber/option-c-server
+*.test
+*.out
+
+# Node / Vite / React Workbench
+web/node_modules/
+web/dist/
+*.tsbuildinfo
+*.log
+npm-debug.log*
+
+# Internal RnD, personal prep notes, spec drafts & interview scripts (keep local only!)
+docs/notes/
+docs/architecture/
+WALKTHROUGH-20MIN-SCRIPT.md
+RnD/
+*DI-PDF-GW-DISURUH-NGAPAIN*.md
+*ASSESSMENT-ACTION-PLAN*.md
+PROGRESS.md
+
+# Evaluation scratch outputs, runtime marketplace state, temp PDFs & local dev logs
+cli/outputs/
+.local-logs/
+docs/presentation/previews/
+docs/presentation/assets/qlola_*.png
+docs/presentation/assets/ui_*.png
+*-updated.pdf
+.*.tmp.pdf
+*.tmp.pdf
+services/router/data/marketplace_state.json
+services/router/data/uploads/img_*
+
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

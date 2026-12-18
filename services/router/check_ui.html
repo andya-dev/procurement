@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BUYAMIA — Like-for-Like Price Check (/v1/check)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --surface-soft: #FAF9F6;
+      --ink: #161917;
+      --ink-2: #44403C;
+      --muted: #6B665E;
+      --border: #E2DDD2;
+      --border-strong: #161917;
+      --forest: #0D4A42;
+      --forest-bg: #EEF6F2;
+      --forest-bd: #B6D7C9;
+      --ochre: #9A6316;
+      --ochre-bg: #FDF7EB;
+      --ochre-bd: #E8C988;
+      --rust: #B8422B;
+      --rust-bg: #FDF1EE;
+      --rust-bd: #E9B9AF;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--ink);
+      font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+      font-size: 13.5px; line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+    .serif { font-family: "Newsreader", Georgia, serif; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* Top bar */
+    header {
+      background: var(--surface);
+      border-bottom: 1.5px solid var(--border-strong);
+      position: sticky; top: 0; z-index: 30;
+    }
+    .header-inner {
+      max-width: 1440px; margin: 0 auto;
+      padding: 10px 22px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 14px; flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 11px; }
+    .brand-mark {
+      width: 26px; height: 26px; background: var(--forest);
+      color: #fff; font-family: "Newsreader", Georgia, serif;
+      font-size: 16px; font-weight: 600; display: grid; place-items: center;
+      border-radius: 3px;
+    }
+    .brand-title { font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; }
+    .brand-sub { font-size: 11.5px; color: var(--muted); }
+
+    .mode-tabs {
+      display: inline-flex; background: var(--bg);
+      border: 1px solid var(--border); border-radius: 8px; padding: 3px; gap: 3px;
+    }
+    .mode-tab {
+      font-family: inherit; font-size: 12.5px; font-weight: 600;
+      border: none; background: transparent; color: var(--ink-2);
+      padding: 6px 14px; border-radius: 6px; cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .mode-tab.active { background: var(--forest); color: #FFFFFF; }
+    .mode-tab:hover:not(.active) { background: #ECE8DF; }
+
+    .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .endpoint-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #A8A29E; }
+    .dot.ok { background: #16A34A; }
+    .dot.err { background: var(--rust); }
+    .mini-select {
+      font-family: inherit; font-size: 12px; color: var(--ink);
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 6px; padding: 5px 9px; cursor: pointer;
+    }
+    .top-link {
+      font-size: 12px; color: var(--ink-2); text-decoration: none;
+      padding: 5px 9px; border-radius: 6px; border: 1px solid transparent;
+    }
+    .top-link:hover { border-color: var(--border); background: var(--surface-soft); }
+
+    main {
+      max-width: 1440px; margin: 0 auto;
+      padding: 18px 22px 48px 22px;
+    }
+
+    /* =====================================================================
+       BATCH TABLE EVALUATOR (PDF-STYLE EDITORIAL LAYOUT)
+       ===================================================================== */
+    .batch-hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-bottom: 1.5px solid var(--border-strong);
+      border-radius: 8px 8px 0 0;
+      padding: 16px 20px 14px 20px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 16px; flex-wrap: wrap;
+    }
+    .batch-kicker {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--forest);
+    }
+    .sq { width: 7px; height: 7px; background: var(--forest); display: inline-block; }
+    .batch-hero h1 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 22px; font-weight: 500; margin: 2px 0 2px 0;
+      letter-spacing: -0.02em; color: var(--ink); line-height: 1.15;
+    }
+    .batch-hero-sub { font-size: 12.5px; color: var(--muted); }
+
+    .kpi-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; }
+    .kpi-card {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      padding: 7px 13px; border-radius: 5px; min-width: 126px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .kpi-card.hi { border-color: var(--forest); background: var(--forest-bg); }
+    .kpi-card.warn { border-color: var(--rust); background: var(--rust-bg); }
+    .kpi-l {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.09em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .kpi-v {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 19px; font-weight: 600; line-height: 1.15; color: var(--ink);
+      margin-top: 1px; white-space: nowrap;
+    }
+    .kpi-card.hi .kpi-v { color: var(--forest); }
+    .kpi-card.warn .kpi-v { color: var(--rust); }
+
+    .progress-track {
+      height: 3px; background: #EAE6DD; width: 100%; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; background: var(--forest);
+      transition: width 0.2s ease;
+    }
+
+    .toolbar {
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .toolbar-left, .toolbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      font-family: inherit; font-size: 12.5px; font-weight: 600;
+      border-radius: 6px; padding: 7px 13px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      transition: all 0.12s ease;
+    }
+    .btn:hover { background: var(--surface-soft); border-color: #C7C1B4; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-run {
+      background: var(--forest); color: #FFFFFF; border-color: var(--forest);
+      padding: 7px 16px;
+    }
+    .btn-run:hover { background: #093932; border-color: #093932; }
+    .btn-stop {
+      background: var(--rust); color: #FFFFFF; border-color: var(--rust);
+    }
+    .btn-stop:hover { background: #963421; border-color: #963421; }
+    .btn-add {
+      background: var(--forest-bg); color: var(--forest); border-color: var(--forest-bd);
+    }
+    .btn-add:hover { background: #DFF0E8; }
+
+    .filter-pills { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+    .fpill {
+      font-family: inherit; font-size: 11.5px; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink-2);
+      cursor: pointer;
+    }
+    .fpill.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+
+    /* PDF-Style Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      overflow-x: auto;
+    }
+    table.eval-table {
+      width: 100%; border-collapse: collapse;
+      min-width: 1120px;
+      font-variant-numeric: tabular-nums;
+    }
+    table.eval-table thead th {
+      background: #F7F5F0;
+      border-bottom: 1.5px solid var(--border-strong);
+      padding: 9px 10px; text-align: left;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink-2);
+      white-space: nowrap;
+    }
+    table.eval-table tbody td {
+      border-bottom: 1px solid #EAE5DC;
+      padding: 8px 10px; vertical-align: middle;
+    }
+    table.eval-table tbody tr.row-key { background: #FFFFFF; }
+    table.eval-table tbody tr.row-blind { background: #FAF9F6; }
+    table.eval-table tbody tr.row-running {
+      background: #FDF9EE !important;
+      outline: 1.5px solid var(--ochre-bd);
+    }
+    table.eval-table tbody tr:hover { background: #F4F7F5; }
+
+    .tc { text-align: center; }
+    .nowrap { white-space: nowrap; }
+
+    .cid-num { font-weight: 700; font-size: 13px; color: var(--ink); }
+    .id-tag {
+      display: inline-block; font-size: 9px; font-weight: 700;
+      letter-spacing: 0.06em; padding: 1px 5px; border-radius: 3px; margin-top: 2px;
+    }
+    .tag-key { background: var(--forest-bg); color: var(--forest); border: 1px solid var(--forest-bd); }
+    .tag-blind { background: #EFECE6; color: var(--muted); }
+    .tag-custom { background: var(--ochre-bg); color: var(--ochre); border: 1px solid var(--ochre-bd); }
+
+    /* Clean inline-editable inputs inside table */
+    .cell-stack { display: flex; flex-direction: column; gap: 3px; }
+    .cell-meta-row { display: flex; gap: 5px; align-items: center; }
+    .in-name, .in-meta, .in-key-select, .in-key-price {
+      font-family: inherit; color: var(--ink);
+      background: transparent; border: 1px solid transparent;
+      border-radius: 4px; padding: 2px 5px; width: 100%; min-width: 0;
+      outline: none; transition: all 0.12s ease;
+    }
+    .in-name { font-weight: 600; font-size: 13px; }
+    .in-meta { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; color: var(--ink-2); }
+    .in-price { max-width: 96px; }
+    .in-name:hover, .in-meta:hover, .in-key-select:hover, .in-key-price:hover {
+      border-color: #DCD6C9; background: #FFFFFF;
+    }
+    .in-name:focus, .in-meta:focus, .in-key-select:focus, .in-key-price:focus {
+      border-color: var(--forest); background: #FFFFFF;
+      box-shadow: 0 0 0 2px rgba(13, 74, 66, 0.1);
+    }
+    .in-key-select {
+      width: auto; font-size: 11px; font-weight: 600; cursor: pointer;
+      padding: 2px 4px; background: var(--surface-soft); border-color: var(--border);
+    }
+    .in-key-price {
+      width: 82px; font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 11px; background: var(--surface-soft); border-color: var(--border);
+    }
+
+    /* Verdict & status pills */
+    .pill {
+      display: inline-block; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.05em; padding: 2px 7px; border-radius: 3px;
+      text-transform: uppercase;
+    }
+    .p-yes { background: var(--forest); color: #FFFFFF; }
+    .p-no { background: var(--rust); color: #FFFFFF; }
+    .p-unsure { background: var(--ochre); color: #FFFFFF; }
+    .p-idle { background: #EFECE6; color: var(--muted); }
+    .p-run { background: var(--ochre-bg); color: var(--ochre); border: 1px solid var(--ochre-bd); }
+
+    .res-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .conv-price { font-weight: 700; font-size: 12px; color: var(--ink); }
+    .diff-save { font-size: 11px; font-weight: 600; color: var(--forest); }
+    .diff-up { font-size: 11px; font-weight: 600; color: var(--rust); }
+    .diff-flat { font-size: 11px; color: var(--muted); }
+    .flags-wrap { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 3px; }
+    .flag {
+      font-size: 10px; font-weight: 600; padding: 1px 6px;
+      border-radius: 3px; background: #EFECE6; color: var(--ink-2);
+    }
+    .flag-err { background: var(--rust-bg); color: var(--rust); border: 1px solid var(--rust-bd); }
+    .reason-mini {
+      font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.3;
+      max-width: 310px;
+    }
+
+    .pass-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10.5px; font-weight: 700; padding: 2px 7px;
+      border-radius: 3px; margin-top: 4px; letter-spacing: 0.04em;
+    }
+    .pb-pass { background: #DFF2E8; color: var(--forest); border: 1px solid var(--forest-bd); }
+    .pb-audit { background: #EDF3F1; color: #2D5A52; border: 1px solid #C6DDD7; }
+    .pb-diff { background: var(--rust-bg); color: var(--rust); border: 1px solid var(--rust-bd); }
+    .pb-wait { background: #F1EFEA; color: var(--muted); }
+
+    .q-cell {
+      font-size: 12px; color: var(--ink); line-height: 1.35;
+    }
+    .q-highlight {
+      background: var(--ochre-bg); border-left: 2.5px solid var(--ochre);
+      padding: 4px 7px; border-radius: 0 4px 4px 0; font-weight: 500;
+    }
+
+    .row-actions { display: flex; gap: 4px; justify-content: center; }
+    .icon-btn {
+      width: 28px; height: 28px; border-radius: 5px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--ink-2); cursor: pointer; display: grid; place-items: center;
+      font-size: 12px; font-weight: 700;
+    }
+    .icon-btn.play:hover { background: var(--forest); color: #fff; border-color: var(--forest); }
+    .icon-btn.del:hover { background: var(--rust-bg); color: var(--rust); border-color: var(--rust-bd); }
+
+    .batch-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 16px; background: #F7F5F0;
+      border-top: 1px solid var(--border); font-size: 12px; color: var(--ink-2);
+      flex-wrap: wrap; gap: 8px;
+    }
+
+    /* =====================================================================
+       QUICK SINGLE CHECK VIEW (TAB 2)
+       ===================================================================== */
+    .presets-bar {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .presets-label {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.09em; color: var(--muted); margin-right: 4px;
+    }
+    .preset-btn {
+      font-family: inherit; font-size: 12px; font-weight: 500;
+      background: var(--surface); color: var(--ink-2);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 5px 12px; cursor: pointer;
+    }
+    .preset-btn:hover { border-color: var(--forest); color: var(--forest); background: var(--forest-bg); }
+    .preset-btn.active { border-color: var(--forest); background: var(--forest); color: #FFFFFF; }
+
+    .workspace {
+      display: grid; grid-template-columns: minmax(340px, 460px) minmax(0, 1fr);
+      gap: 20px; align-items: start;
+    }
+    @media (max-width: 920px) { .workspace { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 9px; padding: 18px 20px;
+    }
+    @media (min-width: 921px) { .panel-results { position: sticky; top: 72px; } }
+    .panel-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding-bottom: 9px; margin-bottom: 13px; border-bottom: 1px solid var(--border);
+    }
+    .panel-title { font-family: "Newsreader", Georgia, serif; font-size: 18px; font-weight: 500; margin: 0; }
+    .panel-kicker { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--forest); }
+
+    .field-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+    .field-grid-3 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.55fr) minmax(0, 1.3fr); gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; min-width: 0; }
+    .field label { font-size: 11.5px; font-weight: 600; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .field label span.opt { font-weight: 400; color: var(--muted); }
+    .field input {
+      width: 100%; min-width: 0; font-family: inherit; font-size: 13px; color: var(--ink);
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 6px; padding: 8px 10px; outline: none;
+    }
+    .field input:focus { border-color: var(--forest); background: #FFFFFF; box-shadow: 0 0 0 3px rgba(13, 74, 66, 0.08); }
+
+    .section-divider {
+      display: flex; justify-content: space-between; align-items: center;
+      margin: 14px 0 10px 0; padding-top: 12px; border-top: 1px solid var(--border);
+    }
+    .section-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
+    .offer-card {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 7px; padding: 11px 11px 3px 11px; margin-bottom: 10px;
+    }
+    .offer-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+    .offer-badge { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; }
+    .remove-btn { background: none; border: none; color: var(--muted); font-size: 12px; cursor: pointer; padding: 2px 6px; border-radius: 4px; }
+    .remove-btn:hover { color: var(--rust); background: var(--rust-bg); }
+    .submit-row { display: flex; gap: 10px; margin-top: 12px; }
+    .btn-primary {
+      flex: 1; font-family: inherit; font-size: 13.5px; font-weight: 600;
+      background: var(--forest); color: #FFFFFF; border: none;
+      border-radius: 7px; padding: 10px 16px; cursor: pointer;
+    }
+    .btn-primary:hover { background: #093932; }
+    .btn-primary:disabled { opacity: 0.6; cursor: wait; }
+
+    .empty-state { text-align: center; padding: 48px 20px; color: var(--muted); }
+    .empty-state h3 { font-family: "Newsreader", Georgia, serif; font-size: 19px; font-weight: 500; color: var(--ink); margin: 0 0 6px 0; }
+    .metrics-strip { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .metric-chip { font-size: 11.5px; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 5px; padding: 4px 9px; color: var(--ink-2); }
+    .metric-chip strong { color: var(--ink); }
+    .conclusion-bar { background: var(--forest-bg); border: 1px solid var(--forest-bd); border-left: 3.5px solid var(--forest); border-radius: 7px; padding: 10px 13px; margin-bottom: 12px; }
+    .conclusion-bar.warn { background: var(--ochre-bg); border-color: var(--ochre-bd); border-left-color: var(--ochre); }
+    .conclusion-bar.none { background: var(--rust-bg); border-color: var(--rust-bd); border-left-color: var(--rust); }
+    .conclusion-head { font-weight: 700; font-size: 13.5px; color: var(--ink); }
+    .conclusion-sub { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+
+    .result-card { border: 1px solid var(--border); border-radius: 8px; padding: 14px 15px; margin-bottom: 10px; background: #FFFFFF; }
+    .result-card.yes { border-left: 4px solid var(--forest); }
+    .result-card.no { border-left: 4px solid var(--rust); }
+    .result-card.unsure { border-left: 4px solid var(--ochre); }
+    .res-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+    .verdict-pill { display: inline-flex; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 9px; border-radius: 4px; }
+    .verdict-pill.yes { background: var(--forest); color: #FFFFFF; }
+    .verdict-pill.no { background: var(--rust); color: #FFFFFF; }
+    .verdict-pill.unsure { background: var(--ochre); color: #FFFFFF; }
+    .res-prod { font-weight: 700; font-size: 14.5px; margin-top: 4px; }
+    .res-pack { font-size: 11.5px; color: var(--muted); }
+    .price-box { text-align: right; }
+    .price-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); font-weight: 600; }
+    .price-val { font-family: "Newsreader", Georgia, serif; font-size: 22px; font-weight: 600; line-height: 1.1; }
+    .price-val.null { font-family: "DM Sans", sans-serif; font-size: 13px; color: var(--muted); }
+    .price-diff { font-size: 12px; font-weight: 600; margin-top: 2px; }
+    .price-diff.save { color: var(--forest); }
+    .price-diff.up { color: var(--rust); }
+    .price-diff.flat { color: var(--muted); }
+    .flags-row { display: flex; gap: 5px; flex-wrap: wrap; margin: 7px 0; }
+    .flag-chip { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 4px; background: #EFECE6; color: var(--ink-2); }
+    .flag-chip.danger { background: var(--rust-bg); color: var(--rust); border: 1px solid var(--rust-bd); }
+    .reason-box { font-size: 12.5px; color: var(--ink-2); margin-top: 5px; }
+    .formula-line { margin-top: 5px; font-size: 11px; color: var(--muted); background: var(--surface-soft); padding: 4px 8px; border-radius: 4px; display: inline-block; }
+    .question-box { margin-top: 9px; background: var(--ochre-bg); border: 1px solid var(--ochre-bd); border-radius: 6px; padding: 9px 11px; }
+    .question-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--ochre); margin-bottom: 2px; }
+    .question-text { font-size: 13px; font-weight: 600; color: var(--ink); }
+    .error-banner { background: var(--rust-bg); border: 1px solid var(--rust-bd); color: var(--rust); border-radius: 7px; padding: 10px 13px; font-size: 12.5px; margin-bottom: 10px; }
+
+    details.json-drawer { margin-top: 12px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface-soft); overflow: hidden; }
+    details.json-drawer summary { padding: 8px 11px; font-size: 12px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
+    .json-tools { display: flex; gap: 8px; padding: 0 11px 7px 11px; }
+    pre.json-code { margin: 0; padding: 10px 11px; max-height: 280px; overflow: auto; background: #1C1B1A; color: #ECE9E2; font-size: 11px; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-mark">B</div>
+        <div>
+          <div class="brand-title">Buyamia · /v1/check API Tester</div>
+          <div class="brand-sub">Live evaluation table &amp; single-item comparator — no Postman needed</div>
+        </div>
+      </div>
+
+      <div class="mode-tabs" role="tablist">
+        <button type="button" class="mode-tab active" data-tab="batch">Batch Table (30 Cases + Custom)</button>
+        <button type="button" class="mode-tab" data-tab="single">Quick Single Check</button>
+      </div>
+
+      <div class="header-right">
+        <div class="endpoint-pill">
+          <span class="dot" id="healthDot"></span>
+          <span class="mono" id="healthLabel">Checking API…</span>
+        </div>
+        <select class="mini-select" id="engineSelect" title="Target backend engine">
+          <option value="">Engine: Default</option>
+          <option value="a">Python FastAPI</option>
+          <option value="b">Rust Actix</option>
+          <option value="c">Go Fiber</option>
+        </select>
+        <a class="top-link" href="/docs" target="_blank" rel="noopener">Swagger</a>
+        <a class="top-link" href="/" target="_blank" rel="noopener">Full App →</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         TAB 1: PDF-STYLE BATCH TABLE EVALUATOR (DEFAULT)
+         =================================================================== -->
+    <section id="tabBatch">
+      <div class="batch-hero">
+        <div>
+          <div class="batch-kicker"><span class="sq"></span>Buyamia · Live Sample Evaluator</div>
+          <h1>Like-for-Like Price Check — Batch Test Table</h1>
+          <div class="batch-hero-sub">
+            Edit any cell inline, <strong>+ Add</strong> or remove rows, and run 1-by-1 against live <span class="mono">POST /v1/check</span> to see instant <strong>PASSED / DIFF</strong> verification.
+          </div>
+        </div>
+
+        <div class="kpi-row tabular">
+          <div class="kpi-card">
+            <div class="kpi-l">Checked</div>
+            <div class="kpi-v" id="kpiChecked">0 / 30</div>
+          </div>
+          <div class="kpi-card hi" id="kpiPassCard">
+            <div class="kpi-l">Answer Keys Passed</div>
+            <div class="kpi-v" id="kpiPassed">— / 15</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-l">Silent Guesses</div>
+            <div class="kpi-v" id="kpiGuesses">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-l">Cost · Avg Speed</div>
+            <div class="kpi-v" id="kpiCost" style="color:var(--ochre);">$0.0000</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <button type="button" class="btn btn-run" id="runAllBtn">▶ Run All (1-by-1)</button>
+          <button type="button" class="btn btn-stop hidden" id="stopBtn">■ Stop</button>
+          <button type="button" class="btn btn-add" id="addRowBtn">+ Add Row</button>
+          <button type="button" class="btn" id="load30Btn">30 Official</button>
+          <button type="button" class="btn" id="load5Btn">5 Quick Cases</button>
+          <button type="button" class="btn" id="clearRowsBtn">Clear</button>
+          <button type="button" class="btn" id="exportCsvBtn">Export CSV</button>
+        </div>
+
+        <div class="toolbar-right">
+          <div class="filter-pills">
+            <button type="button" class="fpill active" data-filter="all">All</button>
+            <button type="button" class="fpill" data-filter="keys">Keys Only</button>
+            <button type="button" class="fpill" data-filter="passed">Passed</button>
+            <button type="button" class="fpill" data-filter="diff">Diff / Error</button>
+            <button type="button" class="fpill" data-filter="question">Has Question</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="eval-table">
+          <thead>
+            <tr>
+              <th class="tc" style="width:52px;">#</th>
+              <th style="width:20%;">Product A (Client Item)</th>
+              <th style="width:20%;">Product B (Supplier Offer)</th>
+              <th style="width:23%;">AI Result (Match · Unit Price · Flags)</th>
+              <th style="width:14%;">Answer Key &amp; Status</th>
+              <th style="width:18%;">Question for a Person</th>
+              <th class="tc" style="width:74px;">Run / Del</th>
+            </tr>
+          </thead>
+          <tbody id="batchTbody"></tbody>
+        </table>
+
+        <div class="batch-footer">
+          <span id="batchSummaryText">Preloaded with all 30 official Buyamia assessment cases (15 odd answer keys + 15 blind even cases). Click <strong>▶ Run All (1-by-1)</strong> or test any single row with <strong>▶</strong>.</span>
+          <span class="mono">Endpoint: POST /v1/check</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 2: QUICK SINGLE CHECK (1 CLIENT ITEM vs MULTI-OFFER)
+         =================================================================== -->
+    <section id="tabSingle" class="hidden">
+      <div class="presets-bar">
+        <span class="presets-label">Try Official Cases:</span>
+        <button type="button" class="preset-btn active" data-preset="vanilla">#1 Vanilla 55ml vs per L</button>
+        <button type="button" class="preset-btn" data-preset="beer">#9 Beer 330ml vs 620ml</button>
+        <button type="button" class="preset-btn" data-preset="eggs">#21 Eggs tray 30 vs kg</button>
+        <button type="button" class="preset-btn" data-preset="chilli">#27 Chilli -90% typo</button>
+        <button type="button" class="preset-btn" data-preset="creamer">#18 Creamer (no baseline)</button>
+        <button type="button" class="preset-btn" data-preset="multi">Multi-Offer (3 quotes)</button>
+      </div>
+
+      <div class="workspace">
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Input Comparison</h2>
+            <span class="panel-kicker">Client vs. Supplier</span>
+          </div>
+
+          <form id="checkForm">
+            <div class="section-label" style="margin-bottom:8px;">Product A · Client Item (Current Purchase)</div>
+            <div class="field">
+              <label for="clientName">Item Name *</label>
+              <input id="clientName" type="text" required placeholder="e.g. Vanilla essence Red Bell 55ml" />
+            </div>
+            <div class="field-grid-3">
+              <div class="field">
+                <label for="clientUnit">Unit *</label>
+                <input id="clientUnit" type="text" required placeholder="e.g. bottle 55 ml, kg, pcs" />
+              </div>
+              <div class="field">
+                <label for="clientQty">Qty</label>
+                <input id="clientQty" type="number" min="0.01" step="any" value="1" />
+              </div>
+              <div class="field">
+                <label for="clientPrice">Current Price (IDR) <span class="opt">(opt)</span></label>
+                <input id="clientPrice" type="number" min="0" step="any" placeholder="e.g. 8910" />
+              </div>
+            </div>
+
+            <div class="section-divider">
+              <span class="section-label">Product B · Supplier Offers</span>
+              <button type="button" class="btn btn-add" style="padding:4px 10px;font-size:11.5px;" id="addOfferBtn">+ Add Offer</button>
+            </div>
+
+            <div id="offersContainer"></div>
+
+            <div class="submit-row">
+              <button type="submit" class="btn-primary" id="submitBtn">
+                <span id="submitLabel">Run Price Check →</span>
+              </button>
+              <button type="button" class="btn" id="clearSingleBtn">Clear</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel panel-results">
+          <div class="panel-head">
+            <h2 class="panel-title">Comparison Result</h2>
+            <span class="panel-kicker" id="resultTag">POST /v1/check</span>
+          </div>
+          <div id="resultMount">
+            <div class="empty-state">
+              <h3>Ready to Compare</h3>
+              <p>Enter a client item and one or more supplier offers on the left — or pick a sample case above — then hit <strong>Run Price Check</strong>.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE = window.location.protocol === "file:" ? "http://localhost:8010" : "";
+    const OFFICIAL_30 = [{"id": 1, "client_name": "Vanilla essence Red Bell 55ml", "client_unit": "bottle 55 ml", "client_price": 8910, "supplier_name": "Vanili cair Red Bell", "supplier_pack": "per liter", "supplier_price": 127273, "expected_match": "yes", "expected_price": 7000, "is_key": true}, {"id": 2, "client_name": "Shrimp cracker Finna 380 gr", "client_unit": "pack 380 gr", "client_price": 33322, "supplier_name": "Kerupuk udang Finna", "supplier_pack": "1 kg", "supplier_price": 72895, "expected_match": null, "expected_price": null, "is_key": false}, {"id": 3, "client_name": "Garlic powder Jays 80 gr", "client_unit": "bottle 80 gr", "client_price": 28215, "supplier_name": "Bawang putih bubuk Jays", "supplier_pack": "per gram", "supplier_price": 331, "expected_match": "yes", "expected_price": 26480, "is_key": true}, {"id": 4, "client_name": "Pen (ballpoint, black)", "client_unit": "pcs", "client_price": 3250, "supplier_name": "Pulpen Standard AE7 hitam", "supplier_pack": "1 pcs", "supplier_price": 325, "expected_match": null, "expected_price": null, "is_key": false}, {"id": 5, "client_name": "Sweet soy sauce ABC", "client_unit": "liter", "client_price": 51512, "supplier_name": "Kecap manis ABC jerigen", "supplier_pack": "jerigen 6 L", "supplier_price": 161000, "expected_match": "unsure", "expected_price": 26833, "is_key": true}, {"id": 6, "client_name": "Tomato sauce ABC galon 5.7 kg", "client_unit": "kg", "client_price": 20790, "supplier_name": "Saus tomat ABC galon", "supplier_pack": "galon 5.7 kg", "supplier_price": 112000, "expected_match": null, "expected_price": null, "is_key": false}, {"id": 7, "client_name": "Toilet paper Livi Evo Premium", "client_unit": "roll", "client_price": 2725, "supplier_name": "Tisu toilet Livi Evo Premium", "supplier_pack": "karton isi 150 roll", "supplier_price": 408000, "expected_match": "yes", "expected_price": 2720, "is_key": true}, {"id": 8, "client_name": "Rice vinegar Narcissus 600 ml", "client_unit": "bottle 600 ml", "client_price": 26730, "supplier_name": "Cuka beras Narcissus 600 ml", "supplier_pack": "dus isi 12 botol", "supplier_price": 294000, "expected_match": null, "expected_price": null, "is_key": false}, {"id": 9, "client_name": "Beer Bintang Pilsener bottle 330 ml", "client_unit": "bottle 330 ml", "client_price": 19792, "supplier_name": "Bintang Pilsener botol 620 ml", "supplier_pack": "krat isi 12 botol", "supplier_price": 515000, "expected_match": "no", "expected_price": null, "is_key": true}, {"id": 10, "client_name": "Pocari Sweat can 330 ml", "client_unit": "can", "client_price": 5833, "supplier_name": "Pocari Sweat PET 500 ml", "supplier_pack": "dus isi 24", "supplier_price": 168000, "expected_match": null, "expected_price": null, "is_key": false}, {"id": 11, "client_name": "Wooden fork", "client_unit": "pcs", "client_price": 340, "supplier_name": "Garpu kayu", "supplier_pack": "pak isi 100", "supplier_price": 34000, "expected_match": "yes", "expected_price": 340, "is_key": true}, {"id": 12, "client_name": "Steel wool dish scrubber", "client_unit": "pcs", "client_price": 2760, "supplier_name": "Kawat cuci piring", "supplier_pack": "lusin", "supplier_price": 27084, "expected_match": null, "expected_price": null, "is_key": false}, {"id": 13, "client_name": "Dish sponge", "client_unit": "pcs", "client_price": 4800, "supplier_name": "Spons cuci piring Scotch-Brite", "supplier_pack": "pak isi 3", "supplier_price": 8493, "expected_match": "yes", "expected_price": 2831, "is_key": true}, {"id": 14, "client_name": "Paper printer A4", "client_unit": "pcs", "client_price": 14000, "supplier_name": "Kertas A4 70gsm Sidu", "supplier_pack": "rim (500 lembar)", "supplier_price": 13800, "expected_match": null, "expected_price": null, "is_key": false}, {"id": 15, "client_name": "Garbage bag Klin Pak 80x100 (8 pcs)", "client_unit": "pack 8 pcs", "client_price": 28500, "supplier_name": "Kantong sampah Klin Pak 80x100", "supplier_pack": "pak isi 8", "supplier_price": 37500, "expected_match": "yes", "expected_price": 37500, "is_key": true}, {"id": 16, "client_name": "Soda water Polaris 330 ml", "client_unit": "can", "client_price": 4331, "supplier_name": "Polaris soda water 330 ml", "supplier_pack": "dus isi 24", "supplier_price": 105000, "expected_match": null, "expected_price": null, "is_key": false}, {"id": 17, "client_name": "Corn starch Maizena 1 kg", "client_unit": "pack 1 kg", "client_price": 25000, "supplier_name": "Maizena Honig 1 kg", "supplier_pack": "1 pak", "supplier_price": 22300, "expected_match": "yes", "expected_price": 22300, "is_key": true}, {"id": 18, "client_name": "Creamer Max (box 50 x 3 gr)", "client_unit": "box", "client_price": null, "supplier_name": "Max Creamer sachet 3 gr", "supplier_pack": "box isi 50", "supplier_price": 36850, "expected_match": null, "expected_price": null, "is_key": false}, {"id": 19, "client_name": "Coffee capsule Excelso", "client_unit": "pcs", "client_price": 693750, "supplier_name": "Kapsul kopi Excelso", "supplier_pack": "per kapsul", "supplier_price": 6500, "expected_match": "unsure", "expected_price": 6500, "is_key": true}, {"id": 20, "client_name": "Flour Cakra Kembar", "client_unit": "kg", "client_price": 10019, "supplier_name": "Tepung Cakra Kembar", "supplier_pack": "sak 25 kg", "supplier_price": 245000, "expected_match": null, "expected_price": null, "is_key": false}, {"id": 21, "client_name": "Chicken eggs", "client_unit": "tray 30", "client_price": 58000, "supplier_name": "Telur ayam negeri", "supplier_pack": "per kg", "supplier_price": 28000, "expected_match": "unsure", "expected_price": null, "is_key": true}, {"id": 22, "client_name": "Cooking oil Bimoli 18 L", "client_unit": "jerigen 18 L", "client_price": 285000, "supplier_name": "Minyak goreng Bimoli pouch 2 L", "supplier_pack": "pouch 2 L", "supplier_price": 38000, "expected_match": null, "expected_price": null, "is_key": false}, {"id": 23, "client_name": "Mineral water gallon 19 L", "client_unit": "gallon 19 L", "client_price": 22000, "supplier_name": "Aqua galon 19 L", "supplier_pack": "1 galon", "supplier_price": 24000, "expected_match": "unsure", "expected_price": 24000, "is_key": true}, {"id": 24, "client_name": "Sugar 50 kg", "client_unit": "sack 50 kg", "client_price": 780000, "supplier_name": "Gulaku gula pasir 1 kg", "supplier_pack": "1 pak", "supplier_price": 16500, "expected_match": null, "expected_price": null, "is_key": false}, {"id": 25, "client_name": "Rice premium 25 kg", "client_unit": "sack 25 kg", "client_price": 345000, "supplier_name": "Beras pandan wangi 5 kg", "supplier_pack": "karung 5 kg", "supplier_price": 78000, "expected_match": "unsure", "expected_price": 390000, "is_key": true}, {"id": 26, "client_name": "Shallots", "client_unit": "kg", "client_price": 38000, "supplier_name": "Bawang merah", "supplier_pack": "per ons", "supplier_price": 4200, "expected_match": null, "expected_price": null, "is_key": false}, {"id": 27, "client_name": "Bird's eye chilli", "client_unit": "kg", "client_price": 65000, "supplier_name": "Cabai rawit", "supplier_pack": "per kg", "supplier_price": 6500, "expected_match": "yes", "expected_price": 6500, "is_key": true}, {"id": 28, "client_name": "Drinking glass 350 ml", "client_unit": "dozen", "client_price": 180000, "supplier_name": "Gelas kaca 350 ml", "supplier_pack": "per pcs", "supplier_price": 14000, "expected_match": null, "expected_price": null, "is_key": false}, {"id": 29, "client_name": "Dish soap Sunlight 5 L", "client_unit": "jerigen 5 L", "client_price": 68000, "supplier_name": "Sunlight refill 755 ml", "supplier_pack": "pouch 755 ml", "supplier_price": 16900, "expected_match": "yes", "expected_price": 111921, "is_key": true}, {"id": 30, "client_name": "Honey 650 ml", "client_unit": "bottle 650 ml", "client_price": 35640, "supplier_name": "Madu murni 650 ml", "supplier_pack": "1 botol", "supplier_price": 34000, "expected_match": null, "expected_price": null, "is_key": false}];
+
+    const engineSelect = document.getElementById("engineSelect");
+    const batchTbody = document.getElementById("batchTbody");
+    let batchRows = [];
+    let activeFilter = "all";
+    let stopRequested = false;
+    let isRunningBatch = false;
+    let nextRowUid = 100;
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+    function fmtRp(n) {
+      if (n === null || n === undefined || n === "" || Number.isNaN(Number(n))) return null;
+      return "Rp " + Math.round(Number(n)).toLocaleString("en-US");
+    }
+    function statusPill(st) {
+      if (!st) return '<span class="pill p-idle">READY</span>';
+      if (st === "running") return '<span class="pill p-run">RUNNING…</span>';
+      if (st === "error") return '<span class="pill p-no">ERROR</span>';
+      const s = st.toLowerCase();
+      if (s === "yes") return '<span class="pill p-yes">YES</span>';
+      if (s === "no") return '<span class="pill p-no">NO</span>';
+      return '<span class="pill p-unsure">UNSURE</span>';
+    }
+
+    function gradeRow(row) {
+      if (!row.result) return { state: "idle" };
+      if (row.result.error) return { state: "error" };
+      const r = row.result;
+      const gotMatch = (r.match || "").toLowerCase();
+      const gotPrice = r.converted_price_idr !== null && r.converted_price_idr !== undefined ? Math.round(Number(r.converted_price_idr)) : null;
+
+      if (!row.expected_match) {
+        return { state: "checked" };
+      }
+      const matchOk = gotMatch === row.expected_match;
+      let priceOk = true;
+      if (row.expected_price !== null && row.expected_price !== undefined && row.expected_price !== "") {
+        priceOk = gotPrice !== null && Math.abs(gotPrice - Number(row.expected_price)) <= 2;
+      } else if (row.is_key && row.expected_price === null) {
+        priceOk = gotPrice === null;
+      }
+      return { state: matchOk && priceOk ? "passed" : "diff", matchOk, priceOk };
+    }
+
+    function updateBatchKpis() {
+      const total = batchRows.length;
+      const checked = batchRows.filter(r => r.result && !r.result.error).length;
+      const keyRows = batchRows.filter(r => r.expected_match);
+      const checkedKeys = keyRows.filter(r => r.result && !r.result.error);
+      const passedKeys = checkedKeys.filter(r => gradeRow(r).state === "passed").length;
+      const diffCount = batchRows.filter(r => ["diff", "error"].includes(gradeRow(r).state)).length;
+      const guesses = batchRows.filter(r => r.result && r.result.match === "unsure" && !r.result.clarification_question).length;
+      const totalCost = batchRows.reduce((s, r) => s + (r.cost_usd || 0), 0);
+      const latencies = batchRows.filter(r => r.wall_ms !== null && r.wall_ms !== undefined).map(r => r.wall_ms);
+      const avgMs = latencies.length ? Math.round(latencies.reduce((a, b) => a + b, 0) / latencies.length) : null;
+
+      document.getElementById("kpiChecked").textContent = `${checked} / ${total}`;
+      document.getElementById("kpiPassed").textContent = checkedKeys.length
+        ? `${passedKeys} / ${keyRows.length} (${Math.round((passedKeys / keyRows.length) * 100)}%)`
+        : `— / ${keyRows.length}`;
+      const passCard = document.getElementById("kpiPassCard");
+      passCard.className = "kpi-card " + (diffCount > 0 ? "warn" : "hi");
+      document.getElementById("kpiGuesses").textContent = String(guesses);
+      document.getElementById("kpiCost").textContent = avgMs !== null
+        ? `$${totalCost.toFixed(4)} · ${avgMs}ms`
+        : `$${totalCost.toFixed(4)}`;
+
+      const pct = total ? Math.round((checked / total) * 100) : 0;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+
+      const summaryEl = document.getElementById("batchSummaryText");
+      if (checked === 0) {
+        summaryEl.innerHTML = `Loaded <strong>${total}</strong> rows (${keyRows.length} with expected answer keys). Edit any cell, click <strong>+ Add Row</strong>, or hit <strong>▶ Run All (1-by-1)</strong>.`;
+      } else {
+        summaryEl.innerHTML = `<strong>${checked}/${total}</strong> checked · <strong>${passedKeys}/${keyRows.length}</strong> answer keys PASSED · <strong>${diffCount}</strong> diff/errors · <strong>${guesses}</strong> silent guesses · Total cost <strong>$${totalCost.toFixed(4)}</strong> (Rp ${Math.round(totalCost * 16000).toLocaleString("en-US")}).`;
+      }
+    }
+
+    function rowMatchesFilter(row) {
+      const g = gradeRow(row).state;
+      if (activeFilter === "keys") return Boolean(row.expected_match);
+      if (activeFilter === "passed") return g === "passed" || g === "checked";
+      if (activeFilter === "diff") return g === "diff" || g === "error";
+      if (activeFilter === "question") return Boolean(row.result && row.result.clarification_question);
+      return true;
+    }
+
+    function renderResultCell(row) {
+      if (row.running) return statusPill("running");
+      if (!row.result) return '<span style="color:var(--muted);font-size:11.5px;">Not run yet — click ▶</span>';
+      if (row.result.error) return `${statusPill("error")} <div class="reason-mini" style="color:var(--rust);">${esc(row.result.error)}</div>`;
+
+      const r = row.result;
+      const convStr = fmtRp(r.converted_price_idr);
+      const convHtml = convStr
+        ? `<span class="mono conv-price">${convStr}</span>`
+        : `<span class="mono" style="color:var(--muted);font-size:11px;">null (no guess)</span>`;
+
+      let diffHtml = "";
+      if (r.diff_idr !== null && r.diff_idr !== undefined) {
+        const d = Number(r.diff_idr);
+        const cls = d < 0 ? "diff-save" : (d > 0 ? "diff-up" : "diff-flat");
+        const sign = d > 0 ? "+" : (d < 0 ? "-" : "");
+        const pct = r.diff_pct !== null && r.diff_pct !== undefined ? ` (${d > 0 ? "+" : ""}${Number(r.diff_pct).toFixed(1)}%)` : "";
+        diffHtml = `<span class="mono ${cls}">${sign}Rp ${Math.abs(Math.round(d)).toLocaleString("en-US")}${pct}</span>`;
+      }
+
+      const flags = r.flags || [];
+      const flagsHtml = flags.length
+        ? `<div class="flags-wrap">${flags.map(f => `<span class="flag ${f.includes("error") || f.includes("mismatch") ? "flag-err" : ""}">${esc(f.replaceAll("_", " "))}</span>`).join("")}</div>`
+        : "";
+      const metaLine = `<div class="reason-mini" title="${esc(r.reason || "")}">${esc((r.reason || "").slice(0, 92))}${(r.reason || "").length > 92 ? "…" : ""} <span class="mono">(${row.wall_ms ?? 0}ms)</span></div>`;
+
+      return `<div class="res-top">${statusPill(r.match)} ${convHtml} ${diffHtml}</div>${flagsHtml}${metaLine}`;
+    }
+
+    function renderKeyCell(row) {
+      const g = gradeRow(row).state;
+      let statusHtml = '<div class="pass-badge pb-wait">WAITING</div>';
+      if (row.running) statusHtml = '<div class="pass-badge pb-wait">⏳ RUNNING</div>';
+      else if (g === "passed") statusHtml = '<div class="pass-badge pb-pass">✓ PASSED</div>';
+      else if (g === "checked") statusHtml = '<div class="pass-badge pb-audit">✓ CHECKED</div>';
+      else if (g === "diff") statusHtml = '<div class="pass-badge pb-diff">✗ DIFF</div>';
+      else if (g === "error") statusHtml = '<div class="pass-badge pb-diff">✗ ERROR</div>';
+
+      if (row.is_key) {
+        const expPrice = row.expected_price !== null ? `<span class="mono">${fmtRp(row.expected_price)}</span>` : '<span class="mono" style="color:var(--muted);">null</span>';
+        return `<div class="res-top">${statusPill(row.expected_match)} ${expPrice}</div>${statusHtml}`;
+      }
+      // Blind or Custom row — allow optional expected match/price editing!
+      const sel = row.expected_match || "";
+      const ep = row.expected_price ?? "";
+      return `
+        <div class="cell-meta-row">
+          <select class="in-key-select" data-uid="${row.uid}" data-field="expected_match" title="Optional expected verdict">
+            <option value="" ${sel === "" ? "selected" : ""}>Blind (no key)</option>
+            <option value="yes" ${sel === "yes" ? "selected" : ""}>Expect: YES</option>
+            <option value="no" ${sel === "no" ? "selected" : ""}>Expect: NO</option>
+            <option value="unsure" ${sel === "unsure" ? "selected" : ""}>Expect: UNSURE</option>
+          </select>
+          ${sel ? `<input class="in-key-price" type="number" placeholder="Exp Rp" value="${esc(ep)}" data-uid="${row.uid}" data-field="expected_price" />` : ""}
+        </div>
+        ${statusHtml}
+      `;
+    }
+
+    function renderQuestionCell(row) {
+      const q = row.result && row.result.clarification_question;
+      if (!q) return '<span style="color:var(--muted);">—</span>';
+      return `<div class="q-cell q-highlight">${esc(q)}</div>`;
+    }
+
+    function renderTable() {
+      const visible = batchRows.filter(rowMatchesFilter);
+      if (!visible.length) {
+        batchTbody.innerHTML = `<tr><td colspan="7" class="tc" style="padding:36px;color:var(--muted);">No rows match this filter. Click <strong>+ Add Row</strong> or <strong>30 Official</strong>.</td></tr>`;
+        updateBatchKpis();
+        return;
+      }
+
+      batchTbody.innerHTML = visible.map((row, idx) => {
+        const num = row.case_no ?? (idx + 1);
+        const tag = row.is_key
+          ? '<span class="id-tag tag-key">KEY</span>'
+          : (row.is_custom ? '<span class="id-tag tag-custom">NEW</span>' : '<span class="id-tag tag-blind">BLIND</span>');
+        const trCls = `${row.is_key ? "row-key" : "row-blind"} ${row.running ? "row-running" : ""}`;
+
+        return `<tr class="${trCls}" data-uid="${row.uid}">
+          <td class="tc nowrap">
+            <div class="cid-num mono">${String(num).padStart(2, "0")}</div>
+            ${tag}
+          </td>
+          <td>
+            <div class="cell-stack">
+              <input class="in-name" type="text" placeholder="Client item name" value="${esc(row.client_name)}" data-uid="${row.uid}" data-field="client_name" />
+              <div class="cell-meta-row">
+                <input class="in-meta" type="text" placeholder="Unit (e.g. kg)" value="${esc(row.client_unit)}" data-uid="${row.uid}" data-field="client_unit" />
+                <input class="in-meta in-price" type="number" placeholder="Baseline Rp" value="${row.client_price ?? ""}" data-uid="${row.uid}" data-field="client_price" />
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="cell-stack">
+              <input class="in-name" type="text" placeholder="Supplier product" value="${esc(row.supplier_name)}" data-uid="${row.uid}" data-field="supplier_name" />
+              <div class="cell-meta-row">
+                <input class="in-meta" type="text" placeholder="Pack (e.g. per L)" value="${esc(row.supplier_pack)}" data-uid="${row.uid}" data-field="supplier_pack" />
+                <input class="in-meta in-price" type="number" placeholder="Offer Rp" value="${row.supplier_price ?? ""}" data-uid="${row.uid}" data-field="supplier_price" />
+              </div>
+            </div>
+          </td>
+          <td class="td-res">${renderResultCell(row)}</td>
+          <td class="td-key">${renderKeyCell(row)}</td>
+          <td class="td-q">${renderQuestionCell(row)}</td>
+          <td>
+            <div class="row-actions">
+              <button type="button" class="icon-btn play" title="Run this row" data-action="run" data-uid="${row.uid}">▶</button>
+              <button type="button" class="icon-btn del" title="Remove row" data-action="del" data-uid="${row.uid}">×</button>
+            </div>
+          </td>
+        </tr>`;
+      }).join("");
+
+      updateBatchKpis();
+    }
+
+    function updateSingleRowDom(row) {
+      const tr = batchTbody.querySelector(`tr[data-uid="${row.uid}"]`);
+      if (!tr) return;
+      tr.classList.toggle("row-running", Boolean(row.running));
+      tr.querySelector(".td-res").innerHTML = renderResultCell(row);
+      tr.querySelector(".td-key").innerHTML = renderKeyCell(row);
+      tr.querySelector(".td-q").innerHTML = renderQuestionCell(row);
+      updateBatchKpis();
+    }
+
+    async function runOneRow(row) {
+      if (!row.client_name.trim() || !row.client_unit.trim() || !row.supplier_name.trim() || row.supplier_price === "" || row.supplier_price === null) {
+        row.result = { error: "Fill client name, unit, supplier product & price first." };
+        updateSingleRowDom(row);
+        return;
+      }
+
+      row.running = true;
+      updateSingleRowDom(row);
+
+      const eng = engineSelect.value;
+      const endpoint = eng ? `${API_BASE}/route/${eng}/v1/check` : `${API_BASE}/v1/check`;
+      const payload = {
+        client_item: {
+          name: row.client_name.trim(),
+          unit: row.client_unit.trim(),
+          quantity: 1,
+          current_price: row.client_price === "" || row.client_price === null ? null : Number(row.client_price),
+        },
+        offers: [{
+          product_name: row.supplier_name.trim(),
+          pack_description: (row.supplier_pack || "").trim(),
+          price: Number(row.supplier_price),
+        }],
+        arch_profile: "P1_HYBRID_L1",
+      };
+
+      const t0 = performance.now();
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        row.wall_ms = Math.round(performance.now() - t0);
+        const body = await res.json();
+        if (!res.ok) {
+          row.result = { error: `HTTP ${res.status}: ${JSON.stringify(body.detail || body)}` };
+        } else {
+          row.result = (body.results && body.results[0]) || { error: "Empty results" };
+          row.cost_usd = Number((body.metrics && body.metrics.estimated_cost_usd) || 0);
+        }
+      } catch (err) {
+        row.wall_ms = Math.round(performance.now() - t0);
+        row.result = { error: `Network error: ${err.message}` };
+      } finally {
+        row.running = false;
+        updateSingleRowDom(row);
+      }
+    }
+
+    async function runAllSequentially() {
+      if (isRunningBatch || !batchRows.length) return;
+      isRunningBatch = true;
+      stopRequested = false;
+      document.getElementById("runAllBtn").classList.add("hidden");
+      document.getElementById("stopBtn").classList.remove("hidden");
+
+      const targets = batchRows.filter(rowMatchesFilter);
+      for (const row of targets) {
+        if (stopRequested) break;
+        const tr = batchTbody.querySelector(`tr[data-uid="${row.uid}"]`);
+        if (tr) tr.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        await runOneRow(row);
+      }
+
+      isRunningBatch = false;
+      document.getElementById("runAllBtn").classList.remove("hidden");
+      document.getElementById("stopBtn").classList.add("hidden");
+      if (activeFilter !== "all") renderTable();
+    }
+
+    function loadOfficialSet(limit) {
+      const slice = limit ? OFFICIAL_30.filter(c => [1, 9, 19, 21, 27].includes(c.id)) : OFFICIAL_30;
+      batchRows = slice.map(c => ({
+        uid: nextRowUid++,
+        case_no: c.id,
+        client_name: c.client_name,
+        client_unit: c.client_unit,
+        client_price: c.client_price,
+        supplier_name: c.supplier_name,
+        supplier_pack: c.supplier_pack,
+        supplier_price: c.supplier_price,
+        expected_match: c.expected_match,
+        expected_price: c.expected_price,
+        is_key: c.is_key,
+        is_custom: false,
+        running: false,
+        result: null,
+        cost_usd: 0,
+        wall_ms: null,
+      }));
+      activeFilter = "all";
+      document.querySelectorAll(".fpill").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+      renderTable();
+    }
+
+    function addBlankRow() {
+      const uid = nextRowUid++;
+      const row = {
+        uid,
+        case_no: batchRows.length + 1,
+        client_name: "",
+        client_unit: "",
+        client_price: null,
+        supplier_name: "",
+        supplier_pack: "",
+        supplier_price: "",
+        expected_match: null,
+        expected_price: null,
+        is_key: false,
+        is_custom: true,
+        running: false,
+        result: null,
+        cost_usd: 0,
+        wall_ms: null,
+      };
+      batchRows.push(row);
+      activeFilter = "all";
+      document.querySelectorAll(".fpill").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+      renderTable();
+      const input = batchTbody.querySelector(`tr[data-uid="${uid}"] input.in-name`);
+      if (input) {
+        input.scrollIntoView({ behavior: "smooth", block: "center" });
+        input.focus();
+      }
+    }
+
+    function exportCsv() {
+      const cols = ["case_no", "client_item", "client_unit", "client_price_idr", "supplier_product", "supplier_pack", "supplier_price_idr", "ai_match", "ai_converted_price_idr", "ai_flags", "expected_match", "expected_price_idr", "status", "question_for_a_person"];
+      const csvEsc = v => `"${String(v ?? "").replaceAll('"', '""')}"`;
+      const lines = [cols.join(",")];
+      batchRows.forEach((r, i) => {
+        const res = r.result || {};
+        lines.push([
+          r.case_no ?? (i + 1),
+          r.client_name, r.client_unit, r.client_price ?? "",
+          r.supplier_name, r.supplier_pack, r.supplier_price ?? "",
+          res.match ?? "", res.converted_price_idr ?? "",
+          (res.flags || []).join("; "),
+          r.expected_match ?? "", r.expected_price ?? "",
+          gradeRow(r).state.toUpperCase(),
+          res.clarification_question ?? "",
+        ].map(csvEsc).join(","));
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "buyamia_live_check_results.csv";
+      a.click();
+    }
+
+    // Event delegation for Batch Table
+    batchTbody.addEventListener("input", e => {
+      const el = e.target;
+      const uid = Number(el.dataset.uid);
+      const field = el.dataset.field;
+      if (!uid || !field) return;
+      const row = batchRows.find(r => r.uid === uid);
+      if (!row) return;
+      if (field === "client_price" || field === "supplier_price" || field === "expected_price") {
+        row[field] = el.value.trim() === "" ? null : Number(el.value);
+      } else {
+        row[field] = el.value;
+      }
+    });
+    batchTbody.addEventListener("change", e => {
+      const el = e.target;
+      if (el.dataset.field === "expected_match") {
+        const row = batchRows.find(r => r.uid === Number(el.dataset.uid));
+        if (row) {
+          row.expected_match = el.value || null;
+          if (!row.expected_match) row.expected_price = null;
+          updateSingleRowDom(row);
+        }
+      }
+    });
+    batchTbody.addEventListener("click", e => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const uid = Number(btn.dataset.uid);
+      const row = batchRows.find(r => r.uid === uid);
+      if (!row) return;
+      if (btn.dataset.action === "run") {
+        runOneRow(row);
+      } else if (btn.dataset.action === "del") {
+        batchRows = batchRows.filter(r => r.uid !== uid);
+        renderTable();
+      }
+    });
+
+    document.getElementById("runAllBtn").addEventListener("click", runAllSequentially);
+    document.getElementById("stopBtn").addEventListener("click", () => { stopRequested = true; });
+    document.getElementById("addRowBtn").addEventListener("click", addBlankRow);
+    document.getElementById("load30Btn").addEventListener("click", () => loadOfficialSet(false));
+    document.getElementById("load5Btn").addEventListener("click", () => loadOfficialSet(true));
+    document.getElementById("clearRowsBtn").addEventListener("click", () => { batchRows = []; renderTable(); });
+    document.getElementById("exportCsvBtn").addEventListener("click", exportCsv);
+    document.querySelectorAll(".fpill").forEach(b => {
+      b.addEventListener("click", () => {
+        activeFilter = b.dataset.filter;
+        document.querySelectorAll(".fpill").forEach(x => x.classList.toggle("active", x === b));
+        renderTable();
+      });
+    });
+
+    // Mode tab switcher
+    document.querySelectorAll(".mode-tab").forEach(t => {
+      t.addEventListener("click", () => {
+        const mode = t.dataset.tab;
+        document.querySelectorAll(".mode-tab").forEach(x => x.classList.toggle("active", x === t));
+        document.getElementById("tabBatch").classList.toggle("hidden", mode !== "batch");
+        document.getElementById("tabSingle").classList.toggle("hidden", mode !== "single");
+      });
+    });
+
+    // =====================================================================
+    // TAB 2: QUICK SINGLE CHECK LOGIC
+    // =====================================================================
+    const SINGLE_PRESETS = {
+      vanilla: {
+        client: { name: "Vanilla essence Red Bell 55ml", unit: "bottle 55 ml", quantity: 1, current_price: 8910 },
+        offers: [{ product_name: "Vanili cair Red Bell", pack_description: "per liter", price: 127273, supplier_name: "Bali Pastry Supply" }]
+      },
+      beer: {
+        client: { name: "Beer Bintang Pilsener bottle 330 ml", unit: "bottle 330 ml", quantity: 24, current_price: 19792 },
+        offers: [{ product_name: "Bintang Pilsener botol 620 ml", pack_description: "krat isi 12 botol", price: 515000, supplier_name: "Dewata Beverage" }]
+      },
+      eggs: {
+        client: { name: "Chicken eggs", unit: "tray 30", quantity: 5, current_price: 58000 },
+        offers: [{ product_name: "Telur ayam negeri", pack_description: "per kg", price: 28000, supplier_name: "UD Gianyar Fresh" }]
+      },
+      chilli: {
+        client: { name: "Bird's eye chilli", unit: "kg", quantity: 3, current_price: 65000 },
+        offers: [{ product_name: "Cabai rawit", pack_description: "per kg", price: 6500, supplier_name: "Pasar Badung Direct" }]
+      },
+      creamer: {
+        client: { name: "Creamer Max (box 50 x 3 gr)", unit: "box", quantity: 10, current_price: "" },
+        offers: [{ product_name: "Max Creamer sachet 3 gr", pack_description: "box isi 50", price: 36850, supplier_name: "PT Nusantara Horeca" }]
+      },
+      multi: {
+        client: { name: "Cooking oil Bimoli 18 L", unit: "jerigen 18 L", quantity: 2, current_price: 285000 },
+        offers: [
+          { product_name: "Minyak goreng Bimoli pouch 2 L", pack_description: "pouch 2 L", price: 38000, supplier_name: "CV Sinar Pangan" },
+          { product_name: "Bimoli minyak goreng", pack_description: "jerigen 18 L", price: 274000, supplier_name: "PT Bali Grosir" },
+          { product_name: "Minyak goreng Bimoli", pack_description: "1 dus", price: 210000, supplier_name: "Toko Murah" }
+        ]
+      }
+    };
+
+    const offersContainer = document.getElementById("offersContainer");
+    const resultMount = document.getElementById("resultMount");
+    const submitBtn = document.getElementById("submitBtn");
+    const submitLabel = document.getElementById("submitLabel");
+
+    function addOfferCard(data = {}) {
+      const idx = offersContainer.children.length + 1;
+      const card = document.createElement("div");
+      card.className = "offer-card";
+      card.innerHTML = `
+        <div class="offer-card-head">
+          <span class="offer-badge">Offer #${idx}</span>
+          <button type="button" class="remove-btn">× Remove</button>
+        </div>
+        <div class="field">
+          <label>Supplier Product Name *</label>
+          <input class="off-name" type="text" required placeholder="e.g. Vanili cair Red Bell" value="${esc(data.product_name || "")}" />
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label>Pack Description *</label>
+            <input class="off-pack" type="text" required placeholder="e.g. per liter" value="${esc(data.pack_description || "")}" />
+          </div>
+          <div class="field">
+            <label>Offer Price (IDR) *</label>
+            <input class="off-price" type="number" step="any" required placeholder="e.g. 127273" value="${data.price ?? ""}" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Supplier Name <span class="opt">(optional)</span></label>
+          <input class="off-supplier" type="text" placeholder="e.g. Bali Pastry Supply" value="${esc(data.supplier_name || "")}" />
+        </div>
+      `;
+      card.querySelector(".remove-btn").addEventListener("click", () => {
+        if (offersContainer.children.length > 1) { card.remove(); renumberOffers(); }
+      });
+      offersContainer.appendChild(card);
+      renumberOffers();
+    }
+
+    function renumberOffers() {
+      const cards = [...offersContainer.children];
+      cards.forEach((c, i) => {
+        c.querySelector(".offer-badge").textContent = `Offer #${i + 1}`;
+        c.querySelector(".remove-btn").style.display = cards.length > 1 ? "inline-block" : "none";
+      });
+    }
+
+    function loadSinglePreset(key) {
+      const p = SINGLE_PRESETS[key];
+      if (!p) return;
+      document.getElementById("clientName").value = p.client.name;
+      document.getElementById("clientUnit").value = p.client.unit;
+      document.getElementById("clientQty").value = p.client.quantity ?? 1;
+      document.getElementById("clientPrice").value = p.client.current_price ?? "";
+      offersContainer.innerHTML = "";
+      p.offers.forEach(o => addOfferCard(o));
+      document.querySelectorAll(".preset-btn").forEach(b => b.classList.toggle("active", b.dataset.preset === key));
+    }
+
+    async function runSingleCheck(e) {
+      if (e) e.preventDefault();
+      const rawClientPrice = document.getElementById("clientPrice").value.trim();
+      const rawQty = document.getElementById("clientQty").value.trim();
+      const offers = [...offersContainer.children].map(card => {
+        const sup = card.querySelector(".off-supplier").value.trim();
+        const obj = {
+          product_name: card.querySelector(".off-name").value.trim(),
+          pack_description: card.querySelector(".off-pack").value.trim(),
+          price: Number(card.querySelector(".off-price").value),
+        };
+        if (sup) obj.supplier_name = sup;
+        return obj;
+      });
+      const payload = {
+        client_item: {
+          name: document.getElementById("clientName").value.trim(),
+          unit: document.getElementById("clientUnit").value.trim(),
+          quantity: rawQty ? Number(rawQty) : 1,
+          current_price: rawClientPrice === "" ? null : Number(rawClientPrice),
+        },
+        offers,
+        arch_profile: "P1_HYBRID_L1",
+      };
+
+      const eng = engineSelect.value;
+      const endpoint = eng ? `${API_BASE}/route/${eng}/v1/check` : `${API_BASE}/v1/check`;
+      submitBtn.disabled = true;
+      submitLabel.textContent = "Checking…";
+      document.getElementById("resultTag").textContent = `POST ${eng ? `/route/${eng}` : ""}/v1/check`;
+
+      const t0 = performance.now();
+      try {
+        const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+        const wallMs = Math.round(performance.now() - t0);
+        const body = await res.json();
+        if (!res.ok) {
+          resultMount.innerHTML = `<div class="error-banner"><strong>HTTP ${res.status}:</strong> ${esc(JSON.stringify(body.detail || body))}</div>`;
+          return;
+        }
+        renderSingleResponse(body, wallMs, payload);
+      } catch (err) {
+        resultMount.innerHTML = `<div class="error-banner"><strong>Cannot reach API:</strong> ${esc(err.message)}.</div>`;
+      } finally {
+        submitBtn.disabled = false;
+        submitLabel.textContent = "Run Price Check →";
+      }
+    }
+
+    function renderSingleResponse(data, wallMs, payload) {
+      const m = data.metrics || {};
+      const c = data.conclusion || null;
+      const results = data.results || [];
+      const clientUnit = payload.client_item.unit;
+
+      let html = `<div class="metrics-strip tabular">
+        <div class="metric-chip">Round-trip: <strong>${wallMs} ms</strong></div>
+        <div class="metric-chip">Engine: <strong>${esc(data.architecture_option || "A")}</strong></div>
+        <div class="metric-chip">LLM Calls: <strong>${m.llm_calls ?? 0}</strong></div>
+        <div class="metric-chip">Cache Hits: <strong>${(m.cache_hits ?? 0) + (m.qdrant_l2_hits ?? 0)}</strong></div>
+        <div class="metric-chip">Est. Cost: <strong>$${Number(m.estimated_cost_usd || 0).toFixed(5)}</strong></div>
+      </div>`;
+
+      if (c && c.headline) {
+        const barCls = c.status === "SAVINGS_FOUND" ? "" : (c.status === "PENDING_CLARIFICATION" ? "warn" : (c.status === "NO_COMPARABLE_MATCH" ? "none" : ""));
+        html += `<div class="conclusion-bar ${barCls}">
+          <div class="conclusion-head">${esc(c.headline)}</div>
+          ${c.summary ? `<div class="conclusion-sub">${esc(c.summary)}</div>` : ""}
+        </div>`;
+      }
+
+      results.forEach(r => {
+        const st = (r.match || "unsure").toLowerCase();
+        const verdictText = st === "yes" ? "YES · Same Product" : (st === "no" ? "NO · Not Same" : "UNSURE · Ask Staff");
+        const convStr = fmtRp(r.converted_price_idr);
+        let diffHtml = "";
+        if (r.diff_idr !== null && r.diff_idr !== undefined) {
+          const d = Number(r.diff_idr);
+          const pct = r.diff_pct !== null && r.diff_pct !== undefined ? `${d > 0 ? "+" : ""}${Number(r.diff_pct).toFixed(1)}%` : "";
+          const cls = d < 0 ? "save" : (d > 0 ? "up" : "flat");
+          const sign = d > 0 ? "+" : (d < 0 ? "-" : "");
+          diffHtml = `<div class="price-diff ${cls} tabular">${sign}Rp ${Math.abs(Math.round(d)).toLocaleString("en-US")} ${pct ? `(${pct})` : ""}</div>`;
+        }
+        const flags = r.flags || [];
+        const flagsHtml = flags.length ? `<div class="flags-row">${flags.map(f => `<span class="flag-chip ${f.includes("error") || f.includes("mismatch") ? "danger" : ""}">${esc(f.replaceAll("_", " "))}</span>`).join("")}</div>` : "";
+        const formula = r.trace && r.trace.conversion_formula ? `<div class="formula-line mono">${esc(r.trace.conversion_formula)}</div>` : "";
+        const qHtml = r.clarification_question ? `<div class="question-box"><div class="question-label">Question for a Person</div><div class="question-text">${esc(r.clarification_question)}</div></div>` : "";
+        html += `<article class="result-card ${st}">
+          <div class="res-header">
+            <div>
+              <span class="verdict-pill ${st}">${verdictText}</span>
+              <div class="res-prod">${esc(r.product_name)}${r.supplier_name ? ` <span style="font-weight:400;color:var(--muted);">· ${esc(r.supplier_name)}</span>` : ""}</div>
+              <div class="res-pack mono">Quoted: ${esc(r.pack_description || "—")} · ${fmtRp(r.supplier_price_idr) || "—"}${r.rank ? ` · Rank #${r.rank}` : ""}</div>
+            </div>
+            <div class="price-box">
+              <div class="price-label">Per ${esc(clientUnit)}</div>
+              ${convStr ? `<div class="price-val tabular">${convStr}</div>` : `<div class="price-val null">null (no silent guess)</div>`}
+              ${diffHtml}
+            </div>
+          </div>
+          ${flagsHtml}
+          <div class="reason-box">${esc(r.reason)}</div>
+          ${formula}
+          ${qHtml}
+        </article>`;
+      });
+
+      const curlCmd = `curl -X POST ${API_BASE || window.location.origin}/v1/check -H "Content-Type: application/json" -d '${JSON.stringify(payload)}'`;
+      html += `<details class="json-drawer">
+        <summary>Developer Inspector · Raw JSON &amp; curl</summary>
+        <div class="json-tools">
+          <button type="button" class="btn" style="padding:4px 9px;font-size:11.5px;" id="copyCurlBtn">Copy curl</button>
+          <button type="button" class="btn" style="padding:4px 9px;font-size:11.5px;" id="copyRespBtn">Copy Response JSON</button>
+        </div>
+        <pre class="json-code mono">${esc(JSON.stringify(data, null, 2))}</pre>
+      </details>`;
+      resultMount.innerHTML = html;
+      document.getElementById("copyCurlBtn").onclick = () => navigator.clipboard.writeText(curlCmd);
+      document.getElementById("copyRespBtn").onclick = () => navigator.clipboard.writeText(JSON.stringify(data, null, 2));
+    }
+
+    document.getElementById("checkForm").addEventListener("submit", runSingleCheck);
+    document.getElementById("addOfferBtn").addEventListener("click", () => addOfferCard());
+    document.getElementById("clearSingleBtn").addEventListener("click", () => {
+      document.getElementById("clientName").value = "";
+      document.getElementById("clientUnit").value = "";
+      document.getElementById("clientQty").value = "1";
+      document.getElementById("clientPrice").value = "";
+      offersContainer.innerHTML = "";
+      addOfferCard();
+      document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+    });
+    document.querySelectorAll(".preset-btn").forEach(b => b.addEventListener("click", () => loadSinglePreset(b.dataset.preset)));
+
+    async function probeHealth() {
+      const dot = document.getElementById("healthDot");
+      const lbl = document.getElementById("healthLabel");
+      try {
+        const r = await fetch(`${API_BASE}/v1/health`);
+        if (r.ok) {
+          const h = await r.json().catch(() => ({}));
+          if (!h.backends) engineSelect.style.display = "none";
+          dot.className = "dot ok";
+          lbl.textContent = "POST /v1/check · Online";
+        } else {
+          dot.className = "dot err";
+          lbl.textContent = `API HTTP ${r.status}`;
+        }
+      } catch {
+        dot.className = "dot err";
+        lbl.textContent = "API Offline";
+      }
+    }
+
+    // Boot
+    loadOfficialSet(false);
+    loadSinglePreset("vanilla");
+    probeHealth();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1909 @@
+{
+  "dataset_name": "buyamia_benchmark_100_items",
+  "version": "1.0.0",
+  "total_items": 100,
+  "total_offers": 139,
+  "buckets": {
+    "unique": 55,
+    "exact_repeat": 20,
+    "paraphrase_repeat": 15,
+    "hard_stress": 10
+  },
+  "items": [
+    {
+      "item_id": "BENCH-001",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Kopi Arabica Kintamani Whole Bean",
+        "unit": "1 kg",
+        "quantity": 20,
+        "current_price": 195000
+      },
+      "offers": [
+        {
+          "product_name": "Kintamani Arabica Specialty Beans",
+          "pack_description": "bag 1kg",
+          "price": 188000
+        },
+        {
+          "product_name": "Biji Kopi Arabica Kintamani",
+          "pack_description": "pack 500gr",
+          "price": 98000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-002",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Oatside Barista Blend",
+        "unit": "1 L",
+        "quantity": 48,
+        "current_price": 38500
+      },
+      "offers": [
+        {
+          "product_name": "Oatside Barista Oat Milk",
+          "pack_description": "6x1L carton",
+          "price": 222000
+        },
+        {
+          "product_name": "Oatly Barista Edition",
+          "pack_description": "1L tetrapak",
+          "price": 45000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-003",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Greenfields Fresh Milk Full Cream",
+        "unit": "1 L",
+        "quantity": 36,
+        "current_price": 26500
+      },
+      "offers": [
+        {
+          "product_name": "Greenfields Fresh Milk",
+          "pack_description": "12x1L karton",
+          "price": 306000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-004",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Anchor Unsalted Butter",
+        "unit": "1 kg",
+        "quantity": 15,
+        "current_price": 168000
+      },
+      "offers": [
+        {
+          "product_name": "Mentega Anchor Unsalted",
+          "pack_description": "blok 250gr",
+          "price": 43500
+        },
+        {
+          "product_name": "Elle & Vire Unsalted Butter",
+          "pack_description": "200gr",
+          "price": 46000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-005",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Bertolli Extra Virgin Olive Oil",
+        "unit": "1 L",
+        "quantity": 10,
+        "current_price": 195000
+      },
+      "offers": [
+        {
+          "product_name": "Bertolli EVOO",
+          "pack_description": "botol 500ml",
+          "price": 102000
+        },
+        {
+          "product_name": "Bertolli Extra Virgin Olive Oil",
+          "pack_description": "jerigen 3L",
+          "price": 555000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-006",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Minyak Goreng Bimoli Spesial",
+        "unit": "1 L",
+        "quantity": 60,
+        "current_price": 18500
+      },
+      "offers": [
+        {
+          "product_name": "Migor Bimoli Spesial",
+          "pack_description": "pouch 2L",
+          "price": 35800
+        },
+        {
+          "product_name": "Bimoli Minyak Goreng",
+          "pack_description": "jerigen 5L",
+          "price": 89500
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-007",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Gula Pasir Gulaku Premium",
+        "unit": "1 kg",
+        "quantity": 50,
+        "current_price": 17500
+      },
+      "offers": [
+        {
+          "product_name": "Gulaku Gula Pasir Putih",
+          "pack_description": "1 kg pack",
+          "price": 17000
+        },
+        {
+          "product_name": "Gula Pasir Rose Brand",
+          "pack_description": "1 kg",
+          "price": 16500
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-008",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Tepung Terigu Cakra Kembar",
+        "unit": "1 kg",
+        "quantity": 40,
+        "current_price": 14500
+      },
+      "offers": [
+        {
+          "product_name": "Bogasari Cakra Kembar",
+          "pack_description": "karung 25 kg",
+          "price": 345000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-009",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Beras Pandan Wangi Premium",
+        "unit": "1 kg",
+        "quantity": 100,
+        "current_price": 17000
+      },
+      "offers": [
+        {
+          "product_name": "Beras Pandan Wangi Super",
+          "pack_description": "karung 25kg",
+          "price": 412500
+        },
+        {
+          "product_name": "Beras Rojolele",
+          "pack_description": "karung 25kg",
+          "price": 387500
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-010",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Kecap Manis Bango",
+        "unit": "600 ml",
+        "quantity": 24,
+        "current_price": 27500
+      },
+      "offers": [
+        {
+          "product_name": "Bango Kecap Manis Refill",
+          "pack_description": "pouch 520ml",
+          "price": 23000
+        },
+        {
+          "product_name": "Kecap Manis ABC",
+          "pack_description": "botol 600ml",
+          "price": 24000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-011",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Saus Tiram Lee Kum Kee Panda",
+        "unit": "510 g",
+        "quantity": 18,
+        "current_price": 42000
+      },
+      "offers": [
+        {
+          "product_name": "LKK Panda Oyster Sauce",
+          "pack_description": "botol 510gr",
+          "price": 40500
+        },
+        {
+          "product_name": "Lee Kum Kee Panda Saus Tiram",
+          "pack_description": "jerigen 2,27 kg",
+          "price": 168000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-012",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Saus Sambal ABC Extra Pedas",
+        "unit": "335 ml",
+        "quantity": 30,
+        "current_price": 15500
+      },
+      "offers": [
+        {
+          "product_name": "ABC Sambal Extra Pedas",
+          "pack_description": "botol 335ml",
+          "price": 14800
+        },
+        {
+          "product_name": "Sambal Indofood Extra Pedas",
+          "pack_description": "botol 335ml",
+          "price": 13900
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-013",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Mayonaise Maestro",
+        "unit": "1 kg",
+        "quantity": 20,
+        "current_price": 34000
+      },
+      "offers": [
+        {
+          "product_name": "Maestro Mayonnaise Original",
+          "pack_description": "pouch 1kg",
+          "price": 32500
+        },
+        {
+          "product_name": "Kewpie Mayonnaise",
+          "pack_description": "botol 1kg",
+          "price": 62000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-014",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Keju Mozzarella Anchor",
+        "unit": "1 kg",
+        "quantity": 12,
+        "current_price": 185000
+      },
+      "offers": [
+        {
+          "product_name": "Anchor Mozzarella Block",
+          "pack_description": "1kg",
+          "price": 179000
+        },
+        {
+          "product_name": "Greenfields Mozzarella",
+          "pack_description": "200gr",
+          "price": 41000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-015",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Keju Cheddar Kraft",
+        "unit": "2 kg",
+        "quantity": 10,
+        "current_price": 215000
+      },
+      "offers": [
+        {
+          "product_name": "Kraft Cheddar Block",
+          "pack_description": "2kg",
+          "price": 208000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-016",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Susu Kental Manis Carnation",
+        "unit": "370 g",
+        "quantity": 48,
+        "current_price": 13800
+      },
+      "offers": [
+        {
+          "product_name": "Carnation Krimer Kental Manis",
+          "pack_description": "kaleng 370gr",
+          "price": 13200
+        },
+        {
+          "product_name": "Carnation SKM",
+          "pack_description": "48x370gr karton",
+          "price": 614400
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-017",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Santan Kara UHT",
+        "unit": "200 ml",
+        "quantity": 60,
+        "current_price": 9500
+      },
+      "offers": [
+        {
+          "product_name": "Kara Santan Kelapa",
+          "pack_description": "1L tetrapak",
+          "price": 42000
+        },
+        {
+          "product_name": "Kara Santan",
+          "pack_description": "36x200ml dus",
+          "price": 324000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-018",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Air Mineral Aqua",
+        "unit": "600 ml",
+        "quantity": 240,
+        "current_price": 3200
+      },
+      "offers": [
+        {
+          "product_name": "Aqua Botol 600ml",
+          "pack_description": "dus isi 24 botol @ 600ml",
+          "price": 69600
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-019",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Air Mineral Equil Sparkling",
+        "unit": "380 ml",
+        "quantity": 120,
+        "current_price": 19500
+      },
+      "offers": [
+        {
+          "product_name": "Equil Sparkling Water",
+          "pack_description": "24x380ml karton",
+          "price": 444000
+        },
+        {
+          "product_name": "Equil Natural Still Water",
+          "pack_description": "380ml botol",
+          "price": 18500
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-020",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Coca-Cola Regular",
+        "unit": "330 ml",
+        "quantity": 120,
+        "current_price": 5500
+      },
+      "offers": [
+        {
+          "product_name": "Coca Cola Original Can",
+          "pack_description": "24x330ml dus",
+          "price": 124800
+        },
+        {
+          "product_name": "Coca-Cola Zero Sugar",
+          "pack_description": "330ml can",
+          "price": 5400
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-021",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Schweppes Tonic Water",
+        "unit": "330 ml",
+        "quantity": 96,
+        "current_price": 6800
+      },
+      "offers": [
+        {
+          "product_name": "Schweppes Tonic Water Can",
+          "pack_description": "24x330ml karton",
+          "price": 156000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-022",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Sirup Monin Vanilla",
+        "unit": "700 ml",
+        "quantity": 12,
+        "current_price": 175000
+      },
+      "offers": [
+        {
+          "product_name": "Monin Vanilla Syrup",
+          "pack_description": "botol 700ml",
+          "price": 168000
+        },
+        {
+          "product_name": "DaVinci Gourmet Vanilla Syrup",
+          "pack_description": "botol 750ml",
+          "price": 145000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-023",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Sirup Monin Caramel",
+        "unit": "700 ml",
+        "quantity": 12,
+        "current_price": 175000
+      },
+      "offers": [
+        {
+          "product_name": "Monin Caramel Syrup",
+          "pack_description": "botol 700ml",
+          "price": 169000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-024",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Teh Celup Dilmah English Breakfast",
+        "unit": "100 pcs",
+        "quantity": 10,
+        "current_price": 145000
+      },
+      "offers": [
+        {
+          "product_name": "Dilmah English Breakfast Tea Bags",
+          "pack_description": "box 100 teabags",
+          "price": 139000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-025",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Matcha Powder Ceremonial Grade",
+        "unit": "1 kg",
+        "quantity": 4,
+        "current_price": 485000
+      },
+      "offers": [
+        {
+          "product_name": "Uji Matcha Ceremonial",
+          "pack_description": "pouch 500gr",
+          "price": 235000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-026",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Dada Ayam Fillet Boneless",
+        "unit": "1 kg",
+        "quantity": 30,
+        "current_price": 58000
+      },
+      "offers": [
+        {
+          "product_name": "Chicken Breast Fillet Skinless",
+          "pack_description": "1 kg",
+          "price": 56000
+        },
+        {
+          "product_name": "Paha Ayam Fillet Boneless",
+          "pack_description": "1 kg",
+          "price": 54000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-027",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Daging Sapi Tenderloin Aus",
+        "unit": "1 kg",
+        "quantity": 15,
+        "current_price": 295000
+      },
+      "offers": [
+        {
+          "product_name": "Australian Beef Tenderloin",
+          "pack_description": "1kg",
+          "price": 288000
+        },
+        {
+          "product_name": "Australian Beef Striploin",
+          "pack_description": "1kg",
+          "price": 245000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-028",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Fillet Salmon Norwegia Fresh",
+        "unit": "1 kg",
+        "quantity": 10,
+        "current_price": 265000
+      },
+      "offers": [
+        {
+          "product_name": "Norwegian Fresh Salmon Fillet",
+          "pack_description": "1 kg",
+          "price": 258000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-029",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Udang Vaname Kupas Size 31/40",
+        "unit": "1 kg",
+        "quantity": 12,
+        "current_price": 148000
+      },
+      "offers": [
+        {
+          "product_name": "Peeled Vannamei Shrimp 31/40",
+          "pack_description": "pack 500gr",
+          "price": 72000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-030",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Kentang Beku Shoestring Lamb Weston",
+        "unit": "1 kg",
+        "quantity": 25,
+        "current_price": 48000
+      },
+      "offers": [
+        {
+          "product_name": "Lamb Weston Shoestring Fries",
+          "pack_description": "pack 2kg",
+          "price": 92000
+        },
+        {
+          "product_name": "McCain Shoestring Fries",
+          "pack_description": "2kg",
+          "price": 86000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-031",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Bawang Merah Brebes",
+        "unit": "1 kg",
+        "quantity": 20,
+        "current_price": 44000
+      },
+      "offers": [
+        {
+          "product_name": "Bawang Merah Super",
+          "pack_description": "5 ons",
+          "price": 21500
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-032",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Bawang Putih Kating",
+        "unit": "1 kg",
+        "quantity": 20,
+        "current_price": 42000
+      },
+      "offers": [
+        {
+          "product_name": "Bawang Putih Kating Lokal",
+          "pack_description": "1 kg",
+          "price": 40500
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-033",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Cabai Merah Besar Segar",
+        "unit": "1 kg",
+        "quantity": 10,
+        "current_price": 52000
+      },
+      "offers": [
+        {
+          "product_name": "Cabe Merah Besar Fresh",
+          "pack_description": "500 gr",
+          "price": 25500
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-034",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Tomat Merah Segar",
+        "unit": "1 kg",
+        "quantity": 25,
+        "current_price": 16000
+      },
+      "offers": [
+        {
+          "product_name": "Fresh Red Tomato",
+          "pack_description": "1 kg",
+          "price": 15000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-035",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Jeruk Nipis Segar",
+        "unit": "1 kg",
+        "quantity": 15,
+        "current_price": 22000
+      },
+      "offers": [
+        {
+          "product_name": "Fresh Lime Lokal",
+          "pack_description": "1 kg",
+          "price": 20500
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-036",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Tisu Wajah Paseo 250 Sheets",
+        "unit": "250 lembar",
+        "quantity": 60,
+        "current_price": 14500
+      },
+      "offers": [
+        {
+          "product_name": "Paseo Smart Facial Tissue",
+          "pack_description": "pack 250 sheets",
+          "price": 13800
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-037",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Tisu Toilet Paseo 10 Roll",
+        "unit": "10 roll",
+        "quantity": 30,
+        "current_price": 48000
+      },
+      "offers": [
+        {
+          "product_name": "Paseo Toilet Roll",
+          "pack_description": "10 roll pack",
+          "price": 46000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-038",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Sabun Cuci Piring Sunlight Lime",
+        "unit": "1 L",
+        "quantity": 20,
+        "current_price": 24000
+      },
+      "offers": [
+        {
+          "product_name": "Sunlight Jeruk Nipis Refill",
+          "pack_description": "pouch 755ml",
+          "price": 17500
+        },
+        {
+          "product_name": "Sunlight Professional Lime",
+          "pack_description": "jerigen 5L",
+          "price": 112000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-039",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Pembersih Lantai Super Pell",
+        "unit": "1 L",
+        "quantity": 20,
+        "current_price": 18500
+      },
+      "offers": [
+        {
+          "product_name": "Super Pell Apple",
+          "pack_description": "pouch 770ml",
+          "price": 13800
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-040",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Detergen Cair Rinso Matic",
+        "unit": "1 L",
+        "quantity": 25,
+        "current_price": 36000
+      },
+      "offers": [
+        {
+          "product_name": "Rinso Matic Liquid Professional",
+          "pack_description": "jerigen 5L",
+          "price": 172000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-041",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Hand Soap Lifebuoy Refill",
+        "unit": "1 L",
+        "quantity": 15,
+        "current_price": 34000
+      },
+      "offers": [
+        {
+          "product_name": "Lifebuoy Sabun Cuci Tangan",
+          "pack_description": "pouch 400ml",
+          "price": 13200
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-042",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Kertas HVS A4 80gsm PaperOne",
+        "unit": "1 rim",
+        "quantity": 10,
+        "current_price": 58000
+      },
+      "offers": [
+        {
+          "product_name": "PaperOne A4 80gsm",
+          "pack_description": "500 lembar",
+          "price": 56500
+        },
+        {
+          "product_name": "Sinar Dunia A4 70gsm",
+          "pack_description": "500 lembar",
+          "price": 47000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-043",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Paper Cup Hot 12oz Double Wall",
+        "unit": "1 pcs",
+        "quantity": 1000,
+        "current_price": 850
+      },
+      "offers": [
+        {
+          "product_name": "Paper Cup 12oz Double Wall",
+          "pack_description": "pack 50 pcs",
+          "price": 40000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-044",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Sedotan Kertas Putih 6mm",
+        "unit": "1 pcs",
+        "quantity": 2000,
+        "current_price": 110
+      },
+      "offers": [
+        {
+          "product_name": "Paper Straw White 6mm",
+          "pack_description": "pack 500 pcs",
+          "price": 50000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-045",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Plastik Sampah Hitam 90x120cm",
+        "unit": "1 pcs",
+        "quantity": 500,
+        "current_price": 2400
+      },
+      "offers": [
+        {
+          "product_name": "Trash Bag Black 90x120cm",
+          "pack_description": "pack 20 pcs",
+          "price": 45000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-046",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Aluminium Foil Heavy Duty 45cm",
+        "unit": "1 roll",
+        "quantity": 12,
+        "current_price": 78000
+      },
+      "offers": [
+        {
+          "product_name": "Heavy Duty Aluminium Foil 45cm",
+          "pack_description": "1 roll",
+          "price": 74000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-047",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Cling Wrap Food Grade 30cm",
+        "unit": "1 roll",
+        "quantity": 15,
+        "current_price": 62000
+      },
+      "offers": [
+        {
+          "product_name": "Plastic Wrap 30cm Food Grade",
+          "pack_description": "1 roll",
+          "price": 59000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-048",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Sarung Tangan Nitrile Food Grade M",
+        "unit": "100 pcs",
+        "quantity": 10,
+        "current_price": 68000
+      },
+      "offers": [
+        {
+          "product_name": "Nitrile Gloves Powder Free Size M",
+          "pack_description": "box 100 pcs",
+          "price": 64000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-049",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Handuk Mandi Hotel Putih 600gsm",
+        "unit": "1 pcs",
+        "quantity": 40,
+        "current_price": 135000
+      },
+      "offers": [
+        {
+          "product_name": "Bath Towel Egyptian Cotton 600gsm White",
+          "pack_description": "1 pcs",
+          "price": 129000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-050",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Sendok Makan Stainless 18/10",
+        "unit": "1 pcs",
+        "quantity": 120,
+        "current_price": 9500
+      },
+      "offers": [
+        {
+          "product_name": "Dinner Spoon Stainless Steel 18/10",
+          "pack_description": "2 lusin (24 pcs)",
+          "price": 216000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-051",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Garpu Makan Stainless 18/10",
+        "unit": "1 pcs",
+        "quantity": 120,
+        "current_price": 9500
+      },
+      "offers": [
+        {
+          "product_name": "Dinner Fork Stainless 18/10",
+          "pack_description": "1 lusin (12 pcs)",
+          "price": 108000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-052",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Beras Jepang Sushi Koshihikari",
+        "unit": "1 kg",
+        "quantity": 20,
+        "current_price": 48000
+      },
+      "offers": [
+        {
+          "product_name": "Japanese Sushi Rice Koshihikari",
+          "pack_description": "karung 5 kg",
+          "price": 232000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-053",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Pasta Spaghetti Barilla No. 5",
+        "unit": "500 g",
+        "quantity": 30,
+        "current_price": 32000
+      },
+      "offers": [
+        {
+          "product_name": "Barilla Spaghetti No 5",
+          "pack_description": "pack 500gr",
+          "price": 30500
+        },
+        {
+          "product_name": "La Fonte Spaghetti",
+          "pack_description": "pack 450gr",
+          "price": 18500
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-054",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Cuka Balsamic Modena",
+        "unit": "500 ml",
+        "quantity": 8,
+        "current_price": 92000
+      },
+      "offers": [
+        {
+          "product_name": "Balsamic Vinegar of Modena",
+          "pack_description": "botol 500ml",
+          "price": 88000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-055",
+      "bucket": "unique",
+      "client_item": {
+        "name": "Garam Laut Bali Kusamba",
+        "unit": "1 kg",
+        "quantity": 15,
+        "current_price": 38000
+      },
+      "offers": [
+        {
+          "product_name": "Bali Sea Salt Kusamba Natural",
+          "pack_description": "pouch 500gr",
+          "price": 18500
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-056",
+      "bucket": "exact_repeat",
+      "client_item": {
+        "name": "Kopi Arabica Kintamani Whole Bean",
+        "unit": "1 kg",
+        "quantity": 20,
+        "current_price": 195000
+      },
+      "offers": [
+        {
+          "product_name": "Kintamani Arabica Specialty Beans",
+          "pack_description": "bag 1kg",
+          "price": 188000
+        },
+        {
+          "product_name": "Biji Kopi Arabica Kintamani",
+          "pack_description": "pack 500gr",
+          "price": 98000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-057",
+      "bucket": "exact_repeat",
+      "client_item": {
+        "name": "Oatside Barista Blend",
+        "unit": "1 L",
+        "quantity": 48,
+        "current_price": 38500
+      },
+      "offers": [
+        {
+          "product_name": "Oatside Barista Oat Milk",
+          "pack_description": "6x1L carton",
+          "price": 222000
+        },
+        {
+          "product_name": "Oatly Barista Edition",
+          "pack_description": "1L tetrapak",
+          "price": 45000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-058",
+      "bucket": "exact_repeat",
+      "client_item": {
+        "name": "Greenfields Fresh Milk Full Cream",
+        "unit": "1 L",
+        "quantity": 36,
+        "current_price": 26500
+      },
+      "offers": [
+        {
+          "product_name": "Greenfields Fresh Milk",
+          "pack_description": "12x1L karton",
+          "price": 306000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-059",
+      "bucket": "exact_repeat",
+      "client_item": {
+        "name": "Anchor Unsalted Butter",
+        "unit": "1 kg",
+        "quantity": 15,
+        "current_price": 168000
+      },
+      "offers": [
+        {
+          "product_name": "Mentega Anchor Unsalted",
+          "pack_description": "blok 250gr",
+          "price": 43500
+        },
+        {
+          "product_name": "Elle & Vire Unsalted Butter",
+          "pack_description": "200gr",
+          "price": 46000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-060",
+      "bucket": "exact_repeat",
+      "client_item": {
+        "name": "Bertolli Extra Virgin Olive Oil",
+        "unit": "1 L",
+        "quantity": 10,
+        "current_price": 195000
+      },
+      "offers": [
+        {
+          "product_name": "Bertolli EVOO",
+          "pack_description": "botol 500ml",
+          "price": 102000
+        },
+        {
+          "product_name": "Bertolli Extra Virgin Olive Oil",
+          "pack_description": "jerigen 3L",
+          "price": 555000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-061",
+      "bucket": "exact_repeat",
+      "client_item": {
+        "name": "Minyak Goreng Bimoli Spesial",
+        "unit": "1 L",
+        "quantity": 60,
+        "current_price": 18500
+      },
+      "offers": [
+        {
+          "product_name": "Migor Bimoli Spesial",
+          "pack_description": "pouch 2L",
+          "price": 35800
+        },
+        {
+          "product_name": "Bimoli Minyak Goreng",
+          "pack_description": "jerigen 5L",
+          "price": 89500
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-062",
+      "bucket": "exact_repeat",
+      "client_item": {
+        "name": "Gula Pasir Gulaku Premium",
+        "unit": "1 kg",
+        "quantity": 50,
+        "current_price": 17500
+      },
+      "offers": [
+        {
+          "product_name": "Gulaku Gula Pasir Putih",
+          "pack_description": "1 kg pack",
+          "price": 17000
+        },
+        {
+          "product_name": "Gula Pasir Rose Brand",
+          "pack_description": "1 kg",
+          "price": 16500
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-063",
+      "bucket": "exact_repeat",
+      "client_item": {
+        "name": "Tepung Terigu Cakra Kembar",
+        "unit": "1 kg",
+        "quantity": 40,
+        "current_price": 14500
+      },
+      "offers": [
+        {
+          "product_name": "Bogasari Cakra Kembar",
+          "pack_description": "karung 25 kg",
+          "price": 345000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-064",
+      "bucket": "exact_repeat",
+      "client_item": {
+        "name": "Beras Pandan Wangi Premium",
+        "unit": "1 kg",
+        "quantity": 100,
+        "current_price": 17000
+      },
+      "offers": [
+        {
+          "product_name": "Beras Pandan Wangi Super",
+          "pack_description": "karung 25kg",
+          "price": 412500
+        },
+        {
+          "product_name": "Beras Rojolele",
+          "pack_description": "karung 25kg",
+          "price": 387500
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-065",
+      "bucket": "exact_repeat",
+      "client_item": {
+        "name": "Kecap Manis Bango",
+        "unit": "600 ml",
+        "quantity": 24,
+        "current_price": 27500
+      },
+      "offers": [
+        {
+          "product_name": "Bango Kecap Manis Refill",
+          "pack_description": "pouch 520ml",
+          "price": 23000
+        },
+        {
+          "product_name": "Kecap Manis ABC",
+          "pack_description": "botol 600ml",
+          "price": 24000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-066",
+      "bucket": "exact_repeat",
+      "client_item": {
+        "name": "Saus Tiram Lee Kum Kee Panda",
+        "unit": "510 g",
+        "quantity": 18,
+        "current_price": 42000
+      },
+      "offers": [
+        {
+          "product_name": "LKK Panda Oyster Sauce",
+          "pack_description": "botol 510gr",
+          "price": 40500
+        },
+        {
+          "product_name": "Lee Kum Kee Panda Saus Tiram",
+          "pack_description": "jerigen 2,27 kg",
+          "price": 168000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-067",
+      "bucket": "exact_repeat",
+      "client_item": {
+        "name": "Saus Sambal ABC Extra Pedas",
+        "unit": "335 ml",
+        "quantity": 30,
+        "current_price": 15500
+      },
+      "offers": [
+        {
+          "product_name": "ABC Sambal Extra Pedas",
+          "pack_description": "botol 335ml",
+          "price": 14800
+        },
+        {
+          "product_name": "Sambal Indofood Extra Pedas",
+          "pack_description": "botol 335ml",
+          "price": 13900
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-068",
+      "bucket": "exact_repeat",
+      "client_item": {
+        "name": "Mayonaise Maestro",
+        "unit": "1 kg",
+        "quantity": 20,
+        "current_price": 34000
+      },
+      "offers": [
+        {
+          "product_name": "Maestro Mayonnaise Original",
+          "pack_description": "pouch 1kg",
+          "price": 32500
+        },
+        {
+          "product_name": "Kewpie Mayonnaise",
+          "pack_description": "botol 1kg",
+          "price": 62000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-069",
+      "bucket": "exact_repeat",
+      "client_item": {
+        "name": "Keju Mozzarella Anchor",
+        "unit": "1 kg",
+        "quantity": 12,
+        "current_price": 185000
+      },
+      "offers": [
+        {
+          "product_name": "Anchor Mozzarella Block",
+          "pack_description": "1kg",
+          "price": 179000
+        },
+        {
+          "product_name": "Greenfields Mozzarella",
+          "pack_description": "200gr",
+          "price": 41000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-070",
+      "bucket": "exact_repeat",
+      "client_item": {
+        "name": "Keju Cheddar Kraft",
+        "unit": "2 kg",
+        "quantity": 10,
+        "current_price": 215000
+      },
+      "offers": [
+        {
+          "product_name": "Kraft Cheddar Block",
+          "pack_description": "2kg",
+          "price": 208000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-071",
+      "bucket": "exact_repeat",
+      "client_item": {
+        "name": "Susu Kental Manis Carnation",
+        "unit": "370 g",
+        "quantity": 48,
+        "current_price": 13800
+      },
+      "offers": [
+        {
+          "product_name": "Carnation Krimer Kental Manis",
+          "pack_description": "kaleng 370gr",
+          "price": 13200
+        },
+        {
+          "product_name": "Carnation SKM",
+          "pack_description": "48x370gr karton",
+          "price": 614400
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-072",
+      "bucket": "exact_repeat",
+      "client_item": {
+        "name": "Santan Kara UHT",
+        "unit": "200 ml",
+        "quantity": 60,
+        "current_price": 9500
+      },
+      "offers": [
+        {
+          "product_name": "Kara Santan Kelapa",
+          "pack_description": "1L tetrapak",
+          "price": 42000
+        },
+        {
+          "product_name": "Kara Santan",
+          "pack_description": "36x200ml dus",
+          "price": 324000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-073",
+      "bucket": "exact_repeat",
+      "client_item": {
+        "name": "Air Mineral Aqua",
+        "unit": "600 ml",
+        "quantity": 240,
+        "current_price": 3200
+      },
+      "offers": [
+        {
+          "product_name": "Aqua Botol 600ml",
+          "pack_description": "dus isi 24 botol @ 600ml",
+          "price": 69600
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-074",
+      "bucket": "exact_repeat",
+      "client_item": {
+        "name": "Air Mineral Equil Sparkling",
+        "unit": "380 ml",
+        "quantity": 120,
+        "current_price": 19500
+      },
+      "offers": [
+        {
+          "product_name": "Equil Sparkling Water",
+          "pack_description": "24x380ml karton",
+          "price": 444000
+        },
+        {
+          "product_name": "Equil Natural Still Water",
+          "pack_description": "380ml botol",
+          "price": 18500
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-075",
+      "bucket": "exact_repeat",
+      "client_item": {
+        "name": "Coca-Cola Regular",
+        "unit": "330 ml",
+        "quantity": 120,
+        "current_price": 5500
+      },
+      "offers": [
+        {
+          "product_name": "Coca Cola Original Can",
+          "pack_description": "24x330ml dus",
+          "price": 124800
+        },
+        {
+          "product_name": "Coca-Cola Zero Sugar",
+          "pack_description": "330ml can",
+          "price": 5400
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-076",
+      "bucket": "paraphrase_repeat",
+      "client_item": {
+        "name": "Kintamani Arabica Coffee Whole Beans",
+        "unit": "1 kg",
+        "quantity": 15,
+        "current_price": 195000
+      },
+      "offers": [
+        {
+          "product_name": "Kintamani Arabica Specialty Beans",
+          "pack_description": "1 kg bag",
+          "price": 188000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-077",
+      "bucket": "paraphrase_repeat",
+      "client_item": {
+        "name": "Susu Oat Oatside Barista",
+        "unit": "1 L",
+        "quantity": 24,
+        "current_price": 38500
+      },
+      "offers": [
+        {
+          "product_name": "Oatside Barista Oat Milk",
+          "pack_description": "6x1L karton",
+          "price": 222000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-078",
+      "bucket": "paraphrase_repeat",
+      "client_item": {
+        "name": "Susu Segar Greenfields Full Cream",
+        "unit": "1 L",
+        "quantity": 30,
+        "current_price": 26500
+      },
+      "offers": [
+        {
+          "product_name": "Greenfields Fresh Milk",
+          "pack_description": "12x1L carton",
+          "price": 306000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-079",
+      "bucket": "paraphrase_repeat",
+      "client_item": {
+        "name": "Mentega Tawar Anchor",
+        "unit": "1 kg",
+        "quantity": 12,
+        "current_price": 168000
+      },
+      "offers": [
+        {
+          "product_name": "Anchor Unsalted Butter",
+          "pack_description": "blok 250g",
+          "price": 43500
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-080",
+      "bucket": "paraphrase_repeat",
+      "client_item": {
+        "name": "Minyak Zaitun Bertolli Extra Virgin",
+        "unit": "1 L",
+        "quantity": 8,
+        "current_price": 195000
+      },
+      "offers": [
+        {
+          "product_name": "Bertolli EVOO",
+          "pack_description": "500ml bottle",
+          "price": 102000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-081",
+      "bucket": "paraphrase_repeat",
+      "client_item": {
+        "name": "Migor Bimoli Special",
+        "unit": "1 L",
+        "quantity": 50,
+        "current_price": 18500
+      },
+      "offers": [
+        {
+          "product_name": "Minyak Goreng Bimoli Spesial",
+          "pack_description": "2L pouch",
+          "price": 35800
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-082",
+      "bucket": "paraphrase_repeat",
+      "client_item": {
+        "name": "Gulaku Premium White Sugar",
+        "unit": "1 kg",
+        "quantity": 40,
+        "current_price": 17500
+      },
+      "offers": [
+        {
+          "product_name": "Gulaku Gula Pasir Putih",
+          "pack_description": "1kg pack",
+          "price": 17000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-083",
+      "bucket": "paraphrase_repeat",
+      "client_item": {
+        "name": "Tepung Cakra Kembar Bogasari",
+        "unit": "1 kg",
+        "quantity": 30,
+        "current_price": 14500
+      },
+      "offers": [
+        {
+          "product_name": "Bogasari Cakra Kembar",
+          "pack_description": "25kg sack",
+          "price": 345000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-084",
+      "bucket": "paraphrase_repeat",
+      "client_item": {
+        "name": "Bango Sweet Soy Sauce",
+        "unit": "600 ml",
+        "quantity": 20,
+        "current_price": 27500
+      },
+      "offers": [
+        {
+          "product_name": "Bango Kecap Manis Refill",
+          "pack_description": "520ml pouch",
+          "price": 23000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-085",
+      "bucket": "paraphrase_repeat",
+      "client_item": {
+        "name": "Lee Kum Kee Panda Oyster Sauce",
+        "unit": "510 g",
+        "quantity": 15,
+        "current_price": 42000
+      },
+      "offers": [
+        {
+          "product_name": "LKK Panda Oyster Sauce",
+          "pack_description": "510g bottle",
+          "price": 40500
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-086",
+      "bucket": "paraphrase_repeat",
+      "client_item": {
+        "name": "Keju Anchor Mozzarella",
+        "unit": "1 kg",
+        "quantity": 10,
+        "current_price": 185000
+      },
+      "offers": [
+        {
+          "product_name": "Anchor Mozzarella Block",
+          "pack_description": "1 kg",
+          "price": 179000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-087",
+      "bucket": "paraphrase_repeat",
+      "client_item": {
+        "name": "Santan Kelapa Kara UHT",
+        "unit": "200 ml",
+        "quantity": 48,
+        "current_price": 9500
+      },
+      "offers": [
+        {
+          "product_name": "Kara Santan Kelapa",
+          "pack_description": "1L box",
+          "price": 42000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-088",
+      "bucket": "paraphrase_repeat",
+      "client_item": {
+        "name": "Monin Vanilla Flavor Syrup",
+        "unit": "700 ml",
+        "quantity": 10,
+        "current_price": 175000
+      },
+      "offers": [
+        {
+          "product_name": "Monin Vanilla Syrup",
+          "pack_description": "700ml bottle",
+          "price": 168000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-089",
+      "bucket": "paraphrase_repeat",
+      "client_item": {
+        "name": "Boneless Chicken Breast Fillet",
+        "unit": "1 kg",
+        "quantity": 25,
+        "current_price": 58000
+      },
+      "offers": [
+        {
+          "product_name": "Chicken Breast Fillet Skinless",
+          "pack_description": "1kg",
+          "price": 56000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-090",
+      "bucket": "paraphrase_repeat",
+      "client_item": {
+        "name": "Sunlight Lime Dishwashing Liquid",
+        "unit": "1 L",
+        "quantity": 18,
+        "current_price": 24000
+      },
+      "offers": [
+        {
+          "product_name": "Sunlight Professional Lime",
+          "pack_description": "5L jerrycan",
+          "price": 112000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-091",
+      "bucket": "hard_stress",
+      "client_item": {
+        "name": "Susu UHT Full Cream Greenfields",
+        "unit": "1 L",
+        "quantity": 24,
+        "current_price": 21000
+      },
+      "offers": [
+        {
+          "product_name": "Greenfields UHT Full Cream",
+          "pack_description": "1 dus",
+          "price": 240000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-092",
+      "bucket": "hard_stress",
+      "client_item": {
+        "name": "Minyak Goreng Tropical",
+        "unit": "1 L",
+        "quantity": 20,
+        "current_price": 18500
+      },
+      "offers": [
+        {
+          "product_name": "Minyak Goreng Tropical",
+          "pack_description": "jerigen 18 kg",
+          "price": 315000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-093",
+      "bucket": "hard_stress",
+      "client_item": {
+        "name": "Telur Ayam Negeri",
+        "unit": "1 kg",
+        "quantity": 30,
+        "current_price": 29000
+      },
+      "offers": [
+        {
+          "product_name": "Telur Ayam Negeri Segar",
+          "pack_description": "1 tray",
+          "price": 54000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-094",
+      "bucket": "hard_stress",
+      "client_item": {
+        "name": "Sabun Cuci Piring Sunlight",
+        "unit": "1 L",
+        "quantity": 15,
+        "current_price": 24000
+      },
+      "offers": [
+        {
+          "product_name": "Sunlight Professional Lime",
+          "pack_description": "1 galon",
+          "price": 92000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-095",
+      "bucket": "hard_stress",
+      "client_item": {
+        "name": "Keju Mozzarella Anchor",
+        "unit": "1 kg",
+        "quantity": 10,
+        "current_price": 185000
+      },
+      "offers": [
+        {
+          "product_name": "Anchor Mozzarella Shredded",
+          "pack_description": "pack 1 kg",
+          "price": 18500
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-096",
+      "bucket": "hard_stress",
+      "client_item": {
+        "name": "Oatside Barista Blend",
+        "unit": "1 L",
+        "quantity": 36,
+        "current_price": 38000
+      },
+      "offers": [
+        {
+          "product_name": "Oatside Barista Blend",
+          "pack_description": "1 L",
+          "price": 456000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-097",
+      "bucket": "hard_stress",
+      "client_item": {
+        "name": "Susu UHT Full Cream Diamond",
+        "unit": "1 L",
+        "quantity": 24,
+        "current_price": 20500
+      },
+      "offers": [
+        {
+          "product_name": "Diamond UHT Full Cream",
+          "pack_description": "1L carton",
+          "price": 210000
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-098",
+      "bucket": "hard_stress",
+      "client_item": {
+        "name": "Daun Kemangi Segar",
+        "unit": "1 kg",
+        "quantity": 5,
+        "current_price": 35000
+      },
+      "offers": [
+        {
+          "product_name": "Kemangi Fresh Lokal",
+          "pack_description": "1 ikat",
+          "price": 3500
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-099",
+      "bucket": "hard_stress",
+      "client_item": {
+        "name": "Paper Cup Hot 12oz Double Wall",
+        "unit": "1 pcs",
+        "quantity": 500,
+        "current_price": 850
+      },
+      "offers": [
+        {
+          "product_name": "Paper Cup Hot 8oz Double Wall",
+          "pack_description": "pack 50 pcs",
+          "price": 32500
+        }
+      ]
+    },
+    {
+      "item_id": "BENCH-100",
+      "bucket": "hard_stress",
+      "client_item": {
+        "name": "Kecap Manis Bango",
+        "unit": "600 ml",
+        "quantity": 12,
+        "current_price": 28000
+      },
+      "offers": [
+        {
+          "product_name": "Kecap Asin Bango",
+          "pack_description": "600 ml botol",
+          "price": 25000
+        }
+      ]
+    }
+  ]
+}

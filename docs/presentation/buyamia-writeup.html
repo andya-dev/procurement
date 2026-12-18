@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BUYAMIA — Like-for-Like Price Comparison Write-Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: 210mm 297mm; margin: 0; }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #232220;
+      font-family: "DM Sans", system-ui, sans-serif;
+      color: #161917;
+      font-size: 8.3pt;
+      line-height: 1.38;
+      font-feature-settings: "kern" 1, "liga" 1;
+    }
+    .page {
+      width: 210mm;
+      height: 297mm;
+      background: #FFFFFF;
+      margin: 0 auto 8mm auto;
+      padding: 11mm 14.5mm 9.5mm 14.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; margin-bottom: 0; }
+    @media print {
+      body { background: #FFFFFF; }
+      .page { margin: 0 !important; }
+    }
+    .serif { font-family: "Newsreader", Georgia, serif; }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 7.4pt; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .header-bar {
+      background: #F7F5F0;
+      margin: -11mm -14.5mm 0 -14.5mm;
+      padding: 8mm 14.5mm 5.5mm 14.5mm;
+      border-bottom: 1.5px solid #161917;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2px;
+      font-size: 7.4pt;
+      color: #57534E;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #161917;
+    }
+    .brand-sq { width: 8px; height: 8px; background: #0D4A42; display: inline-block; }
+    h1 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 18pt;
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: 2px 0 3px 0;
+      color: #161917;
+    }
+    .meta-row {
+      display: flex;
+      gap: 16px;
+      font-size: 7.8pt;
+      color: #57534E;
+    }
+    .meta-row strong { color: #161917; }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid #D8D3C8;
+      padding: 5.5px 0;
+      margin-top: 2px;
+    }
+    .kpi { padding: 0 8px; border-right: 1px solid #E2DDD2; }
+    .kpi:first-child { padding-left: 0; }
+    .kpi:last-child { border-right: none; padding-right: 0; }
+    .kpi-label { font-size: 6.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #57534E; }
+    .kpi-val { font-family: "Newsreader", Georgia, serif; font-size: 14.2pt; line-height: 1.1; color: #0D4A42; margin-top: 1px; }
+    .kpi-sub { font-size: 6.9pt; color: #57534E; }
+    h2 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 11.4pt;
+      font-weight: 600;
+      color: #161917;
+      margin: 8.5px 0 4px 0;
+      padding-bottom: 2px;
+      border-bottom: 1px solid #161917;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    h2 span.sec-tag {
+      font-family: "DM Sans", sans-serif;
+      font-size: 6.8pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #0D4A42;
+    }
+    p { margin: 0 0 4px 0; color: #2B2A28; }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9.5px;
+      margin-top: 4px;
+    }
+    .box {
+      background: #F7F5F0;
+      border: 1px solid #DDD8CC;
+      padding: 7px 9px;
+    }
+    .box-accent {
+      background: #F2F7F5;
+      border: 1px solid #0D4A42;
+      padding: 7px 9px;
+    }
+    .box-gold {
+      background: #FBF8F1;
+      border: 1px solid #B57B24;
+      padding: 6.5px 9px;
+    }
+    .box-title {
+      font-size: 7pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+    ul { margin: 0; padding-left: 12px; }
+    li { margin-bottom: 2.8px; color: #2B2A28; }
+    li:last-child { margin-bottom: 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 4px;
+      font-size: 7.4pt;
+    }
+    thead th {
+      border-top: 1.5px solid #161917;
+      border-bottom: 1px solid #161917;
+      padding: 4px 4.5px;
+      text-align: left;
+      font-size: 6.4pt;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #57534E;
+    }
+    tbody td {
+      border-bottom: 1px solid #E5E0D6;
+      padding: 4px 4.5px;
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: 1.5px solid #161917; }
+    .nowrap { white-space: nowrap; }
+    tr.hi-green { background: #E9F3EE; }
+    tr.hi-gold { background: #FCF7EB; }
+    tr.hi-rust { background: #FAF0ED; }
+    .tr { text-align: right; }
+    .tc { text-align: center; }
+    .c-forest { color: #0D4A42; font-weight: 700; }
+    .c-rust { color: #B8422B; font-weight: 700; }
+    .c-ochre { color: #9A6316; font-weight: 700; }
+    .c-muted { color: #57534E; }
+    .badge {
+      display: inline-block;
+      font-size: 6.2pt;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 1px 5px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .b-green { background: #0D4A42; color: #FFFFFF; }
+    .b-gold { background: #9A6316; color: #FFFFFF; }
+    .b-muted { background: #E5E0D6; color: #44403C; }
+    .footnote {
+      margin-top: 4px;
+      font-size: 6.95pt;
+      line-height: 1.35;
+      color: #57534E;
+    }
+    .callout {
+      border-left: 2.5px solid #161917;
+      background: #F7F5F0;
+      padding: 6px 9.5px;
+      margin-top: 8px;
+      font-size: 7.95pt;
+      line-height: 1.38;
+    }
+    .econ-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-top: 4.5px;
+    }
+    .econ-card {
+      border: 1px solid #D8D3C8;
+      background: #F7F5F0;
+      padding: 7px 9px;
+    }
+    .econ-card.best {
+      border: 1.5px solid #0D4A42;
+      background: #EEF6F2;
+    }
+    .econ-head { font-size: 6.6pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #57534E; }
+    .econ-num { font-family: "Newsreader", Georgia, serif; font-size: 13.4pt; color: #161917; margin: 1.5px 0; }
+    .econ-card.best .econ-num { color: #0D4A42; }
+    .econ-desc { font-size: 7.45pt; color: #57534E; line-height: 1.36; }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8.5px;
+      margin-top: 4.5px;
+    }
+    .step-card {
+      border-top: 2px solid #0D4A42;
+      background: #F7F5F0;
+      padding: 7px 9px;
+    }
+    .step-title { font-size: 8.1pt; font-weight: 700; color: #161917; margin-bottom: 2px; }
+    .step-body { font-size: 7.7pt; color: #44403C; line-height: 1.37; }
+    .proof-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 5.5px;
+    }
+    .proof-item {
+      background: #F7F5F0;
+      border-left: 2.5px solid #0D4A42;
+      padding: 5.5px 8.5px;
+      font-size: 7.7pt;
+      line-height: 1.37;
+    }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #D8D3C8;
+      padding-top: 4.5px;
+      font-size: 7.2pt;
+      color: #57534E;
+    }
+    .page-2 { padding: 9.5mm 14.5mm 8mm 14.5mm; font-size: 8.05pt; line-height: 1.33; }
+    .page-2 h2 { margin: 6.5px 0 3px 0; font-size: 11pt; }
+    .page-2 p { margin: 0 0 3px 0; }
+    .page-2 table { margin-top: 3px; font-size: 7.25pt; }
+    .page-2 thead th { padding: 3px 4.5px; }
+    .page-2 tbody td { padding: 3px 4.5px; }
+    .page-2 .proof-grid { gap: 6.5px; margin-top: 4px; }
+    .page-2 .proof-item { padding: 4.5px 8px; font-size: 7.45pt; line-height: 1.32; }
+    .page-2 .econ-grid { gap: 7.5px; margin-top: 3.5px; }
+    .page-2 .econ-card { padding: 5.5px 8px; }
+    .page-2 .econ-num { font-size: 12.6pt; margin: 1px 0; }
+    .page-2 .econ-desc { font-size: 7.25pt; line-height: 1.30; }
+    .page-2 .two-col { gap: 8px; margin-top: 3px; }
+    .page-2 .box { padding: 5.5px 8.5px; }
+    .page-2 li { margin-bottom: 2px; }
+    .page-2 .steps-grid { gap: 6.5px; margin-top: 3.5px; }
+    .page-2 .step-card { padding: 5.5px 8px; }
+    .page-2 .step-title { font-size: 7.85pt; margin-bottom: 1.5px; }
+    .page-2 .step-body { font-size: 7.4pt; line-height: 1.32; }
+    .page-2 .callout { margin-top: 5.5px; padding: 5px 8.5px; font-size: 7.55pt; line-height: 1.32; }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       PAGE 1 — DESIGN (RULES VS. MODELS) & LLM COMPARISON / CHOICE
+       ========================================================================= -->
+  <section class="page">
+    <div>
+      <div class="header-bar">
+        <div class="header-top">
+          <span class="brand"><span class="brand-sq"></span>Buyamia · Engineering Write-Up</span>
+          <span>Senior AI Engineer Assessment · Strictly 2 Pages</span>
+        </div>
+        <h1>Like-for-Like Price Comparison Service</h1>
+        <div class="meta-row">
+          <span><strong>Candidate:</strong> Naufal Andya Faiz</span>
+          <span><strong>Prepared for:</strong> Wayne Thompson, Founder &amp; CEO</span>
+          <span><strong>Date:</strong> December 2026</span>
+        </div>
+      </div>
+
+      <div class="kpi-strip tabular">
+        <div class="kpi">
+          <div class="kpi-label">Answer Keys (15)</div>
+          <div class="kpi-val">15 / 15</div>
+          <div class="kpi-sub">100% exact (+15 blind audited)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Silent Guesses</div>
+          <div class="kpi-val" style="color:#161917;">0</div>
+          <div class="kpi-sub">All unclear packs → unsure + null</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Live LLM Speed</div>
+          <div class="kpi-val">601 ms</div>
+          <div class="kpi-sub">2–4 ms repeat · 125 ms reworded</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">100-Item Blended Cost</div>
+          <div class="kpi-val" style="color:#9A6316;">$0.0138</div>
+          <div class="kpi-sub">Rp 220 now ($0.0037 on Luna)</div>
+        </div>
+      </div>
+
+      <h2>
+        1. System Design: Where Rules End and Where Models Begin
+        <span class="sec-tag">Zero Silent Guessing</span>
+      </h2>
+      <p>
+        In hospitality purchasing, a confident wrong answer costs real money—guessing that <em>"1 dus"</em> holds 12 bottles when it holds 24, or treating a 620 ml sharing beer as equivalent to a 330 ml single-serve bottle, breaks buyer trust. Our API (<span class="mono">POST /v1/check</span>) separates <strong>deterministic rules</strong> from <strong>AI models</strong>:
+      </p>
+
+      <div class="two-col">
+        <div class="box">
+          <div class="box-title" style="color:#161917;">Deterministic Code (Rules) — 0% Hallucination</div>
+          <ul>
+            <li><strong>Indonesian Pack &amp; Unit Parser:</strong> Parses <span class="mono">per liter</span>, <span class="mono">per gram</span>, <span class="mono">ons</span> (100 g), <span class="mono">lusin</span> (12), <span class="mono">rim</span> (500), <span class="mono">tray 30</span>, <span class="mono">karton isi 150 roll</span>, <span class="mono">dus isi 12 botol</span>, <span class="mono">krat isi 12</span>, <span class="mono">jerigen 6 L</span>, <span class="mono">galon 5.7 kg / 19 L</span>; keeps glassware volume separate from count and prevents double-counting (<span class="mono">box 50×3 gr</span>).</li>
+            <li><strong>Exact Rupiah Math (<span class="mono">Decimal</span>):</strong> Converts every valid offer to the client's unit with zero rounding drift, computes IDR &amp; % deltas, and supports missing baselines (Case #18 <em>Creamer Max</em>).</li>
+            <li><strong>Safety Guardrails &amp; Zero-Guess Veto:</strong> Rejects single-serve beverage mismatches (#9–#10), flags 10× supplier typos (#27) and client pack errors (#19), and overrides even an LLM <span class="mono">yes</span> to <span class="mono">unsure + null</span> + <strong>1 clear question</strong> whenever units cannot convert cleanly (#21 <em>eggs tray 30 vs. kg</em>).</li>
+          </ul>
+        </div>
+
+        <div class="box-accent">
+          <div class="box-title" style="color:#0D4A42;">Models — Product Meaning &amp; Bilingual Only</div>
+          <ul>
+            <li><strong>Exact Memory (L1 · Redis + PostgreSQL):</strong> Reuses exact past checks &amp; staff-confirmed answers in <strong>2–4 ms at $0</strong> (~50% repeat traffic).</li>
+            <li><strong>Smart Rewording Search (L2 · Local Qdrant):</strong> Catches reworded quotes (<em>"Vanili cair Red Bell"</em> ↔ <em>"Red Bell Essence"</em>) via local <span class="mono">bge-m3</span> + a tiny <strong>4 MB fine-tuned layer</strong> (1.5 s training, <strong>125 ms at $0</strong>, ~20% traffic). Drops look-alike mistakes (<em>Breast vs. Thigh</em>, <em>Sweet vs. Salty Soy</em>) from <strong>46.7% → 0.0%</strong> while keeping <strong>10/10</strong> real matches. Also matches catalogs to buyer requests (<em>Honey ↔ Madu</em>) with zero category tags.</li>
+            <li><strong>Cloud LLM Judge (~30% Brand-New Only):</strong> Answers strictly <em>"same underlying product?"</em> in JSON—never math—and saves verified answers into L1 + L2.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>
+        2. LLM Comparison: Tested Models, What We Use Now &amp; Best Choice
+        <span class="sec-tag">Accuracy · Cost · Speed</span>
+      </h2>
+      <p>
+        We evaluated <strong>five LLMs</strong> (cloud APIs and local Ollama models on our laptop RTX 4050 6 GB) behind the exact same rules and guardrails on <strong>Buyamia's official 30-case file</strong> (15 answer keys):
+      </p>
+
+      <table class="tabular">
+        <thead>
+          <tr>
+            <th style="width:21%;">LLM Evaluated</th>
+            <th style="width:14%;">Status</th>
+            <th class="tc" style="width:11%;">Answer Keys</th>
+            <th class="tc" style="width:9%;">p50 Speed</th>
+            <th class="tr" style="width:15%;">30 / 100 Cold</th>
+            <th style="width:30%;">Trade-Off (Accuracy · Cost · Speed)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="hi-green">
+            <td class="c-forest nowrap">gemini-3.5-flash-lite</td>
+            <td><span class="badge b-green">Used Now</span></td>
+            <td class="tc c-forest nowrap">15/15 (100%)</td>
+            <td class="tc mono c-forest nowrap">601 ms</td>
+            <td class="tr mono c-forest nowrap">$0.014 / $0.031–0.046</td>
+            <td><strong>Verified live default:</strong> 100% EN↔ID accuracy, strict JSON, fast, zero GPU ops ($0.30/$2.50 per 1M).</td>
+          </tr>
+          <tr class="hi-gold">
+            <td class="c-ochre nowrap">OpenAI GPT-6 Luna</td>
+            <td><span class="badge b-gold">Best Cost</span></td>
+            <td class="tc c-ochre nowrap">15/15 (est.)*</td>
+            <td class="tc mono c-ochre nowrap">~0.8–1.0 s*</td>
+            <td class="tr mono c-ochre nowrap">$0.004 / $0.009–0.013</td>
+            <td><strong>~3.7× cheaper</strong> ($0.10/$0.50 per 1M); ~130–155 tok/s (<span class="mono">reasoning=none</span>). Wired via 1 config flag.</td>
+          </tr>
+          <tr>
+            <td class="nowrap"><strong>gemini-3.5-flash</strong></td>
+            <td><span class="badge b-muted">Backup</span></td>
+            <td class="tc c-forest nowrap">15/15 (100%)**</td>
+            <td class="tc mono nowrap">~1.2 s</td>
+            <td class="tr mono nowrap">~$0.06 / ~$0.20</td>
+            <td>4–5× costlier ($1.50/$9.00); 0 escalations needed once rules own math.</td>
+          </tr>
+          <tr>
+            <td class="nowrap"><strong>qwen2.5:7b</strong> <span class="c-muted">(local)</span></td>
+            <td><span class="badge b-muted">Local Test</span></td>
+            <td class="tc c-rust nowrap">4/15 (26.7%)</td>
+            <td class="tc mono nowrap">2,339 ms</td>
+            <td class="tr mono nowrap">$0.00 API</td>
+            <td>Understood Indonesian, but rejected 11/15 valid matches over pack diffs (prompt tuning hit 14/15 at 3.4 s—too slow).</td>
+          </tr>
+          <tr class="hi-rust">
+            <td class="c-rust nowrap">llama3.2:3b <span style="font-weight:400;">(local)</span></td>
+            <td><span class="badge b-muted">Local Test</span></td>
+            <td class="tc c-rust nowrap">3/15 (20.0%)</td>
+            <td class="tc mono nowrap">861 ms</td>
+            <td class="tr mono nowrap">$0.00 API</td>
+            <td>Fast locally, but failed basic Indonesian ↔ English terms (<em>Vanili cair</em>, <em>Garpu kayu</em>, <em>Cabai rawit</em>).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="two-col" style="margin-top:6px;">
+        <div class="box-accent" style="padding:6px 8.5px;">
+          <div class="box-title" style="color:#0D4A42;">What We Run Today (Live &amp; Proven)</div>
+          <div style="font-size:7.6pt; line-height:1.35;">
+            <strong><span class="mono">gemini-3.5-flash-lite</span> + Rules + Redis L1 + Local <span class="mono">bge-m3</span> L2.</strong> Proven 15/15 live at 601 ms. Local <span class="mono">bge-m3</span> runs in 42.5 ms (125 ms E2E) at $0 vs. 374 ms for Cloud embeddings, keeping ~70% of traffic off paid LLM calls.
+          </div>
+        </div>
+        <div class="box-gold" style="padding:6px 8.5px;">
+          <div class="box-title" style="color:#9A6316;">Best Choice for Production Scale</div>
+          <div style="font-size:7.6pt; line-height:1.35;">
+            Keep the exact same hybrid engine and A/B test <strong><span class="mono">OpenAI GPT-6 Luna</span></strong> on a paid tier (1 config switch). If it matches Gemini's 100% accuracy, blended cost drops <strong>~3.7×</strong> (Rp 220 → Rp 59 / 100 items); otherwise Gemini stays default.
+          </div>
+        </div>
+      </div>
+
+      <div class="footnote">
+        *Estimated parity behind the same rules/guardrails (not live-run due to OpenAI billing/free-tier limits during evaluation); speed derived from Artificial Analysis (~130–155 tok/s at <span class="mono">reasoning=none</span> for our ~90-token JSON) at official Dec 2026 rates. **Backup model runs only when the default model is unsure (0 times needed).
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>BUYAMIA Senior AI Engineer Assessment · Engineering Write-Up</span>
+      <span class="tabular">Page 1 of 2</span>
+    </div>
+  </section>
+
+  <section class="page page-2">
+    <div>
+      <h2 style="margin-top:0;">
+        3. Current System Results on Buyamia's 30-Case Sample File
+        <span class="sec-tag">Live Verified · Zero Hardcoding</span>
+      </h2>
+      <p>
+        Live evaluation of our <strong>current system</strong> on all <strong>30 official cases</strong> (15 answer keys + 15 blind even cases audited manually), compared side-by-side against running the exact same LLM <em>without</em> our rules:
+      </p>
+
+      <table class="tabular">
+        <thead>
+          <tr>
+            <th style="width:36%;">Setup Tested on Official 30-Case File</th>
+            <th class="tc" style="width:12%;">Answer Keys</th>
+            <th class="tc" style="width:11%;">Price Exact</th>
+            <th class="tc" style="width:11%;">All Correct</th>
+            <th class="tc" style="width:11%;">Blind (15)</th>
+            <th class="tc" style="width:8%;">Guesses</th>
+            <th class="tr" style="width:11%;">30-Case Cost</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="hi-green">
+            <td class="c-forest">Current System ★ <span style="font-weight:400;">(Rules + Cache + Gemini Flash-Lite)</span></td>
+            <td class="tc c-forest nowrap">15/15 (100%)</td>
+            <td class="tc c-forest nowrap">15/15 (100%)</td>
+            <td class="tc c-forest nowrap">15/15 (100%)</td>
+            <td class="tc c-forest nowrap">15/15 Audited</td>
+            <td class="tc c-forest nowrap">0</td>
+            <td class="tr mono c-forest nowrap">$0.0140</td>
+          </tr>
+          <tr class="hi-rust">
+            <td class="c-rust">Comparison: Raw Gemini Flash-Lite <span style="font-weight:400;">(No Rules)</span></td>
+            <td class="tc c-rust nowrap">14/15 (93.3%)</td>
+            <td class="tc c-rust nowrap">14/15 (93.3%)</td>
+            <td class="tc c-rust nowrap">14/15 (93.3%)</td>
+            <td class="tc c-muted nowrap">Missed #9</td>
+            <td class="tc nowrap">0</td>
+            <td class="tr mono nowrap">$0.0160</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="proof-grid">
+        <div class="proof-item">
+          <strong>Exact Unit &amp; Pack Conversions:</strong> Matched <span class="mono">55 ml</span> vs. <span class="mono">per liter</span> (Case #1, Rp 7,000, -21.4%), <span class="mono">80 gr</span> vs. <span class="mono">per gram</span> (#3), <span class="mono">150 roll</span> carton (#7), <span class="mono">per ons</span> (#26), and <span class="mono">dozen</span> glassware (#28).
+        </div>
+        <div class="proof-item">
+          <strong>Hard Rejections &amp; Typo Catches:</strong> Rejected single-serve beer <span class="mono">330 vs 620 ml</span> (#9, where raw LLM failed) and <span class="mono">can vs PET</span> (#10); flagged 10× typos on <em>Cabai rawit</em> (#27) &amp; <em>Pen</em> (#4) with a clear confirmation question.
+        </div>
+        <div class="proof-item">
+          <strong>Zero Silent Guesses:</strong> Returned <span class="mono">unsure</span> + 1 clear question on <em>Eggs tray 30 vs kg</em> (#21, <span class="mono">null</span> price), <em>19 L gallon brand deposit</em> (#23), <em>Coffee capsule</em> -99.1% (#19), and <em>Rice variety</em> (#25).
+        </div>
+        <div class="proof-item">
+          <strong>Reliability &amp; Backend Stack:</strong> <strong>12/12 outage tests PASS</strong> (zero crashes if Redis/Qdrant/LLM fail). <strong>Python FastAPI</strong> is our Day-1 pick (164 req/s warm); 30/30 identical parity also verified on optional Go and Rust engines.
+        </div>
+      </div>
+
+      <h2>
+        4. Cost &amp; Time to Check 100 Items (Avg / Hit &amp; Monthly Spend)
+        <span class="sec-tag">Current vs. Best Cost Option</span>
+      </h2>
+      <p>
+        Measured from our 30-case runs (~87 LLM calls per 100 brand-new items; ~13 solved by rules alone) at official Dec 2026 paid API rates:
+      </p>
+
+      <div class="econ-grid tabular">
+        <div class="econ-card">
+          <div class="econ-head">100 Cold (Brand-New) Items</div>
+          <div class="econ-num">$0.031 – $0.046</div>
+          <div class="econ-desc">
+            <strong>Avg / hit:</strong> <strong>$0.00031–0.00046</strong> (Rp 5.0–7.5) · Luna: $0.00009–0.00013.<br />
+            <strong>Time:</strong> <strong>~16–20 s</strong> total (async batch, 6–10 concurrent).
+          </div>
+        </div>
+        <div class="econ-card best">
+          <div class="econ-head" style="color:#0D4A42;">100 Live Blended Items ★</div>
+          <div class="econ-num">$0.0138 (Rp 220)</div>
+          <div class="econ-desc">
+            <strong>Avg / hit:</strong> <strong>$0.000138 (Rp 2.20)</strong> · Luna: <strong>$0.000037 (Rp 0.59)</strong>.<br />
+            <strong>Time:</strong> <strong>~4–6 s</strong> (50% L1 + 20% L2 + 30% LLM).
+          </div>
+        </div>
+        <div class="econ-card">
+          <div class="econ-head">100 Warm Repeat Items</div>
+          <div class="econ-num">$0.00 (Rp 0)</div>
+          <div class="econ-desc">
+            <strong>Avg / hit:</strong> <strong>$0.00 (Rp 0)</strong> — 100% answered from Redis + PostgreSQL.<br />
+            <strong>Time:</strong> <strong>~0.5–1.3 s</strong> total (2–4 ms / check).
+          </div>
+        </div>
+      </div>
+
+      <table class="tabular" style="margin-top:5px;">
+        <thead>
+          <tr>
+            <th style="width:30%;">Monthly Volume (Live Blended)</th>
+            <th class="tc" style="width:17%;">Avg / Hit (Gemini)</th>
+            <th class="tr" style="width:18%;">Cost / Month (Now)</th>
+            <th class="tc" style="width:17%;">Avg / Hit (Luna)</th>
+            <th class="tr" style="width:18%;">Cost / Month (Luna)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>10,000 checks / month</strong></td>
+            <td class="tc mono nowrap">$0.000138 (Rp 2.2)</td>
+            <td class="tr mono nowrap"><strong>$1.38</strong> (Rp 22k)</td>
+            <td class="tc mono c-forest nowrap">$0.000037 (Rp 0.59)</td>
+            <td class="tr mono c-forest nowrap">$0.37 (Rp 6k)</td>
+          </tr>
+          <tr>
+            <td><strong>100,000 checks / month</strong></td>
+            <td class="tc mono nowrap">$0.000138 (Rp 2.2)</td>
+            <td class="tr mono nowrap"><strong>$13.80</strong> (Rp 220k)</td>
+            <td class="tc mono c-forest nowrap">$0.000037 (Rp 0.59)</td>
+            <td class="tr mono c-forest nowrap">$3.71 (Rp 59k)</td>
+          </tr>
+          <tr class="hi-green">
+            <td><strong>1,000,000 checks / month</strong></td>
+            <td class="tc mono nowrap">$0.000138 (Rp 2.2)</td>
+            <td class="tr mono nowrap"><strong>$138.00</strong> (Rp 2.20M)</td>
+            <td class="tc mono c-forest nowrap">$0.000037 (Rp 0.59)</td>
+            <td class="tr mono c-forest nowrap">$37.05 (Rp 593k)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>
+        5. What It Gets Wrong &amp; Known Limitations
+        <span class="sec-tag">Honest Boundaries</span>
+      </h2>
+      <div class="two-col">
+        <div class="box">
+          <ul>
+            <li><strong>Incompatible Units (<span class="mono">Count vs. Weight</span>, <span class="mono">Weight vs. Volume</span>):</strong> Items like <em>Chicken eggs (tray 30 vs. kg)</em> or <em>Cooking oil (18 kg vs. 1 L)</em> intentionally return <span class="mono">unsure + null</span> instead of guessing egg weight or oil density—safe, but requires one staff answer per item family.</li>
+            <li><strong>Unstated Brand Flexibility:</strong> When a buyer writes a generic item (Case #23 <em>Mineral water 19 L</em>) or a habit brand they would gladly swap, our brand guard asks once (<span class="mono">unsure</span>) instead of silently approving a swap.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <ul>
+            <li><strong>Unseen Local Slang &amp; API Outages:</strong> First-time regional shorthand (<em>"1 ball"</em>, <em>"1 kodi"</em> without count) falls back to the LLM or a staff question—never a silent guess. Without valid API keys or under throttling, new items degrade safely to <span class="mono">unsure</span> (zero crashes).</li>
+            <li><strong>Small Sample Size (30 Cases):</strong> Passing 15/15 answer keys + 15/15 audited blind cases validates the core rules, but 30 items cannot cover every hotel/restaurant edge case; ongoing shadow testing on real order history is needed to catch drift.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>
+        6. What I Would Do Next
+        <span class="sec-tag">Pragmatic Roadmap</span>
+      </h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-title">1 · Shadow-Audit Historical Buyamia Orders</div>
+          <div class="step-body">
+            Run Python FastAPI in shadow mode on thousands of past hotel invoices before turning on auto-awarding, tracking <strong>false <span class="mono">"yes"</span> matches</strong> as our #1 financial safety metric and adding opt-in density tables (e.g., palm oil <span class="mono">0.92 kg/L</span>) only where buyers approve them.
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-title">2 · Continuous <span class="mono">bge-m3</span> Tuning on Multi-Year Data</div>
+          <div class="step-body">
+            As months and years of confirmed matches &amp; rejections grow in PostgreSQL (via API/portal), retrain our <strong>4 MB <span class="mono">bge-m3</span> layer</strong> so local $0 search absorbs more quotes—cutting paid LLM calls from ~30% toward <strong>&lt; 10%</strong>, shipping only if updates pass <strong>100%</strong> on a hidden safety test.
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-title">3 · Master Product Catalog (0.2 ms at $0)</div>
+          <div class="step-body">
+            Map recurring supplier offers to a single Buyamia Master Product ID (replacing pairwise checks with a canonical SKU graph) so repeat cross-hotel matches resolve via an instant <strong>0.2 ms database lookup</strong>—cutting LLM calls to zero on known catalog items.
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-title">4 · Product Photo Matching for Visual Items</div>
+          <div class="step-body">
+            Enable visual matching (vector slot already built in Qdrant) for non-F&amp;B supplies, tableware, linens, and hotel amenities where text descriptions alone cannot confirm whether two offers are the same product.
+          </div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Reproduce &amp; Live Demo:</strong> Run <span class="mono">make run</span> to start the API and Buyer/Seller workspace (<span class="mono">http://localhost:8010</span>) preloaded with all 30 official cases (+ 70 hospitality items). Full evaluation CSVs, JSON logs, and scripts live in <span class="mono">final-test/</span> and <span class="mono">final-arch/</span>.
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Naufal Andya Faiz · BUYAMIA Senior AI Engineer Assessment (December 2026)</span>
+      <span class="tabular">Page 2 of 2</span>
+    </div>
+  </section>
+
+</body>
+</html>
