@@ -1,12 +1,11 @@
 # Like-for-Like Price Check API & Procurement Workbench
 
-**B2B hospitality procurement price-comparison engine** for normalizing Indonesian and English supplier quotes against client baseline items using **deterministic Indonesian unit/pack parsing**, **exact `Decimal` financial math**, a **Zero-Silent-Guess policy veto**, a **tiered semantic AI funnel (`P0 → P3`)**, **PostgreSQL 16 ACID auditability**, and a **live Buyer / Seller / HITL Web Workbench**.
+**B2B hospitality procurement price-comparison engine** for normalizing Indonesian and English supplier quotes against client baseline items using **deterministic Indonesian unit/pack parsing**, **exact `Decimal` financial math**, a **Zero-Silent-Guess policy veto**, **Redis L1 + local `bge-m3` (4 MB fine-tuned contrastive layer) → Qdrant L2 semantic matching**, **PostgreSQL 16 ACID auditability**, and a **live `/check` Evaluator UI + Buyer/Seller Web Workbench**.
 
 | Document | Purpose |
 | :--- | :--- |
 | **[BUYAMIA-WriteUp.pdf](BUYAMIA-WriteUp.pdf)** · [WRITEUP.md](WRITEUP.md) | 2-page engineering write-up (system design, LLM comparison, 30-case results, 100-item cost & roadmap) |
-| **[BUYAMIA-Official-30-Results.pdf](BUYAMIA-Official-30-Results.pdf)** · [OFFICIAL-30-CASES-REPORT.md](final-test/OFFICIAL-30-CASES-REPORT.md) | 30-case sample evaluation table PDF & CSV/JSON (**`15/15` Answer Keys Exact** + `15/15` Blind audited) |
-| **[BENCHMARK-OFFICIAL-3X4-SUMMARY-AND-RANKING.md](final-test/BENCHMARK-OFFICIAL-3X4-SUMMARY-AND-RANKING.md)** | 30-case 3×4 benchmark summary & rankings (+ [Factorial](final-test/BENCHMARK-OFFICIAL-FACTORIAL-3X4-REPORT.md) & [A/B/C](final-test/BENCHMARK-OFFICIAL-ABC-REPORT.md)) |
+| **[BUYAMIA-Official-30-Results.pdf](BUYAMIA-Official-30-Results.pdf)** · [official_30_results.csv](final-test/official_30_results.csv) | 30-case sample evaluation table PDF & raw CSV/JSON (**`15/15` Answer Keys Exact** + `15/15` Blind audited) |
 | **[BUYAMIA-Technical-Presentation.pdf](BUYAMIA-Technical-Presentation.pdf)** | 12-slide A4 Landscape technical presentation deck |
 
 ---
@@ -137,26 +136,32 @@ Run `make help` at any time to display all targets:
 
 ---
 
-## System Architecture
+## Final System Architecture (`Rules + Redis L1 + Local bge-m3 Qdrant L2 + Cloud LLM`)
 
 ```mermaid
 flowchart LR
-    UI["Buyer / Seller / HITL Workbench\nhttp://localhost:8010"] --> RTR["Traffic Router (:8010)\nDirect · Canary · Shadow Compare"]
+    UI["/check Batch Evaluator & Web Workbench\nhttp://localhost:8010/check · :8010"] --> RTR["Traffic Router (:8010)\nDirect · Canary · Shadow Compare\n+ Dual Qdrant bge-m3 Catalog Matcher"]
     RTR --> A["Option A (:8001)\nPython 3.13 + FastAPI"]
     RTR --> B["Option B (:8002)\nRust 1.100 + Actix-web 4"]
     RTR --> C["Option C (:8003)\nGo 1.27 + Fiber v3"]
-    A & B & C --> CORE["1. Indonesian Unit AST & Exact Decimal Math\n2. 0-Token Fast Path & Redis L1 Singleflight\n3. Optional Qdrant L2 Semantic Cache (P2)\n4. Batched Gemini 3.5-Flash-Lite + Zero-Guess Veto"]
-    CORE --> PG["PostgreSQL 16 ACID Audit\n+ HITL Clarification Flywheel"]
+    A & B & C --> RULES["Gate 1: Indonesian Unit Parser\n+ Exact Decimal Math + Safety Guardrails\n(0% Math Hallucination · < 2 ms · $0)"]
+    RULES --> L1["Gate 2: Exact Memory (L1)\nRedis 7 + PostgreSQL 16 HITL\n(~50% repeat traffic · 2–4 ms · $0)"]
+    L1 -- "L1 MISS" --> L2["Gate 3: Local Semantic Cache (L2)\nOllama bge-m3 + 4 MB Fine-Tuned Layer -> Qdrant\n(~20% reworded · 125 ms · $0 · 0% trap FPR)"]
+    L2 -- "L2 MISS" --> LLM["Gate 4: Cloud LLM Judge (~30% Novel)\ngemini-3.5-flash-lite (601 ms · 15/15)\n(Provider-agnostic: GPT-6 Luna ready)"]
+    LLM --> VETO["Zero-Silent-Guess Veto\n+ PostgreSQL 16 ACID Audit & Cache Writeback"]
 ```
 
-### Core Guarantees
-1. **Zero Silent Guessing:** Ambiguous packs (`1 dus`, `1 tray`, `1 pack` without inner quantity) and cross-dimension pairs (`kg` vs `liter` without verified density) **never** produce a guessed price (`converted_price_idr: null`, `match: "unsure"`, `flags: ["unit_mismatch"]`, and **strictly 1 clear question**).
-2. **Deterministic Financial Math:** All price conversions run in exact `Decimal` (`ROUND_HALF_UP`) with anomaly guards for `Rp 0`, missing-zero typos (`<= -60%`), and 12×/24× carton confusion (`>= +300%`).
-3. **Dynamic Architecture Profiles (`X-Arch-Profile` Header):**
-   - `P1_HYBRID_L1` *(Default Production)* — Deterministic Fast Path + Redis L1 + Batched `gemini-3.5-flash-lite`. Cost: **`O((1 - α)U)`** cold, **`O(1)` (`$0`)** warm.
-   - `P2_HYBRID_L1_L2` — Adds Cloud `gemini-embedding-001` → **Qdrant Named Multi-Vectors** (`text_dense` 768d + `image_dense` 512d `on_disk` + `lexical_sparse` IDF) with **`is_tenant: true`** HNSW & **INT8 quantization** (`cosine >= 0.93`). Cost: **`O(K)`** cold (`K <= (1 - α)U`), **`O(1)`** warm.
-   - `P3_CLOUD_CASCADE` — Adds Tier-2 `gemini-3.5-flash` escalation when Tier-1 confidence `< 0.85`.
-   - `P0_NAIVE_CLOUD` — Uncached baseline for ablation comparison. Cost: `O(N)` forever.
+### Core Guarantees & Local `bge-m3` Fine-Tuned Layer
+1. **Zero Silent Guessing:** Ambiguous packs (`1 dus`, `1 tray`, `1 pack` without inner quantity) and incompatible dimensions (`tray 30` vs `per kg` without verified weight) **never** return a guessed price (`converted_price_idr: null`, `match: "unsure"`, `flags: ["unit_mismatch"]`, and **strictly 1 clear question**).
+2. **Deterministic Financial Math & Safety Guardrails:** Exact `Decimal` conversions (`ROUND_HALF_UP`), single-serve beverage format guards (`330 ml vs 620 ml`, `can vs PET`), returnable 19 L water gallon brand-deposit guards, and `10×` missing-zero typo detection.
+3. **Local `bge-m3` + 4 MB Contrastive Fine-Tuned Adapter → Qdrant (`$0` Marginal Cost):**
+   - **L2 Paraphrase Cache (`/v1/check`):** Freezes multilingual `bge-m3` (`1024d`, running locally via Ollama) and projects through our `4 MB` contrastive adapter (`final-arch/models/bge_m3_contrastive_adapter_rtx4050.pt`, trained in `1.5 s`). Catches bilingual rewordings (`"Vanili cair Red Bell"` ↔ `"Red Bell Essence"`) in **`125 ms` at `$0`** (vs. `374 ms` for cloud embeddings) while cutting look-alike trap false positives (*Chicken Breast vs. Thigh*, *Sweet vs. Salty Soy*, *Beer 330 ml vs. 620 ml*) from **`46.7% → 0.0%` (`15/15` blocked)** and preserving **`10/10 (100%)`** real paraphrase recall.
+   - **Write-Time Dual Qdrant Catalog Matcher (Marketplace UI):** Indexes supplier catalog SKUs and open buyer RFQs into two Qdrant HNSW collections (`buyamia_supplier_catalog_v1`, `buyamia_open_rfqs_v1`) with `bge-m3` + the 4 MB adapter so cross-language matching (`Honey` ↔ `Madu murni`) works with **zero reliance on `category` tags** and `< 20 ms` reads (gracefully falling back to bilingual token matching when Ollama/Qdrant are offline).
+4. **Dynamic Architecture Profiles (`X-Arch-Profile` Header):**
+   - `P1_HYBRID_L1` *(Default)* — Deterministic Fast Path + Redis L1 + Batched `gemini-3.5-flash-lite`.
+   - `P2_HYBRID_L1_L2` — Activates Qdrant Multi-Vector L2 (`text_dense` + `image_dense` + `lexical_sparse`, `is_tenant: true`, INT8).
+   - `P3_CLOUD_CASCADE` — Adds Tier-2 `gemini-3.5-flash` fallback when Tier-1 confidence `< 0.85`.
+   - `P0_NAIVE_CLOUD` — Uncached baseline for ablation comparison.
 
 ---
 
@@ -250,7 +255,7 @@ Measured from a clean 0-state baseline on the **Official 30-Case Sample File** (
 - **Rules vs. Raw LLM (`P0 → P1`):** Accuracy **`14/15 → 15/15 (100%)`** (naive `P0` falsely accepted Case #9 *Beer 620 ml for 330 ml*), **`0`** silent guesses, **`$0.00`** on warm repeats.
 - **Qdrant L2 Paraphrase Cache (`P2` & Local `bge-m3` + 4 MB Adapter):** **`10/10 (100%)`** bilingual paraphrase hits (`0` LLM calls), cutting look-alike trap false positives from `46.7% → 0.0%` at `125 ms` local `$0` cost.
 - **Reliability & Parity:** **`12/12` chaos tests PASS** across all 3 runtimes · Live Shadow Compare **`30/30 (100%) all_agree = True`** (`Go 7.7ms` · `Rust 9.0ms` · `Python 11.9ms`).
-- **Full Reports:** [OFFICIAL-30-CASES-REPORT.md](final-test/OFFICIAL-30-CASES-REPORT.md) · [BENCHMARK-OFFICIAL-3X4-SUMMARY-AND-RANKING.md](final-test/BENCHMARK-OFFICIAL-3X4-SUMMARY-AND-RANKING.md) · [BENCHMARK-OFFICIAL-FACTORIAL-3X4-REPORT.md](final-test/BENCHMARK-OFFICIAL-FACTORIAL-3X4-REPORT.md) · [BENCHMARK-OFFICIAL-ABC-REPORT.md](final-test/BENCHMARK-OFFICIAL-ABC-REPORT.md)
+- **Full Results & Raw Telemetry:** [BUYAMIA-Official-30-Results.pdf](BUYAMIA-Official-30-Results.pdf) · [official_30_results.csv](final-test/official_30_results.csv) · [official_benchmark_3x4.json](final-test/official_benchmark_3x4.json) · [exp5_finetune_hybrid_e2e_results.json](final-arch/exp5_finetune_hybrid_e2e_results.json)
 
 ---
 
@@ -276,8 +281,8 @@ Measured from a clean 0-state baseline on the **Official 30-Case Sample File** (
 │
 ├── web/                                 # React 19 + TypeScript + Tailwind Buyer/Seller/HITL Workbench
 ├── cli/                                 # Universal CLI File Evaluator (.json, .csv, .xlsx)
-├── final-test/                          # Official 30-case evaluation CSV/JSON, 3×4 benchmarks & reports
-├── final-arch/                          # Local GBDT + 4 MB Contrastive bge-m3 adapter training & E2E scripts
+├── final-test/                          # Official 30-case evaluation CSV/JSON & benchmark harness
+├── final-arch/                          # Local GBDT + 4 MB Contrastive bge-m3 adapter & E2E verification scripts
 ├── infra/                               # PostgreSQL 16 schema (init.sql) & diagnostic probes
 ├── scripts/                             # Start/stop scripts & readiness launcher (wait_and_open.py)
 └── docs/presentation/                   # HTML sources & Playwright PDF builders
